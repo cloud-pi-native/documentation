@@ -2,9 +2,11 @@
 
 Ce document décrit comment la Console propage les **groupes Keycloak** en **niveaux d'accès GitLab** (membres du groupe du projet), et quels droits en résultent.
 
+---
+
 ## Vue par rôle
 
-Ce que chaque rôle Console obtient réellement dans GitLab :
+Ce que chaque rôle Console obtient réellement dans GitLab. `<slug>` est l'identifiant technique du projet : `/mon-projet/console/devops` désigne ainsi le rôle DevOps du projet `mon-projet` :
 
 | Rôle Console          | Groupe Keycloak             | Accès obtenu dans GitLab     |
 | --------------------- | --------------------------- | ---------------------------- |
@@ -14,42 +16,36 @@ Ce que chaque rôle Console obtient réellement dans GitLab :
 | Développeur           | `/<slug>/console/developer` | **Developer** sur le groupe  |
 | Lecture seule         | `/<slug>/console/readonly`  | **Reporter** sur le groupe   |
 | Security              | `/<slug>/console/security`  | **Reporter** sur le groupe   |
-| Admin plateforme      | `/console/admin`            | **Admin GitLab** (flag instance) |
-| Audit plateforme      | `/console/readonly`, `/console/security` | **Auditeur GitLab** (flag auditor) |
+| Admin plateforme      | `/console/admin`            | **Admin GitLab** (administration de toute l'instance) |
+| Audit plateforme      | `/console/readonly`, `/console/security` | **Auditeur GitLab** (audit de toute l'instance) |
+
+Sens des niveaux GitLab : **Owner**, contrôle total du groupe (membres, paramètres) ; **Maintainer**, gestion du groupe et des dépôts (branches protégées, paramètres) sans transfert de propriété ; **Developer**, contribution au code (branches, merge requests) ; **Reporter**, consultation du code et issues/merge requests sans écriture. Les flags d'instance (`admin`, `auditor`) s'appliquent à toute l'instance GitLab et ne se limitent pas au groupe du projet.
+
+---
 
 ## 1. Authentification : GitLab via OIDC Keycloak
 
 - GitLab est fédéré au fournisseur OIDC Keycloak ; les utilisateurs se connectent sans mot de passe local.
 - La Console approvisionne, pour chaque projet, le **groupe GitLab** et y ajoute les membres avec un niveau d'accès (Owner / Maintainer / Developer / Reporter / Guest).
 
-## 2. Groupes Keycloak et niveau GitLab résultant
+---
 
-| Groupe Keycloak             | Niveau GitLab   |
-| --------------------------- | --------------- |
-| `/<slug>/console/admin`     | **Maintainer**  |
-| `/<slug>/console/devops`    | **Maintainer**  |
-| `/<slug>/console/developer` | **Developer**   |
-| `/<slug>/console/readonly`  | **Reporter**    |
-| `/<slug>/console/security`  | **Reporter**    |
+## 2. Règles d'attribution
 
 - **Propriétaire du projet** : **Owner** (toujours le niveau le plus élevé, indépendamment des rôles).
 - **Cumul des rôles** : en cas de rôles multiples, le **niveau le plus élevé** l'emporte.
 - **Rôle sans groupe OIDC reconnu** : le membre reçoit **Guest** (accès minimal au groupe).
-- **Rôles plateforme** : les membres d'`/console/admin` reçoivent le flag GitLab **admin** (administration de l'instance) ; les membres des groupes d'audit (`/console/readonly`, `/console/security`) reçoivent le flag **auditor** (lecture sur toute l'instance).
-### Adaptation par configuration du plugin GitLab
+- **Rôles plateforme** : les membres d'`/console/admin` reçoivent le flag GitLab **admin** (administration de toute l'instance) ; les membres des groupes d'audit (`/console/readonly`, `/console/security`) reçoivent le flag **auditor** (audit de toute l'instance).
+- Cette correspondance peut être adaptée via la configuration du plugin GitLab (`projectMaintainerGroupPathSuffix`, `projectDeveloperGroupPathSuffix`, `projectReporterGroupPathSuffix`, `adminGroupPath`, `auditorGroupPath`).
 
-| Clé                                  | Rôle                                    | Valeur par défaut                 |
-| ------------------------------------ | --------------------------------------- | --------------------------------- |
-| `projectMaintainerGroupPathSuffix`   | Suffixes OIDC donnant l'accès **Maintainer** | `/console/admin,/console/devops`  |
-| `projectDeveloperGroupPathSuffix`    | Suffixe OIDC donnant l'accès **Developer**   | `/console/developer`              |
-| `projectReporterGroupPathSuffix`     | Suffixes OIDC donnant l'accès **Reporter**   | `/console/readonly,/console/security` |
-| `adminGroupPath`                     | Groupe OIDC donnant le flag **admin** GitLab | `/console/admin`               |
-| `auditorGroupPath`                   | Groupes OIDC donnant le flag **auditor** GitLab | `/console/readonly,/console/security` |
+---
 
 ## 3. Points d'attention
 
-- **Provisionnement autoritaire.** La Console aligne systématiquement le niveau d'accès de chaque membre tracé : les modifications manuelles dans GitLab sont écrasées à la synchronisation. Les membres non tracés par la Console sont **supprimés** uniquement lorsque la purge est activée (config plugin `purge` = `enabled`) ; sinon ils sont seulement signalés dans les journaux.
+- **Gérez les membres depuis la Console, pas dans GitLab.** À chaque synchronisation, la Console réapplique la liste des membres et leurs droits : une personne ajoutée uniquement dans GitLab est retirée du groupe du projet et les changements manuels de droits sont remplacés par ceux définis dans la Console — un retrait du groupe, pas une suppression de compte. Ce retrait n'intervient que si la purge des membres orphelins est explicitement activée pour le projet ; sinon, la Console signale le membre dans ses journaux sans le retirer.
 - Les dépôts `infra-apps` et `mirror` sont des dépôts techniques Console, jamais des cibles de mirroring.
+
+---
 
 ## 4. Qui gère quoi ?
 
@@ -58,3 +54,5 @@ Ce que chaque rôle Console obtient réellement dans GitLab :
 | Identité OIDC / groupes Keycloak   | **Keycloak**              |
 | Groupes GitLab, membres & niveaux  | **Console** (automatique) |
 | Application des droits             | **GitLab**                |
+
+---
