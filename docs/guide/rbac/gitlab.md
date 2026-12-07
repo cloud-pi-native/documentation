@@ -6,7 +6,7 @@ Ce document décrit comment la Console propage les **groupes Keycloak** en **niv
 
 ## Vue par rôle
 
-Ce que chaque rôle Console obtient réellement dans GitLab :
+Ce que chaque rôle Console obtient réellement dans GitLab. `<slug>` est l'identifiant technique du projet : `/mon-projet/console/devops` désigne ainsi le rôle DevOps du projet `mon-projet` :
 
 | Rôle Console          | Groupe Keycloak             | Accès obtenu dans GitLab     |
 | --------------------- | --------------------------- | ---------------------------- |
@@ -16,8 +16,10 @@ Ce que chaque rôle Console obtient réellement dans GitLab :
 | Développeur           | `/<slug>/console/developer` | **Developer** sur le groupe  |
 | Lecture seule         | `/<slug>/console/readonly`  | **Reporter** sur le groupe   |
 | Security              | `/<slug>/console/security`  | **Reporter** sur le groupe   |
-| Admin plateforme      | `/console/admin`            | **Admin GitLab** (flag instance) |
-| Audit plateforme      | `/console/readonly`, `/console/security` | **Auditeur GitLab** (flag auditor) |
+| Admin plateforme      | `/console/admin`            | **Admin GitLab** (administration de toute l'instance) |
+| Audit plateforme      | `/console/readonly`, `/console/security` | **Auditeur GitLab** (audit de toute l'instance) |
+
+Sens des niveaux GitLab : **Owner**, contrôle total du groupe (membres, paramètres) ; **Maintainer**, gestion du groupe et des dépôts (branches protégées, paramètres) sans transfert de propriété ; **Developer**, contribution au code (branches, merge requests) ; **Reporter**, consultation du code et issues/merge requests sans écriture. Les flags d'instance (`admin`, `auditor`) s'appliquent à toute l'instance GitLab et ne se limitent pas au groupe du projet.
 
 ---
 
@@ -28,27 +30,19 @@ Ce que chaque rôle Console obtient réellement dans GitLab :
 
 ---
 
-## 2. Groupes Keycloak et niveau GitLab résultant
-
-| Groupe Keycloak             | Niveau GitLab   |
-| --------------------------- | --------------- |
-| `/<slug>/console/admin`     | **Maintainer**  |
-| `/<slug>/console/devops`    | **Maintainer**  |
-| `/<slug>/console/developer` | **Developer**   |
-| `/<slug>/console/readonly`  | **Reporter**    |
-| `/<slug>/console/security`  | **Reporter**    |
+## 2. Règles d'attribution
 
 - **Propriétaire du projet** : **Owner** (toujours le niveau le plus élevé, indépendamment des rôles).
 - **Cumul des rôles** : en cas de rôles multiples, le **niveau le plus élevé** l'emporte.
 - **Rôle sans groupe OIDC reconnu** : le membre reçoit **Guest** (accès minimal au groupe).
-- **Rôles plateforme** : les membres d'`/console/admin` reçoivent le flag GitLab **admin** (administration de l'instance) ; les membres des groupes d'audit (`/console/readonly`, `/console/security`) reçoivent le flag **auditor** (lecture sur toute l'instance).
+- **Rôles plateforme** : les membres d'`/console/admin` reçoivent le flag GitLab **admin** (administration de toute l'instance) ; les membres des groupes d'audit (`/console/readonly`, `/console/security`) reçoivent le flag **auditor** (audit de toute l'instance).
 - Cette correspondance peut être adaptée via la configuration du plugin GitLab (`projectMaintainerGroupPathSuffix`, `projectDeveloperGroupPathSuffix`, `projectReporterGroupPathSuffix`, `adminGroupPath`, `auditorGroupPath`).
 
 ---
 
 ## 3. Points d'attention
 
-- **Provisionnement autoritaire.** La Console prend le contrôle total de l'appartenance du groupe : tout membre non tracé par la Console est **supprimé**, les modifications manuelles dans GitLab sont écrasées à la synchronisation.
+- **Gérez les membres depuis la Console, pas dans GitLab.** À chaque synchronisation, la Console réapplique la liste des membres et leurs droits : une personne ajoutée uniquement dans GitLab est retirée du groupe du projet et les changements manuels de droits sont remplacés par ceux définis dans la Console — un retrait du groupe, pas une suppression de compte. Ce retrait n'intervient que si la purge des membres orphelins est explicitement activée pour le projet ; sinon, la Console signale le membre dans ses journaux sans le retirer.
 - Les dépôts `infra-apps` et `mirror` sont des dépôts techniques Console, jamais des cibles de mirroring.
 
 ---
