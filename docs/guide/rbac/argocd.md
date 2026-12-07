@@ -8,18 +8,18 @@ Ce que chaque rôle Console obtient réellement dans ArgoCD. La portée est le *
 
 | Rôle Console          | Groupe Keycloak              | Accès dans ArgoCD                                                        |
 | --------------------- | ---------------------------- | ------------------------------------------------------------------------ |
-| Admin plateforme      | `/console/admin`             | Admin global (`role:admin`) et toutes opérations sur chaque AppProject    |
+| Admin plateforme      | `/console/admin`             | `platform-admin` sur chaque AppProject (toutes opérations dans le projet) — distinct du rôle global `role:admin`, porté par les groupes socle `cluster-admins` et `/ArgoCDAdmins` |
 | Security plateforme   | `/console/security`          | Lecture des applications, du projet, des dépôts, des clusters, des comptes |
 | Lecture seule         | `/console/reader`            | Lecture des applications, du projet, des dépôts, des clusters             |
 | Administrateur projet | `/<slug>/console/admin`      | Lecture, sync, update, suppression et gestion du projet                  |
-| Propriétaire          | `/<slug>/console/owner`      | **Non pris en charge dans `v9.29.0-rc`** — voir le point d'attention      |
+| Propriétaire          | `/<slug>/console/owner`      | **Non pris en charge dans `v9.29.0-rc`** ; à partir de `v9.29.0-rc.1`, associé à `project-admin` (chart `dso-env` 1.9.6) — voir le point d'attention |
 | DevOps                | `/<slug>/console/devops`     | Lecture, sync, update et suppression de ressources des applications      |
 | Développeur           | `/<slug>/console/developer`  | Lecture, sync, update et suppression de ressources des applications      |
 | Security              | `/<slug>/console/security`   | Lecture des applications et du projet                                    |
 | Lecture seule         | `/<slug>/console/reader`     | Lecture des applications et du projet                                    |
 | Guest                 | —                            | Aucun accès (`role:nada`)                                                |
 
-> Les droits `delete/*` autorisent la suppression de ressources enfants d'une application. La suppression de l'application elle-même reste réservée à l'administrateur projet et à l'administrateur plateforme.
+> Les droits `delete/*` autorisent la suppression de ressources enfants d'une application. Pour les rôles fins, la suppression de l'application elle-même reste réservée à l'administrateur projet et à l'administrateur plateforme. Exception : un ancien AppProject encore lié au groupe historique `rw-group` autorise aussi la suppression de l'application entière (projets antérieurs à la migration, voir [console#132](https://github.com/cloud-pi-native/console/issues/132)).
 
 ## 1. Authentification : OIDC Keycloak
 
@@ -47,7 +47,7 @@ Lors de la création d'un environnement, la Console écrit dans le dépôt d'inf
 | `platform-admin`     | `/console/admin`                                       | Toutes opérations sur le projet                                           |
 | `platform-security`  | `/console/security`                                    | Lecture applications, projet, dépôts, clusters, comptes                   |
 | `platform-readonly`  | `/console/reader`                                      | Lecture applications, projet, dépôts, clusters                            |
-| `project-admin`      | `/<slug>/console/admin`, `/<slug>/console/owner` si fourni | Lecture, sync, update, suppression, gestion du projet                  |
+| `project-admin`      | `/<slug>/console/admin` ; `/<slug>/console/owner` à partir de `v9.29.0-rc.1` | Lecture, sync, update, suppression, gestion du projet                  |
 | `project-devops`     | `/<slug>/console/devops`                               | Lecture, sync, update, `delete/*`                                         |
 | `project-developer`  | `/<slug>/console/developer`                            | Lecture, sync, update, `delete/*`                                         |
 | `project-security`   | `/<slug>/console/security`                             | Lecture applications et projet                                           |
@@ -57,9 +57,9 @@ Lors de la création d'un environnement, la Console écrit dans le dépôt d'inf
 
 ## 4. Points d'attention
 
-- **Portée projet.** Depuis la console 9.28.0, ArgoCD s'appuie sur les groupes de rôles projet. Voir #132 pour la migration et la purge des anciens groupes d'environnement.
-- **Rôle Propriétaire.** Le groupe `/<slug>/console/owner` n'est pas pris en charge dans `v9.29.0-rc` : le volet fonctionnel [console#2856](https://github.com/cloud-pi-native/console/issues/2856) n'est pas livré dans ce candidat. Ne pas en déduire de contournement non vérifié ; faire valider les conditions de déploiement et les contrôles d'accès avec l'exploitation. Voir #139.
-- **Admin plateforme et admin projet.** `/admin` est le groupe d'amorçage, réservé à la Console CPiN ; `/console/admin` est le groupe réconcilié, propagé vers ArgoCD.
+- **Portée projet.** Depuis la console 9.28.0, ArgoCD s'appuie sur les groupes de rôles projet. Voir [console#132](https://github.com/cloud-pi-native/console/issues/132) pour la migration et la purge des anciens groupes d'environnement.
+- **Rôle Propriétaire.** Le groupe `/<slug>/console/owner` n'est pas pris en charge dans `v9.29.0-rc` : le volet fonctionnel [console#2856](https://github.com/cloud-pi-native/console/issues/2856) n'est pas livré dans ce candidat. À partir de `v9.29.0-rc.1`, la Console renseigne `projectOwnerGroup` et le chart `dso-env` 1.9.6 (défaut de ces candidats) associe ce groupe à `project-admin`, au même titre que `/<slug>/console/admin`. Ne pas en déduire de contournement non vérifié pour les candidats antérieurs ; faire valider les conditions de déploiement et les contrôles d'accès avec l'exploitation. Voir [console#139](https://github.com/cloud-pi-native/console/issues/139).
+- **Admin plateforme et admin projet.** `/admin` est le groupe d'amorçage, réservé à la Console CPiN ; `/console/admin` est le groupe réconcilié, propagé vers ArgoCD. Dans chaque AppProject, `/console/admin` reçoit le rôle `platform-admin` (toutes opérations limitées au projet) ; il ne confère pas en lui-même le rôle global `role:admin`, que seuls les groupes socle `cluster-admins` et `/ArgoCDAdmins` portent (voir §2).
 - **Lecture n'est pas écriture.** Security et Lecture seule n'ont pas d'opération de synchronisation ni de modification.
 
 ## 5. Qui gère quoi ?
