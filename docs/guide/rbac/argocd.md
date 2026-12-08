@@ -34,7 +34,7 @@ La configuration du socle définit deux rôles globaux.
 | Rôle         | Règles                                                                                                              |
 | ------------ | ------------------------------------------------------------------------------------------------------------------- |
 | `role:admin` | `p, role:admin, *, *, */*, allow`                                                                                    |
-| `role:nada`  | refus des applications, clusters, projets, comptes, certificats, clés GPG, applicationsets et `exec` ; lecture des logs et des dépôts autorisée |
+| `role:nada`  | refus des applications, clusters, projets, comptes, certificats, clés GPG, applicationsets, logs et `exec` ; seule la lecture des dépôts est autorisée |
 
 `policy.default: role:nada` : sans groupe reconnu, l'utilisateur hérite de ce rôle. Les groupes `cluster-admins` et `/ArgoCDAdmins` sont mappés sur `role:admin`.
 
