@@ -40,6 +40,11 @@ Deux informations concernant les statuts sont affichés :
 Un certain nombre d'actions sont disponibles :
 
 - **Reprovisionner le projet** : la console DSO étant en cours de développement actif, divers changements ont lieu (correction de bugs, ajouts de nouvelles fonctionnalitées). Ce bouton permet de mettre à jour son projet par rapport aux derniers développement de la console.
+  Le reprovisionnement peut durer plusieurs minutes. S'il se termine par une erreur (par exemple « Erreur inconnue ») ou si le projet reste en « opérations échouées » :
+  1. patientez, puis relancez-le : l'erreur peut être liée à un incident temporaire de la plateforme ou à une anomalie corrigée par une mise à jour de la console ;
+  2. vérifiez, après un reprovisionnement réussi, que les membres, les dépôts et les environnements sont bien présents dans GitLab et ArgoCD ;
+  3. si l'échec se reproduit, ouvrez un ticket en copiant le message d'erreur et en précisant le projet.
+  Voir aussi le [dépannage des dépôts](/guide/repositories-management#depannage) et le [rappel sur les droits](/guide/rbac/gitlab#3-points-d-attention) : un reprovisionnement réapplique les droits des rôles de la console.
 - **Afficher les secrets des services** : affiche des configurations utiles mais sensible des projets (par défaut seul le propriétaire du projet peut voir les secrets)
 ![mon projet - secrets](/img/guide/project/monprojet_secrets.png)
 La partie GitLab permet d'avoir le token ainsi que l'id du dépôt mirror (permettant de cloner son dépôt primaire sur Cloud Pi Native). Cela permet d'automatiser cette action via des pipelines sur votre dépôt primaire.

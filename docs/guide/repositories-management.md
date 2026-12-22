@@ -82,3 +82,21 @@ Le bouton **Lancer la synchronisation** démarre une pipeline sur la GitLab DSO 
 > ```
 >
 > A noter dans l'exemple précèdent qu'il convient d'utiliser le bon url Gitlab.
+
+## Dépannage
+
+### La synchronisation d'un dépôt échoue
+
+Ouvrez le pipeline du dépôt `mirror` du projet dans GitLab (menu *Build > Pipelines*) et lisez le message d'erreur du job.
+
+- **`Access denied`, `HTTP Basic: Access denied` ou erreur d'authentification** : le jeton (token) ou le mot de passe du **dépôt source** (GitHub, GitLab…) est invalide ou a expiré. Générez un nouveau jeton sur le dépôt source, puis mettez-le à jour dans la console en modifiant le dépôt (onglet *Ressources* du projet) ; relancez ensuite la synchronisation. Vous n'avez pas à modifier les variables CI du dépôt `mirror` ni Vault : ils sont mis à jour par la console.
+- **Le dépôt source n'est pas accessible** : vérifiez l'URL du dépôt, et qu'il est accessible depuis Internet (voir [Bonnes pratiques](/guide/best-practices)).
+- **Échec après une synchronisation manuelle ou une modification du projet** : lancez un **reprovisionnement du projet** (voir [Gestion des projets](/guide/projects-management)) puis relancez la synchronisation.
+- Si l'erreur persiste, ouvrez un ticket en **copiant le texte de l'erreur** du job (et pas seulement un lien vers le pipeline), car le support ne peut pas toujours ouvrir vos pipelines.
+
+### Un dépôt apparaît dans la console mais pas dans GitLab
+
+La console affiche les dépôts qu'elle a enregistrés. Si un dépôt a été ajouté pendant un incident ou une erreur (par exemple un message « Erreur inconnue » alors que le dépôt apparaît dans la liste), il peut ne pas avoir été créé dans GitLab. Lancez un **reprovisionnement du projet** pour le créer. Si le dépôt n'apparaît toujours pas, ouvrez un ticket avec le nom du dépôt et du projet.
+
+La création d'un dépôt avec le nom d'un dépôt précédemment supprimé peut aussi échouer tant que la suppression n'est pas terminée dans tous les outils : patientez un peu avant de le recréer, ou choisissez un autre nom.
+
