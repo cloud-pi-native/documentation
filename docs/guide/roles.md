@@ -56,6 +56,10 @@ Le champ `Nom du rôle` permet de choisir le nom du rôle à créer.
   - Gérer les dépôts : Permet de créer, éditer, supprimer des dépôts
   - Voir les dépôts : Permet de visualiser tous les dépôts et leurs configurations
 
+- Déploiements
+  - Gérer les déploiements : Permet de créer, éditer et supprimer des déploiements
+  - Voir les déploiements : Permet de visualiser tous les déploiements et leurs configurations
+
 Cliquer sur `Enregistrer` pour créer le rôle.
 
 ### Ajouter/retirer des membres à un rôle

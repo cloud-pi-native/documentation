@@ -9,19 +9,21 @@ Ce que chaque rôle Console obtient réellement dans Harbor. Les chemins `/conso
 | Rôle Console          | Groupe Keycloak   | Accès obtenu dans Harbor                                |
 | --------------------- | --------------------------- | ------------------------------------------------------- |
 | Admin plateforme      | `/console/admin`            | **Admin** sur tous les projets Harbor                   |
-| Administrateur projet | `/<slug>/console/admin`     | **Developer** sur le projet (push/pull d'images)        |
-| DevOps                | `/<slug>/console/devops`    | **Guest** sur le projet (pull/lecture, pas de push)     |
-| Développeur           | `/<slug>/console/developer` | **Guest** sur le projet (pull/lecture)                  |
-| Lecture seule         | `/<slug>/console/reader`    | **Guest** sur le projet (lecture)                       |
-| Lecture seule         | `/console/reader`           | **Guest** sur **tous** les projets (lecture transverse) |
+| Administrateur projet | `/<slug>/console/admin`     | **Project Admin** sur le projet (administration, push/pull d'images) |
+| DevOps                | `/<slug>/console/devops`    | **Maintainer** sur le projet (push/pull d'images)       |
+| Développeur           | `/<slug>/console/developer` | **Developer** sur le projet (push/pull d'images)        |
+| Lecture seule         | `/<slug>/console/readonly`    | **Guest** sur le projet (lecture)                       |
+| Lecture seule         | `/console/readonly`           | **Guest** sur **tous** les projets (lecture transverse) |
 | Security              | `/<slug>/console/security`  | **Guest** sur le projet (lecture)                       |
 | Security              | `/console/security`         | **Guest** sur **tous** les projets (lecture transverse) |
 | Guest                 | —                           | Aucun accès                                             |
 
+> Dans la console, le rôle lié au groupe `readonly` s'appelle **Lecture seule**.
+
 ## 1. Authentification : Harbor via OIDC Keycloak
 
 - Harbor est fédéré au fournisseur OIDC Keycloak ; les utilisateurs se connectent sans mot de passe local.
-- La Console approvisionne, pour chaque projet, le **projet Harbor** et y ajoute les groupes Keycloak comme **membres** avec un rôle (Admin / Developer / Guest).
+- La Console approvisionne, pour chaque projet, le **projet Harbor** et y ajoute les groupes Keycloak comme **membres** avec un rôle (Project Admin / Maintainer / Developer / Guest).
 
 ## 2. Groupes Keycloak et rôle Harbor résultant
 
@@ -31,19 +33,19 @@ La Console mappe chaque groupe OIDC vers un **rôle Harbor** et une **portée** 
 | ---------------------------------- | ------------------ | ------------------------- |
 | `/console/admin`                   | **Admin**          | Tous projets              |
 | `/console/security`                | **Guest**          | Tous projets (plateforme) |
-| `/console/reader`                  | **Guest**          | Tous projets (plateforme) |
-| `/<slug>/console/admin`            | **Developer**      | Projet `<name>`           |
-| `/<slug>/console/devops`           | **Guest**          | Projet `<name>`           |
-| `/<slug>/console/developer`        | **Guest**          | Projet `<name>`           |
+| `/console/readonly`                  | **Guest**          | Tous projets (plateforme) |
+| `/<slug>/console/admin`            | **Project Admin**  | Projet `<name>`           |
+| `/<slug>/console/devops`           | **Maintainer**     | Projet `<name>`           |
+| `/<slug>/console/developer`        | **Developer**      | Projet `<name>`           |
 | `/<slug>/console/security`         | **Guest**          | Projet `<name>`           |
-| `/<slug>/console/reader`           | **Guest**          | Projet `<name>`           |
+| `/<slug>/console/readonly`           | **Guest**          | Projet `<name>`           |
 
 > Le groupe racine du projet (`/<slug>`) est ajouté en tant que membre avec un niveau **Limited Guest** (lecture seule : pull d'images sans administration) pour l'ensemble de ses membres.
 
 ## 3. Points d'attention
 
-- **Seul `/<slug>/console/admin` pousse des images.** Tous les autres rôles projet (`devops`, `developer`, `security`, `reader`) sont en **Guest** (pull/lecture uniquement).
-- **Groupes `security`/`reader` = Guest transverse.** Ils sont ajoutés en Guest sur **tous** les projets Harbor (portée plateforme), ce qui donne une lecture globale des registres.
+- **Les rôles `admin`, `devops` et `developer` poussent des images** (respectivement Project Admin, Maintainer et Developer dans Harbor). Les rôles `security` et `readonly` sont en **Guest** (pull/lecture uniquement).
+- **Groupes `security`/`readonly` = Guest transverse.** Ils sont ajoutés en Guest sur **tous** les projets Harbor (portée plateforme), ce qui donne une lecture globale des registres.
 
 ## 4. Qui gère quoi ?
 
