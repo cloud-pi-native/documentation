@@ -55,6 +55,10 @@ ArgoCD :
 - [ ] Tableau des actions ArgoCD autorisées sur un déploiement v2 et sur un déploiement historique (édition de ressource, scale, restart, pause/resume, création de job, suppression de pod, logs) pour `docs/guide/rbac/argocd.md`. À confirmer avec l'équipe socle (ticket #1389).
 - [ ] FAQ : astuce du CronJob suspendu pour les opérations ponctuelles en l'absence de `kubectl` (ticket #524), à ajouter si souhaité.
 
+Stockage et sauvegardes :
+- [ ] Fenêtre de sauvegarde nocturne (2 h à 4 h, confirmée) : préciser si possible le fuseau horaire et la liste exacte des services touchés (le ticket #1111 cite le registry et le coffre de secrets). Rédiger la procédure de restauration dans `docs/agreement/exploitation.md` (section « Sauvegarde et restauration »).
+- [ ] Confirmer que les volumes persistants sont bien en `ReadWriteOnce` par défaut et lister les classes de stockage disponibles.
+
 CI et build d'images :
 - [ ] Limite de requêtes Docker Hub (erreur 429) : comment un projet doit-il récupérer ses images de base (projet proxy-cache Harbor ? variable injectée ?). Le modèle Kaniko du catalogue ne configure pas de miroir. À documenter dans `docs/services/artefacts.md` une fois confirmé.
 - [ ] Limites des runners : valeurs actuelles de mémoire par job, durée de conservation des artefacts (le support cite environ 30 min pour le secret `read_secret`), et possibilité de surcharger la mémoire (`KUBERNETES_MEMORY_LIMIT`). À documenter dans `docs/services/gitlab.md` (section « Limites et bonnes pratiques de build »).

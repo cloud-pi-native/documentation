@@ -244,6 +244,34 @@ C'est un gros vecteur de sécurité, de charge stockage et réseau.
 
 Exemple d'image base Lightway : Alpine
 
+## Stockage
+
+### Stockage éphémère et évictions
+
+Le disque local des nœuds est partagé entre tous les pods. Un pod qui écrit trop de données localement (dans le système de fichiers du conteneur ou dans un volume `emptyDir`) peut être **évincé** (`Evicted`, `DiskPressure`, `ephemeral-storage`).
+
+- Écrivez les logs sur la sortie standard et limitez leur verbosité, plutôt que dans des fichiers locaux.
+- Pour des données volumineuses ou à conserver, utilisez un **volume persistant** (PVC) dimensionné, plutôt qu'un `emptyDir`.
+- Déclarez des `requests` et `limits` d'`ephemeral-storage` adaptées à l'usage réel du pod.
+- Ne montez pas un volume sur un répertoire qui contient des fichiers fournis par l'image : le contenu de l'image serait masqué (extensions, fichiers de configuration…).
+- Ne journalisez jamais de mots de passe ou de secrets.
+
+Pour diagnostiquer une éviction, voir [Dépannage](/guide/troubleshooting#pod-evince-ephemeral-storage).
+
+### Volumes persistants
+
+- Un PVC reste en attente (`Pending`, « waiting for first consumer ») tant qu'aucun pod ne l'utilise : c'est un **comportement normal**, il sera lié au premier pod qui le monte.
+- La taille d'un PVC est limitée à moins de 1 Ti (règle `limit-size-pvc`, voir les [règles Kyverno](/agreement/kyverno)).
+- Les volumes sont en général en `ReadWriteOnce` : un seul nœud à la fois. Pour un `Deployment` qui monte un volume, utilisez la stratégie `Recreate` afin d'éviter l'erreur `Multi-Attach` lors d'une mise à jour (voir [Dépannage](/guide/troubleshooting#volume-deja-attache-multi-attach)).
+- **Surveillez le remplissage de vos volumes** : un volume plein empêche le pod de démarrer. C'est notamment le cas des volumes de journaux d'écriture (WAL) d'une base PostgreSQL. Les métriques de volume sont consultables dans Grafana et peuvent alimenter une [alerte](/guide/alerting).
+- En cas d'erreur d'attachement de volume (`FailedAttachVolume`, `already attached`), ne supprimez pas le PVC : ouvrez un ticket en précisant le namespace et le nom du volume.
+- Prévoyez la sauvegarde de vos données (par exemple avec un CronJob, voir la [FAQ](/agreement/faq)) : un volume peut devoir être recréé en cas d'incident grave.
+
+### Planification des tâches et fenêtre de sauvegarde
+
+- Les `CronJob` s'exécutent en **UTC**. Pour planifier une heure locale, renseignez le champ `spec.timeZone` (par exemple `Europe/Paris`).
+- La plateforme réalise chaque nuit des sauvegardes de ses services (notamment le registry d'images et le coffre de secrets). Pendant cette fenêtre, de 2 h à 4 h environ, ces services peuvent être temporairement indisponibles : **évitez de planifier des traitements batch sur cette plage horaire**, en particulier ceux qui dépendent de ces services (téléchargement d'images, lecture de secrets), et prévoyez des tentatives de reprise (`retries`).
+
 ## Politiques réseau
 
 Les "Network policies" sont par défaut en "Deny ALL". Il est donc à vous de définir les flux entrants et sortants sur les namespaces de vos projets.
