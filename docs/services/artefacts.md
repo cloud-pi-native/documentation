@@ -34,8 +34,8 @@ Celui-ci est préconfiguré dans les templates GitLab CI et utilisable via l'exe
 build_docker_back:
   variables:
     WORKING_DIR: server
-    IMAGE_NAMES: candilibv2-devops
-    DOCKERFILE: server/Dockerfile-devops
+    IMAGE_NAME: candilibv2-devops
+    DOCKERFILE: Dockerfile-devops
     TAG: $CI_COMMIT_BRANCH
   stage: build-docker
   extends:
@@ -43,8 +43,9 @@ build_docker_back:
 ```
 
 Il sera possible de définir différentes variables d'environnement dans GITLAB pour définir le TAG de l'image du conteneur, son nom et le path du Dockerfile:
- - IMAGE_NAMES: Nom de l'image de conteneur qui sera push dans le registry Harbor
- - DOCKERFILE: Chemin relatif depuis la racine du projet vers le Dockerfile
+ - IMAGE_NAME: Nom de l'image de conteneur qui sera push dans le registry Harbor
+ - WORKING_DIR: Répertoire du projet contenant le Dockerfile (par défaut `.`, la racine du projet)
+ - DOCKERFILE: Chemin du Dockerfile, relatif à `WORKING_DIR`
  - TAG: Tag de l'image par default le nom de la branche sera utilisé, il est possible d'utiliser d'autres valeurs disponible dans [GitLab](https://docs.gitlab.com/ee/ci/variables/predefined_variables.html) comme le $CI_COMMIT_SHORT_SHA ou des valeurs personnaliées.
 
 Les images seronts publiées (Push) sur l'url prédéfini de harbor ayant le format suivant :

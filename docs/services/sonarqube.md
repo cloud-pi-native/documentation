@@ -11,13 +11,13 @@ Les variables d'environnement suivantes sont disponibles depuis GitLab lors des 
 - SONAR_HOST_URL
 - SONAR_TOKEN
 
-SonarQube est préconfiguré pour certains outils telsque npm et Maven, présents dans les templates [GitLab](https://cloud-pi-native.fr/services/gitlab.html) et utilisable via l'exemple suivant :
+SonarQube est préconfiguré pour certains outils tels que sonar-scanner et Maven, présents dans les templates [GitLab](https://cloud-pi-native.fr/services/gitlab.html) et utilisable via l'exemple suivant :
 
 ```yaml
 test_front:
   variables:
-    WORKING_DIR: src
+    SONAR_SCANNER_EXTRA_ARGS: -Dsonar.projectBaseDir=src
   stage: test
   extends:
-    - .node:sonar
+    - .sonar:sonar-scanner
 ```

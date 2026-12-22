@@ -102,7 +102,7 @@ Les commandes suivantes permettent de:
 - lister ses secrets:
 
   ```shell
-  vault list mi-demovault
+  vault kv list mi-demovault
   ```
 
   ```shell

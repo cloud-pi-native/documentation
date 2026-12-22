@@ -25,7 +25,7 @@ Toutes les images déployées sur la plateforme Cloud π Native doivent :
 
 Afin de construire une image personnalisée, il est nécessaire de créer un Dockerfile dans son repo de sources applicative et d'intégrer la construction de cette image dans l'étape de construction de l'application.
 
-Extrait du gitlab-ci-dso.yml
+Extrait du .gitlab-ci-dso.yml
 ```yaml
 build_docker_custom:
   variables:
@@ -34,7 +34,7 @@ build_docker_custom:
     DOCKERFILE: Dockerfile-custom
   stage: build-docker
   extends:
-    - .kaniko:build
+    - .kaniko:simple-build-push
 ```
 
 Fichier images/Dockerfile-custom dans le répertoire
@@ -70,7 +70,7 @@ Message d'erreur :
 proxy: ProxyInfo{host='192.168.xx.xx', userName='null', port=3128, type='http', nonProxyHosts='null'} @ line 82, column 25: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target -> [Help 2]
 ```
 Solution :
-Ajouter dans le fichier .gitlab-ci.dso.yml la variable MAVEN_CLI_OPTS pour ignorer les erreurs de certificats
+Ne désactivez pas la vérification des certificats. Les jobs du catalogue GitLab CI (`.java:build`, `.java:sonar`, etc.) importent automatiquement le certificat d'autorité de la plateforme (variable `CA_BUNDLE`) dans le magasin de certificats Java. Vérifiez que votre job étend bien l'un de ces jobs dans le fichier `.gitlab-ci-dso.yml` :
 
 ```yaml
 package-app:
@@ -79,12 +79,14 @@ package-app:
     WORKING_DIR: .
     ARTEFACT_DIR: target
     MAVEN_OPTS: -Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository
-    MAVEN_CLI_OPTS: " -Dmaven.wagon.http.ssl.insecure=true "
     MVN_CONFIG_FILE: $MVN_CONFIG
   stage: package-app
   extends:
     - .java:build
 ```
+
+Si cela ne corrige pas le pb, ajouter dans le fichier .gitlab-ci.dso.yml la variable MAVEN_CLI_OPTS pour ignorer les erreurs de certificat
+
 
 ## Déploiement
 
@@ -134,7 +136,7 @@ for f in /backup/*.pgdump; do
   if test -f "$f"; then
     echo "upload file $f to s3://$BUCKET_NAME/${f}-${now}"
 
-    aws --no-verify-ssl s3 cp $f s3://$BUCKET_NAME/${f}-${now} --endpoint-url https://${BUCKET_HOST}:${BUCKET_PORT}
+    aws s3 cp $f s3://$BUCKET_NAME/${f}-${now} --endpoint-url https://${BUCKET_HOST}:${BUCKET_PORT}
 
     fi
 done
@@ -178,7 +180,7 @@ spec:
                   mountPath: /backup-script
               envFrom:
                 - configMapRef:
-                    name: env-backup-S3
+                    name: env-backup-s3
               command: [/backup-script/backup-s3.sh]
           restartPolicy: Never
           volumes:
@@ -193,7 +195,7 @@ spec:
 
 Il est possible de lancer le container en mode **read_only** via la commande docker suivantes:
 ```sh
-docker run — read-only [image-name]
+docker run --read-only [image-name]
 ```
 
 ou via docker compose avec le yaml suivant :

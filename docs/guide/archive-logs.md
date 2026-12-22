@@ -104,7 +104,7 @@ kind: Secret
 metadata:
   name: aws-log-archive
 type: Opaque
-data:
+stringData:
   credentials: |-
     [default]
     aws_access_key_id = ++++++++++++
