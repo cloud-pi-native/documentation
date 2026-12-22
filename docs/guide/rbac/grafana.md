@@ -11,11 +11,13 @@ Ce que chaque rôle Console obtient réellement dans Grafana (scopé par environ
 | Administrateur projet | `/<slug>/console/admin`            | **Editor** (hors-prod + prod)    |
 | DevOps                | `/<slug>/console/devops`           | **Editor** (hors-prod + prod)    |
 | Développeur           | `/<slug>/console/developer`        | **Viewer** (hors-prod + prod)    |
-| Lecture seule         | `/<slug>/console/reader`           | **Viewer** (projet)              |
-| Lecture seule         | `/console/reader`                  | **Viewer** (globale)             |
+| Lecture seule         | `/<slug>/console/readonly`           | **Viewer** (projet)              |
+| Lecture seule         | `/console/readonly`                  | **Viewer** (globale)             |
 | Security              | `/<slug>/console/security`         | **Viewer** (projet)              |
 | Security              | `/console/security`                | **Viewer** (globale)             |
 | Guest                 | —                                  | Aucun accès                      |
+
+> Dans la console, le rôle lié au groupe `readonly` s'appelle **Lecture seule**.
 
 > L'accès réel dépend de la capacité Console par bucket d'environnement : `MANAGE_ENVIRONMENTS` → Editor, `LIST_ENVIRONMENTS` → Viewer, séparément pour hors-prod (`hprod`) et prod.
 
@@ -28,12 +30,12 @@ Ce que chaque rôle Console obtient réellement dans Grafana (scopé par environ
 
 | Groupe Keycloak              | Rôle Grafana (mapping OIDC) | Portée                     |
 | -------------------------------------- | --------------------------- | -------------------------- |
-| `/console/security`, `/console/reader` | **Viewer**                  | Globale (lecture)          |
+| `/console/security`, `/console/readonly` | **Viewer**                  | Globale (lecture)          |
 | `/<slug>/console/admin`                | **Editor**                  | Projet `<name>`            |
 | `/<slug>/console/devops`               | **Editor**                  | Projet `<name>`            |
 | `/<slug>/console/developer`            | **Viewer**                  | Projet `<name>`            |
 | `/<slug>/console/security`             | **Viewer**                  | Projet `<name>`            |
-| `/<slug>/console/reader`               | **Viewer**                  | Projet `<name>`            |
+| `/<slug>/console/readonly`               | **Viewer**                  | Projet `<name>`            |
 | `/<slug>/grafana/hprod-RW`             | **Editor** (hors-prod)      | Projet `<slug>`, hors-prod |
 | `/<slug>/grafana/hprod-RO`             | **Viewer** (hors-prod)      | Projet `<slug>`, hors-prod |
 | `/<slug>/grafana/prod-RW`              | **Editor** (prod)           | Projet `<slug>`, prod      |

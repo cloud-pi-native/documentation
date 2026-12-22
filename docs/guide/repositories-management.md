@@ -1,6 +1,6 @@
 # Gestion des dépôts
 
-En phase de développement, les équipes projets sont autonomes et travaillent avec leurs outils. La synchronisation des dépôts est le processus qui permet de *copier* les dépôts externes stockés sur github, gitab.com, bitbucket, etc. vers le dépôt de code de la plateforme Cloud π Native. la seule contrainte est que le dépôt externe soit accessible depuis Internet. Ce dépôt peut être public ou privé. Pour plus d'information, voir la page dédiée au [dépôt de code](/services/gitlab)
+En phase de développement, les équipes projets sont autonomes et travaillent avec leurs outils. La synchronisation des dépôts est le processus qui permet de *copier* les dépôts externes stockés sur github, gitlab.com, bitbucket, etc. vers le dépôt de code de la plateforme Cloud π Native. la seule contrainte est que le dépôt externe soit accessible depuis Internet. Ce dépôt peut être public ou privé. Pour plus d'information, voir la page dédiée au [dépôt de code](/services/gitlab)
 
 Cliquez sur l'onglet **ressources**
 ![menu-projet-depot](/img/tuto/3tuto-depots.png)
@@ -11,7 +11,7 @@ Puis sur le bouton **+ Ajouter un nouveau dépôt**
 
 Remplir le formulaire des dépôts :
 
-- Choisir un nom pour votre dépôt interne (herbéger sur la plateforme)
+- Choisir un nom pour votre dépôt interne (héberger sur la plateforme)
 - Deux types de dépôt peuvent être ajoutés :
   - Un dépôt applicatif: contenant du code applicatif et qui sera construit afin de créer des images Docker à déployer sur l'infrastructure cible. Choix par défaut.
   - Un dépôt d'infra: contenant les manifests de déploiement ou chart HELM contenant *l'infrastructure as code* du projet a déployé. Il suffit de cocher la case associée.
@@ -78,7 +78,24 @@ Le bouton **Lancer la synchronisation** démarre une pipeline sur la GitLab DSO 
 >             -F ref=main \
 >             -F variables[GIT_BRANCH_DEPLOY]=$BRANCH_TO_SYNC \
 >             -F variables[PROJECT_NAME]=$REPOSITORY_NAME \
->             "https://gitlab.apps.dso.numerique-interieur.com/api/v4/projects/$GIT_MIRROR_PROJECT_ID/trigger/pipeline"
+>             "https://gitlab.dso.cpin.numerique-interieur.fr/api/v4/projects/$GIT_MIRROR_PROJECT_ID/trigger/pipeline"
 > ```
 >
 > A noter dans l'exemple précèdent qu'il convient d'utiliser le bon url Gitlab.
+
+## Dépannage
+
+### La synchronisation d'un dépôt échoue
+
+Ouvrez le pipeline du dépôt `mirror` du projet dans GitLab (menu *Build > Pipelines*) et lisez le message d'erreur du job.
+
+- **`Access denied`, `HTTP Basic: Access denied` ou erreur d'authentification** : le jeton (token) ou le mot de passe du **dépôt source** (GitHub, GitLab…) est invalide ou a expiré. Générez un nouveau jeton sur le dépôt source, puis mettez-le à jour dans la console en modifiant le dépôt (onglet *Ressources* du projet) ; relancez ensuite la synchronisation. Vous n'avez pas à modifier les variables CI du dépôt `mirror` ni Vault : ils sont mis à jour par la console.
+- **Le dépôt source n'est pas accessible** : vérifiez l'URL du dépôt, et qu'il est accessible depuis Internet (voir [Bonnes pratiques](/guide/best-practices)).
+- **Échec après une synchronisation manuelle ou une modification du projet** : lancez un **reprovisionnement du projet** (voir [Gestion des projets](/guide/projects-management)) puis relancez la synchronisation.
+- Si l'erreur persiste, ouvrez un ticket en **copiant le texte de l'erreur** du job (et pas seulement un lien vers le pipeline), car le support ne peut pas toujours ouvrir vos pipelines.
+
+### Un dépôt apparaît dans la console mais pas dans GitLab
+
+La console affiche les dépôts qu'elle a enregistrés. Si un dépôt a été ajouté pendant un incident ou une erreur (par exemple un message « Erreur inconnue » alors que le dépôt apparaît dans la liste), il peut ne pas avoir été créé dans GitLab. Lancez un **reprovisionnement du projet** pour le créer. Si le dépôt n'apparaît toujours pas, ouvrez un ticket avec le nom du dépôt et du projet.
+
+La création d'un dépôt avec le nom d'un dépôt précédemment supprimé peut aussi échouer tant que la suppression n'est pas terminée dans tous les outils : patientez un peu avant de le recréer, ou choisissez un autre nom.

@@ -15,7 +15,7 @@ export default defineConfig({
     outline: [2, 3],
     sidebar,
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/cloud-pi-native/documentation' }
+      { icon: 'github', link: 'https://github.com/cloud-pi-native/documentation' },
     ],
     search: {
       provider: 'local',
@@ -23,7 +23,7 @@ export default defineConfig({
         translations: {
           button: {
             buttonText: 'Rechercher...',
-            buttonAriaLabel: 'Rechercher'
+            buttonAriaLabel: 'Rechercher',
           },
           modal: {
             backButtonTitle: 'effacer la recherche',
@@ -33,11 +33,11 @@ export default defineConfig({
             footer: {
               selectText: 'aller à ce texte',
               navigateText: 'naviguer dans les résultats',
-              closeText: 'fermer'
-            }
-          }
+              closeText: 'fermer',
+            },
+          },
         },
-      }
+      },
     },
   },
 })

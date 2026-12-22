@@ -4,6 +4,10 @@ kind: PersistentVolumeClaim # Create PVC
 metadata:
   namespace: mynamespace
   name: postgresql-data-claim # Sets name of PV
+  labels:
+    app: postgres
+    env: dev
+    tier: backend
 spec:
   accessModes:
     - ReadWriteOnce # Sets read and write access
@@ -18,6 +22,8 @@ metadata:
   name: postgres # Sets service name
   labels:
     app: postgres # Labels and Selectors
+    env: dev
+    tier: backend
 spec:
   type: ClusterIP # Sets service type
   ports:
@@ -25,11 +31,18 @@ spec:
   selector:
     app: postgres
 ---
+# Le secret "postgres-secret" doit exister dans le namespace, avec les clés
+# POSTGRES_USER et POSTGRES_PASSWORD. Ne jamais le versionner en clair :
+# utiliser SOPS (SopsSecret) ou Vault (VaultStaticSecret).
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   namespace: mynamespace
   name: postgres-demo # Sets Deployment name
+  labels:
+    app: postgres
+    env: dev
+    tier: backend
 spec:
   replicas: 1
   strategy:
@@ -41,26 +54,61 @@ spec:
     metadata:
       labels:
         app: postgres
+        env: dev
+        tier: backend
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 99999
+        runAsGroup: 99999
+        fsGroup: 99999
       containers:
         - name: postgres
-          image: bitnami/postgresql:14.9.0
+          image: postgres:17 # Image officielle PostgreSQL
           imagePullPolicy: IfNotPresent
           ports:
-            - containerPort: 5432 # Exposes container port
+            - name: postgres
+              containerPort: 5432 # Exposes container port
           env:
             - name: POSTGRES_USER
-              value: demo_user
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_USER
             - name: POSTGRES_PASSWORD
-              value: "My$ecrETPAss0rd*"
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_PASSWORD
             - name: POSTGRES_DB
               value: demo
-            - name: POSTGRESQL_DATABASE
-              value: demo
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          startupProbe:
+            exec:
+              command: [pg_isready, -U, $(POSTGRES_USER), -d, demo]
+            periodSeconds: 5
+            failureThreshold: 30
+          livenessProbe:
+            exec:
+              command: [pg_isready, -U, $(POSTGRES_USER), -d, demo]
+            periodSeconds: 10
+          readinessProbe:
+            exec:
+              command: [pg_isready, -U, $(POSTGRES_USER), -d, demo]
+            periodSeconds: 10
           volumeMounts:
-            - mountPath: /bitnami/postgresql
+            - mountPath: /var/lib/postgresql/data
               name: postgredb
           resources:
+            requests:
+              memory: 512Mi
+              cpu: 100m
             limits:
               memory: 512Mi
               cpu: 500m

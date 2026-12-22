@@ -13,7 +13,7 @@ Un exemple de création de type d'environnement, les explication se trouvant apr
 2. **Quotas associés**: Tous les quotas possibles une fois que ce type d'environnement sera sélectionné par les utilisateurs (*small et medium dans l'exemple*)
    1. Le bouton **Ajouter tout* ajoute tous les quotas dans le type d'environnement
    2. Le bouton **Ajouter visible** ajoute tous les quotas visible par les utilisateurs (quota privé décoché)
-3. **Clusters associés**: Tous les clusters disponible une fois que ce type d'environnement sera sélectionné par les utilisateurs (*formation-ovh dans l'exemple*)
+3. **Clusters associés**: Tous les clusters disponible une fois que ce type d'environnement sera sélectionné par les utilisateurs (*formation-app dans l'exemple*)
 
 ## Mise à jour et Suppression
 

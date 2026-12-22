@@ -28,8 +28,8 @@ Lorsque que l'équipe projet est prête avec un première base de code fonctionn
 
 La séquence d'accès typique est la suivante :
 
-  - Effectuer une demande d'accès au service via le formulaire suivant : <https://www.demarches-simplifiees.fr/commencer/cloud-pi-native> par un correspondant étatique ayant la compétence pour accepter les conditions CGU et fournir les données d'imputation budgétaire (UO).
-  - Après acceptation du dossier, l'enrollement du projet est effectuté dans la console Cloud pi Native, et l'équipe projet est en charge d'instancier les ressources nécessaires (gitlab, vault, registry, etc...) dans la chaine secondaire et de configurer son projet  ;
+  - Effectuer une demande d'accès au service en contactant <dtnum-brm-contacts@interieur.gouv.fr>, par un correspondant étatique ayant la compétence pour accepter les conditions CGU et fournir les données d'imputation budgétaire (UO).
+  - Après acceptation du dossier, l'enrôlement du projet est effectuté dans la console Cloud pi Native, et l'équipe projet est en charge d'instancier les ressources nécessaires (gitlab, vault, registry, etc...) dans la chaine secondaire et de configurer son projet  ;
   - Recopie des repository de code et de déploiement;
   - Mise en place du pipeline "DevSecOps" au sein de la chaine secondaire. L'application reste maître de son pipeline et de sa surveillance;
   - Mise en place du/des namespaces dans le cluster cible ainsi des secrets nécessaires au fonctionnement et du provisionning gitops de l'application (argoCD);
@@ -107,7 +107,7 @@ Un parcours technique d'apprentissage permettant de valider les prérequis et d'
 
   - Etape 1 : [Matrice de compétences](docs/platform/skills-matrix.md) des technologies à connaitre pour utiliser l'offre Cloud π Native
   - Etape 2 : Vérification de l'éligibilité de son application avec le modèle Cloud Native Application [prérequis](docs/platform/compatibility.md) technique liés à l'offre. Les équipes Cloud π Native [accompagnent](docs/agreement/support.md) les équipes projets sur cette étape afin d'apporter conseils et qualification des architectures et maturité technique des équipes.
-  - Etape 3 : Prise de connaissance des [bonnes pratiques](docs/guilde/best-practices.md) et expérimentation avec une série de tutoriels [tutoriels](docs/guide/tutorials.md) afin de faire ses premiers pas avec l'offre
+  - Etape 3 : Prise de connaissance des [bonnes pratiques](docs/guide/best-practices.md) et expérimentation avec une série de tutoriels [tutoriels](docs/guide/tutorials.md) afin de faire ses premiers pas avec l'offre
   - Etape 4 : [Embarquement](docs/guide/get-started.md) de l'application sur l'offre
   - Etape 5 : Félicitation ! Vous êtes maintenant un utilisateur de la plateforme Cloud π Native et votre application peut passer en production via les principes d'[exploitation et observabilité](docs/agreement/exploitation.md) de vos projets.
 
@@ -122,13 +122,13 @@ L'offre Cloud π Native est en cours de construction incrémentale. Notre [feuil
 Voici les grandes fonctionnalités prévus dans les prochaines semaines :
  - Réduction de la quantité de code / manifest à produire;
  - Automatisation des services d'infrastructure;
- - et surtout, prise en compte des retours des primo-accédants.
+ - et surtout, prise en compte des retours des utilisateurs.
 
 ## Contact
 
-Pour toute information ou demande pour rejoindre la betatest, veuillez nous contacter à l'adresse suivante : <cloudpinative-relations@interieur.gouv.fr>.
+Pour toute information ou demande, veuillez nous contacter à l'adresse suivante : <dtnum-brm-contacts@interieur.gouv.fr>.
 
-Si vous souhaitez devenir primo accédant, beta testeurs ou avez des questions, veuillez nous contacter directement via le serveur Mattermost prévu à cet effet (si vous n'avez pas été ajouté au serveur Mattermost, veuillez contacter l'adresse mail précédente).
+Si vous avez des questions ou souhaitez être accompagné, veuillez nous contacter directement via le serveur Mattermost prévu à cet effet (si vous n'avez pas été ajouté au serveur Mattermost, veuillez contacter l'adresse mail précédente).
 
 ## Contribuer
 

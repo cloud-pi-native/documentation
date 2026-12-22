@@ -11,12 +11,14 @@ Ce que chaque rôle Console obtient réellement dans Vault. Les chemins `/consol
 | Admin plateforme      | `/console/admin`            | Gestion complète `sys/*` (auth, mounts, policies, entities)                                    |
 | Administrateur projet | `/<slug>/console/admin`     | Owner du projet : tout `devops` + gestion des rôles/policies AppRole/transit du projet         |
 | DevOps                | `/<slug>/console/devops`    | Lecture + écriture des secrets du projet (`<name>/data/*`)                                     |
-| Développeur           | `/<slug>/console/developer` | Liste des secrets du projet uniquement (pas de lecture/écriture du contenu)                    |
-| Lecture seule         | `/<slug>/console/reader`    | Liste des secrets du projet uniquement                                                         |
-| Lecture seule         | `/console/reader`           | Lecture plateforme non-sensible : `sys/health`, `sys/mounts`, `sys/auth`, `sys/policies`       |
+| Développeur           | `/<slug>/console/developer` | Console ≥ 9.29.0 : lecture + écriture des secrets du projet. Avant : liste uniquement          |
+| Lecture seule         | `/<slug>/console/readonly`    | Liste des secrets du projet uniquement                                                         |
+| Lecture seule         | `/console/readonly`           | Lecture plateforme non-sensible : `sys/health`, `sys/mounts`, `sys/auth`, `sys/policies`       |
 | Security              | `/<slug>/console/security`  | Audit projet : `<name>/metadata/*`, `transit/keys/<name>/*`                                    |
 | Security              | `/console/security`         | Audit & posture plateforme : `sys/audit`, `sys/policies`, `<name>/metadata`, jamais le contenu |
 | Guest                 | —                           | Aucun accès Vault                                                                              |
+
+> Dans la console, le rôle lié au groupe `readonly` s'appelle **Lecture seule**.
 
 ## 1. Authentification : Vault via OIDC Keycloak
 
@@ -32,18 +34,18 @@ La Console génère, pour chaque projet, les groupes d'identité Vault suivants 
 | ---------------------------------------------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/console/admin` (groupe d'identité Vault `console-admin`)       | `platform--admin`            | **Admin plateforme** : `path "sys/*" { create, read, update, delete, list, sudo }`.                                                                                                                                                                   |
 | `/console/security` (groupe d'identité Vault `console-security`) | `platform--security`         | **Audit & posture** : lecture `sys/audit/*`, `sys/policies/*`, `sys/auth/*`. Pas de contenu de secrets.                                                                                                                                               |
-| `/console/reader` (groupe d'identité Vault `console-reader`)     | `platform--reader`           | **Lecture plateforme non-sensible** : `sys/health`, `sys/mounts`, `sys/auth`, `sys/policies`. Pas `<name>/data/*`.                                                                                                                                    |
+| `/console/readonly` (groupe d'identité Vault `console-readonly`)     | `platform--readonly`           | **Lecture plateforme non-sensible** : `sys/health`, `sys/mounts`, `sys/auth`, `sys/policies`. Pas `<name>/data/*`.                                                                                                                                    |
 | `/<slug>/console/admin`                                          | `app--<name>--admin`         | **Owner périmètre projet** : tout ce que `devops` + **gestion des rôles d'accès du projet** (policies préfixées projet, AppRole/JWT du projet, clés transit du projet). Pas d'accès hors projet.                                                      |
 | `/<slug>/console/devops`                                         | `project--<name>--devops`    | **RW secrets du projet** (mount `<name>`, chemins relatifs au mount) : `<name>/data/*` {create,read,update,delete,list} ; `<name>/metadata/*` {read,list} ; `<name>/delete\|undelete\|destroy/*` {update}. Pas d'accès aux clés transit ni à AppRole. |
-| `/<slug>/console/developer`                                      | `project--<name>--developer` | **List strict projet** : `<name>/data/*` {list}. Rien d'autre.                                                                                                                                                                                        |
+| `/<slug>/console/developer`                                      | `project--<name>--developer` | **RW secrets du projet** (≥ 9.29.0) : `<name>/data/*` {create,read,update,delete,list} ; `<name>/metadata/*` {read,list}. **Avant 9.29.0 : list strict projet**, `<name>/data/*` {list}, rien d'autre. |
 | `/<slug>/console/security`                                       | `project--<name>--security`  | **Audit projet** : `<name>/metadata/*` {list} ; `transit/keys/<name>/*` {list}. Pas `<name>/data/*`.                                                                                                                                                  |
-| `/<slug>/console/reader`                                         | `project--<name>--reader`    | **List strict projet** : `<name>/data/*` {list}. Rien d'autre.                                                                                                                                                                                        |
+| `/<slug>/console/readonly`                                         | `project--<name>--readonly`    | **List strict projet** : `<name>/data/*` {list}. Rien d'autre.                                                                                                                                                                                        |
 
 > Un projet possède également un rôle AppRole technique (`<name>`) pour les robots CI, rattaché aux _policies_ `tech--<name>--ro` (lecture d'un secret de registre dédié) et `app--<name>--admin`.
 
 ## 3. Points d'attention
 
-- **Développeur = liste seule.** Le rôle `developer` ne dispose que de la capacité `list` sur `<name>/data/*` : il ne peut ni lire ni écrire le contenu d'un secret.
+- **Développeur : dépend de la version de la console.** Avant la 9.29.0, le rôle `developer` ne dispose que de la capacité `list` sur `<name>/data/*` : il ne peut ni lire ni écrire le contenu d'un secret. À partir de la 9.29.0, il peut lire, créer, modifier et supprimer les secrets du projet (`<name>/data/*`). Vérifiez la version déployée sur votre environnement.
 - **Security = audit, pas données.** Les groupes `security` (plateforme et projet) n'ont accès qu'aux _métadonnées_ et à la posture (`sys/audit`, `<name>/metadata`, `transit/keys`) ; jamais au contenu (`<name>/data`).
 - **Admin projet ≠ admin plateforme.** `/<slug>/console/admin` est confiné au mount `<name>/*` ; seul le groupe `/console/admin` obtient `sys/*`.
 - **Noms canoniques.** le chemin Keycloak réel créé par la Console dépend de la configuration déployée.

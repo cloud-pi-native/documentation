@@ -32,7 +32,7 @@ Public key written to cosign.pub
 
 Concernant les éléments tels que la clé privée ainsi que son mot de passe, nous vous recommandons de ne pas les ajouter au dépôt Git.
 
-En attendant l'arrivée de la fonctionnalité permettant la gestion des secrets, vous pouvez les renseigner dans l'onglet `Settings > CI/CD > Variables` de votre dépôt sur GitLab.
+Pour les stocker, vous pouvez utiliser Vault (voir [la gestion des secrets avec Vault](/guide/secrets-vault)) ou les renseigner dans l'onglet `Settings > CI/CD > Variables` de votre dépôt sur GitLab.
 
 Une demande doit être faite auprès de l'équipe service team pour obtenir cet accès.
 
@@ -133,7 +133,7 @@ spec:
       verifyImages:
         - type: Cosign
           imageReferences:
-            - "harbor.apps.dso.numerique-interieur.com/mi-home/*"
+            - "harbor.dso.cpin.numerique-interieur.fr/mi-home/*"
           imageRegistryCredentials:
             secrets:
               - registry-pull-secret

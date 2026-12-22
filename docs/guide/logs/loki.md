@@ -2,7 +2,7 @@
 
 Les logs sont gérés via la solution [Loki de Grafana](https://grafana.com/oss/loki/)
 
-Retrouvez ce service dans la console Cloud Pi Native via le menu `Projet > Mes Projets > Sélectionner un projet > Mes Services` et cliquer sur l'icône Grafana qui vous intéresse.
+Retrouvez ce service dans la console Cloud Pi Native via le menu `Projet > Mes Projets > Sélectionner un projet > Services externes` et cliquer sur l'icône Grafana qui vous intéresse.
 
 ## Connexion
 
@@ -35,12 +35,12 @@ Certains labels sont statiques (générés par l'équipe CPiN) et il est aussi p
 Pour les labels statiques:
 
 - cluster: nom du cluster où est déployée l'application
-- container:
-- job:
+- container: nom du container ayant produit le log
+- job: nom du job ayant exécuté le pod/container
 - namespace: le namespace où est le pod générant les logs
-- service_name:
+- service_name: nom du service ayant lancé le pod
 - stream: la sortie des logs, stdout ou stderr
-- tenant:
+- tenant: identifiant du tenant
 
 ### Labels dynamiques
 
@@ -62,7 +62,7 @@ Pour parser la ligne suivante:
 ```json
 {
   "protocol": "HTTP/2.0",
-  "servers": ["129.0.1.1", "10.2.1.3"],
+  "servers": ["129.0.x.x", "10.2.x.x"],
   "request": {
     "time": "6.032",
     "method": "GET",
@@ -99,7 +99,7 @@ Avec la ligne LogQL `{namespace="mi-demo"} | json` cela donne (à noter que les 
 Pour parser la ligne suivante:
 
 ```log
-at=info method=GET path=/ host=grafana.net fwd="124.133.124.161" service=8ms status=200
+at=info method=GET path=/ host=grafana.net fwd="x.x.x.x" service=8ms status=200
 ```
 
 Avec la ligne LogQL `{namespace="mi-demo"} | logfmt` cela donne:
@@ -109,7 +109,7 @@ Avec la ligne LogQL `{namespace="mi-demo"} | logfmt` cela donne:
 "method" => "GET"
 "path" => "/"
 "host" => "grafana.net"
-"fwd" => "124.133.124.161"
+"fwd" => "x.x.x.x"
 "service" => "8ms"
 "status" => "200"
 ```
@@ -119,15 +119,15 @@ Avec la ligne LogQL `{namespace="mi-demo"} | logfmt` cela donne:
 Ligne de log:
 
 ```log
-0.191.12.2 - - [10/Jun/2021:09:14:29 +0000] "GET /api/plugins/versioncheck HTTP/1.1" 200 2 "-" "Go-http-client/2.0" "13.76.247.102, 34.120.177.193" "TLSv1.2" "US" ""
+x.x.x.x - - [10/Jun/2021:09:14:29 +0000] "GET /api/plugins/versioncheck HTTP/1.1" 200 2 "-" "Go-http-client/2.0" "x.x.x.x, x.x.x.x" "TLSv1.2" "US" ""
 ```
 
-LogQL: `{namespace="mi-demo"} | pattern <ip> - - <_> "<method> <uri> <_>" <status> <size> <_> "<agent>" <_>`
+LogQL: `{namespace="mi-demo"} | pattern "<ip> - - <_> \"<method> <uri> <_>\" <status> <size> <_> \"<agent>\" <_>"`
 
 Champs extraits:
 
 ```txt
-"ip" => "0.191.12.2"
+"ip" => "x.x.x.x"
 "method" => "GET"
 "uri" => "/api/plugins/versioncheck"
 "status" => "200"
@@ -142,8 +142,8 @@ Loki étant fortement intégré à l'écosystème Grafana, il est possible d'uti
 Pour l'exemple suivant, les logs utilisés sont au format apache:
 
 ```log
-10.129.4.2 - - [15/Oct/2024:08:22:34 +0000] "GET / HTTP/1.1" 200 734 "-" "kube-probe/1.26" "-"
-10.131.4.226 - blackboxchargement [15/Oct/2024:08:22:05 +0000] "GET /chargement?limit=1&order=id.desc&select=status:status_chargement HTTP/1.1" 200 - "" "Blackbox Exporter/0.24.0"
+10.x.x.x - - [15/Oct/2024:08:22:34 +0000] "GET / HTTP/1.1" 200 734 "-" "kube-probe/1.26" "-"
+10.x.x.x - blackboxchargement [15/Oct/2024:08:22:05 +0000] "GET /chargement?limit=1&order=id.desc&select=status:status_chargement HTTP/1.1" 200 - "" "Blackbox Exporter/0.24.0"
 ```
 
 Ces lignes représentes les champs suivants (séparé par des espaces):
@@ -170,6 +170,14 @@ La requête LogQL utilisée est la suivante: `rate({namespace="mi-demo", service
 `rate( <expr> [$ auto])`: calcul le nombre d'appel par utilisateur au fil du temps
 
 *La représentation graphique dans l'exemple est une heatmap*
+
+## Limites connues
+
+- **Labels personnalisés** : les labels ou annotations que vous ajoutez à vos pods ne sont pas disponibles comme filtres dans Loki. Pour cibler les logs d'un déploiement précis, filtrez avec les labels `service_name` ou `container`.
+- **Pods terminés** : seuls les logs des pods en cours d'exécution sont collectés. Les logs d'un job ou d'un CronJob de très courte durée, terminé avant d'être collecté, peuvent être absents. Conservez un historique suffisant (`successfulJobsHistoryLimit`, `ttlSecondsAfterFinished`) et consultez les logs du **pod** créé par le job (ArgoCD n'affiche pas de logs sur le CronJob lui-même).
+- **Événements Kubernetes** : les événements (par exemple le motif d'une éviction ou d'une suppression de pod) ne sont pas exposés dans Grafana pour le moment. Ils sont visibles dans l'onglet *Events* de la ressource dans ArgoCD.
+- **Logs de l'infrastructure** : seuls les logs applicatifs de vos namespaces sont accessibles, pas ceux de l'infrastructure qui héberge la plateforme.
+- **Export de logs** : l'interface Grafana limite l'affichage et l'export à 5000 lignes, et l'accès direct à l'API Loki n'est pas ouvert. Pour récupérer un gros volume ou conserver vos logs, mettez en place un [archivage vers un bucket S3](/guide/archive-logs).
 
 ## Aller plus loin
 

@@ -2,14 +2,14 @@
 
 Le déploiement applicatif suit le principe gitOps et donc de "pousser" l'ensemble des manifestes et charts helm sur un repository GIT. Cependant, ce principe ne peut s'appliquer aux secrets afin de ne pas divulger le contenu d'un secret dans l'historique du repository.
 
-La solution que nous proposons aujourd'hui est [SOPS](https://github.com/mozilla/sops). Avec SOPS, vos secrets applicatifs sont poussés chiffrés sur vos dépôts git. Une clé asymétrique est utilisée dont la clé privée n'est connue que du cluster Kubernetes hébergeant votre application et la clé publique accessible à tous les projets.
+CPIN propose 2 solutions de gestion de secrets avec [SOPS](https://github.com/mozilla/sops) et [Vault](https://developer.hashicorp.com/vault). Cette page présente la gestion des secret via SOPS. Pour la gestion des secrets via Vault, voir la page [dédiée](/guide/secrets-vault). Avec SOPS, vos secrets applicatifs sont poussés chiffrés sur vos dépôts git. Une clé asymétrique est utilisée dont la clé privée n'est connue que du cluster Kubernetes hébergeant votre application et la clé publique accessible à tous les projets.
 
-Dans le cas ou vous choisissez l'offre de services de la plateforme SecNumCloud MIOM pour déployer vos applicatifs dans les clusters kubernetes gérés par les équipes Cloud π Native, des paires de clés au format age ont été générées sur les différents clusters et les clés publiques ont été déposées par les admins dans le dépôt `documentation-dso-projets-interne` du GitLab de la plateforme.
+Dans le cas ou vous choisissez l'offre de services de la plateforme SecNumCloud MIOM pour déployer vos applicatifs dans les clusters kubernetes gérés par les équipes Cloud π Native, des paires de clés au format age ont été générées sur les différents clusters et la clé publique de chaque cluster est consultable dans l'onglet **Clusters** du projet, dans la console.
 
 Exportez la variable `AGE_KEY` avec la valeur du cluster souhaité, exemple :
 
 ```bash
-export AGE_KEY=age1g867s7tcftkgkdraz3ezs8xk5c39x6l4thhekhp9s63qxz0m7cgs5kan9a
+export AGE_KEY=<CLE_PUBLIQUE_SOPS_DU_CLUSTER>
 ```
 
 Afin de chiffrer un secret, il faut commencer par créer un objet kubernetes de type SopsSecret par exemple :
@@ -81,7 +81,7 @@ sops:
   azure_kv: []
   hc_vault: []
   age:
-    - recipient: age1g867s7tcftkgkdraz3ezs8xk5c39x6l4thhekhp9s63qxz0m7cgs5kan9a
+    - recipient: age1g867s7tcftkgkdraz3ezs8xk5c39x6l4thhekhp9s63qxz0m7cgs5kan9a # clé d'exemple, la vôtre est dans l'onglet Clusters
       enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
         YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTZFJGdkRzeVJFdDVUVjVS
@@ -121,9 +121,14 @@ spec:
               key: data-name0
 ```
 
+## Dépannage
+
+- **ArgoCD affiche une erreur indiquant que la ressource `SopsSecret` est introuvable (CRD absente)** : l'opérateur SOPS n'est pas installé sur le cluster cible. Ouvrez un ticket en précisant le cluster concerné (voir [Opérateurs](/platform/operators)).
+- **La clé publique à utiliser est propre à chaque cluster** : chiffrez vos secrets avec la clé du cluster sur lequel ils seront déployés (voir plus haut où la retrouver dans la console).
+
 ## Chiffrement partiel
 
-Il est aussi possible de chiffrer **partiellement** le SoapSecret si celui-ci contient des données plus ou moins sensibles si dans le fichier suivant on veut chiffrer que la clé password
+Il est aussi possible de chiffrer **partiellement** le SopsSecret si celui-ci contient des données plus ou moins sensibles si dans le fichier suivant on veut chiffrer que la clé password
 
 ```yaml
 apiVersion: isindir.github.com/v1alpha3
@@ -144,7 +149,7 @@ Il sera possible de définir une **encrypted_regex** qui défini le regex patter
 creation_rules:
   - path_regex: .*newsecret.sops.yaml.*
     encrypted_regex: "^.*password.*$"
-    age: age1g867s7tcftkgkdraz3ezs8xk5c39x6l4thhekhp9s63qxz0m7cgs5kan9a
+    age: <CLE_PUBLIQUE_SOPS_DU_CLUSTER>
 ```
 
 Je chiffre mon secret
@@ -172,7 +177,7 @@ sops:
   azure_kv: []
   hc_vault: []
   age:
-    - recipient: age1g867s7tcftkgkdraz3ezs8xk5c39x6l4thhekhp9s63qxz0m7cgs5kan9a
+    - recipient: age1g867s7tcftkgkdraz3ezs8xk5c39x6l4thhekhp9s63qxz0m7cgs5kan9a # clé d'exemple, la vôtre est dans l'onglet Clusters
       enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
         YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBZU3d0Z2N6QytuaHZWTXBm

@@ -16,10 +16,6 @@
         "link": "/agreement/exploitation"
       },
       {
-        "text": "Bouchons",
-        "link": "/agreement/mocks"
-      },
-      {
         "text": "Observabilité",
         "link": "/agreement/observability"
       },
@@ -44,6 +40,10 @@
       {
         "text": "Compatibilité",
         "link": "/platform/compatibility"
+      },
+      {
+        "text": "Opérateurs",
+        "link": "/platform/operators"
       },
       {
         "text": "Architecture IAM",
@@ -190,12 +190,20 @@
         "link": "/guide/deployment-with-argo"
       },
       {
+        "text": "Exposer son application",
+        "link": "/guide/expose-application"
+      },
+      {
         "text": "Règles kyverno",
         "link": "/agreement/kyverno"
       },
       {
         "text": "Bonnes pratiques",
         "link": "/guide/best-practices"
+      },
+      {
+        "text": "Dépannage",
+        "link": "/guide/troubleshooting"
       },
       {
         "text": "Métriques",

@@ -46,13 +46,13 @@ Condition d'obtention :
 
 Le matériel pédagogique proposé en open-source permet simultanément de former les experts et également leur fournir des outils permettant d'aider à définir le plan d'accompagnement et de formation des équipes *enabling*.
 
-L'évaluation prend en charge la compétence nécessaire à soutenir l'usage de l'offre Cloud native et l'agilité mais ne couvre pas le cadre méthodologique ou les certifications techniques telles que kubernetes, helm, argoCG, etc...  ce sont de _À COMPLÉTER_.
+L'évaluation prend en charge la compétence nécessaire à soutenir l'usage de l'offre Cloud native et l'agilité mais ne couvre pas le cadre méthodologique ou les certifications techniques telles que kubernetes, helm, ArgoCD, etc...  ce sont de _À COMPLÉTER_.
 
 La certification "Cloud Pi Native" est remise par le ministère de l'Intérieur ou via les entités qui ont reçu l'accréditation pour le faire. La certification est remise sous la forme d'un mail et d'un badge numérique.
 Elle est pour l'instant valable pour un an.
 
 Si vous êtes intéressés, avez des questions et/ou suggestions, contactez-nous à:
-<cloudpinative-relations@interieur.gouv.fr>
+<dtnum-brm-contacts@interieur.gouv.fr>
 
 **Dans ce repository vous trouverez un article qui présente l'ensemble des compétences requises:**
 

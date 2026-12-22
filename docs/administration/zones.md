@@ -5,7 +5,7 @@ Une zone désigne un datacenter particulier. Dans le cadre de Cloud Pi Native, i
 - Zone Usuelle: zone pour les projets présentant une sensibilité moindre.
 - Zone Restreinte: zone pour les projets sensibles, plus contraignant au niveau des flux réseaux
 
-L'instructure sur OVH n'est pas concerné par cette notion de zone, aussi il n'existe que le choix **Zone Défaut**
+La PAX n'est pas concernée par cette notion : une seule zone y est disponible.
 
 ## Création d'une zone
 
@@ -18,7 +18,7 @@ Un exemple de création d'une nouvelle zone, les explications se trouvant après
 1. **Nom court de la zone**: Nom court à des fins techniques, aka un id (*pub dans l'exemple*)
 2. **Nom complet de la zone**: Nom qui sera affichée dans la console à destination des utilisateurs (*Zone publique dans l'exemple*)
 3. **Informations supplémentaires sur la zone**: Champ libre pour informer les utilisateurs du but de la zone (*Zone Publique de moindre sensibilité* dans l'exemple)
-4. **Clusters associés**: Quels sont les clusters disponibles dans cette zone particulière ? (*dans l'exemple seul le cluster formation-ovh est associé à la zone*)
+4. **Clusters associés**: Quels sont les clusters disponibles dans cette zone particulière ? (*dans l'exemple seul le cluster formation-app est associé à la zone*)
 
 ## Mise à jour et Suppression
 

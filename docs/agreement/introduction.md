@@ -26,13 +26,13 @@ L'usage de standards industriels largement distribués tel que kubernetes, Gitop
 
 Lorsque que l'équipe projet est prête avec une première base de code fonctionnelle, il est possible de l'intégrer sur l'offre Cloud π Native.
 
-Vous trouverez le détail de cette offre [ici](https://cloud-pi-native.fr/platform/introduction.html)
+Vous trouverez le détail de cette offre [ici](/platform/introduction)
 
 Le cadre interministériel d'utilisaton de l'offre est disponible à l'emplacement suivant : <https://github.com/cloud-pi-native/cct-cloud-native>
 
-Dés que les [prérequis](https://cloud-pi-native.fr/agreement/support.html) sont présents, la souscription à l'offre Cloud π Native est possible en suivant les étapes suivantes :
+Dés que les [prérequis](/agreement/support) sont présents, la souscription à l'offre Cloud π Native est possible en suivant les étapes suivantes :
  - Contacter l’adresse suivante pour faire une demande: dtnum-brm-contacts@interieur.gouv.fr
- - Après acceptation de la demande, l'équipe [Accompagnement](https://cloud-pi-native.fr/agreement/introduction.html#accompagnement) prendra contact avec vous pour la phase d'accompagnement.
+ - Après acceptation de la demande, l'équipe [Accompagnement](/agreement/introduction#accompagnement) prendra contact avec vous pour la phase d'accompagnement.
 
 Enfin, le déploiement s'effectue sur différentes cibles d'hébergement possibles :
 
@@ -73,6 +73,15 @@ Un parcours technique d'apprentissage permettant de valider les prérequis et d'
 - Étape 4 : [Embarquement](/guide/get-started) de l'application sur l'offre
 - Étape 5 : félicitations ! Vous êtes maintenant un utilisateur de la plateforme Cloud π Native et votre application peut passer en production via les principes d'[exploitation et observabilité](/agreement/exploitation) de vos projets.
 
+Pour la prise en main de la console et des outils, un parcours de formation en six travaux pratiques est proposé. Il est à suivre dans cet ordre (détail dans les [tutoriels](/guide/tutorials#parcours-de-formation)) :
+
+1. [Gestion de projet](https://github.com/cloud-pi-native/formation-cpin-gestion-projet)
+2. [Dépôt applicatif](https://github.com/cloud-pi-native/formation-cpin-repo-applicatif)
+3. [Harbor et Trivy](https://github.com/cloud-pi-native/formation-cpin-harbor-trivy)
+4. [Déploiement](https://github.com/cloud-pi-native/formation-cpin-deploiement)
+5. [Gestion des secrets](https://github.com/cloud-pi-native/formation-cpin-gestion-secret)
+6. [Observabilité](https://github.com/cloud-pi-native/formation-cpin-observabilite)
+
 À tout moment, vous pouvez consulter la [documentation détaillée](/platform/introduction) de la plateforme Cloud π Native, son architecture et les services proposés.
 
 Enfin notre [FAQ](/agreement/faq) permet de lister les questions fréquentes de nos clients, et des exemples pour réaliser des bouchons (S3, SMTP, ...).
@@ -80,4 +89,4 @@ Enfin notre [FAQ](/agreement/faq) permet de lister les questions fréquentes de 
 ## Contact
 
 Pour toute information ou demande, veuillez nous contacter à l'adresse suivante : <dtnum-brm-contacts@interieur.gouv.fr>. Nous vous recontacterons au plus vite dès la réception du mail.
-Si vous faites déjà parti des beta testeurs et que vous souhaitez poser des questions ou avoir de l'accompagnement, veuillez nous contacter directement via le serveur Mattermost prévu à cet effet (si vous n'avez pas été ajouté au serveur Mattermost, veuillez contacter l'adresse mail précédente).
+Si vous êtes déjà client de l'offre et que vous souhaitez poser des questions ou avoir de l'accompagnement, veuillez nous contacter directement via le serveur Mattermost prévu à cet effet (si vous n'avez pas été ajouté au serveur Mattermost, veuillez contacter l'adresse mail précédente).

@@ -88,3 +88,35 @@ Remarques générales :
 > En cas de drift, il est **toujours** possible d'utiliser l'application historique, le temps de corriger les drifts.
 
 > :warning: Tant qu'un `drift` est présent, il ne faut **surtout pas** activer la `Synchronisation automatique` depuis les environnements dans la console CPiN au risque de générer des conflits et instabilités entre l'application historique et la nouvelle application. Le passage en `Synchronisation automatique` se fait par le script de migration présenté ci-dessus après suppression des `drifts` par le projet :warning:
+
+## Dépannage
+
+### Je vois deux applications ArgoCD pour le même déploiement
+
+Après une mise à jour de la console, l'application historique (ancien nommage) et la nouvelle application peuvent coexister tant que la migration n'a pas été réalisée sur votre projet. Utilisez l'application historique tant que des `drifts` subsistent (voir [la migration](#migration-des-projets-pour-utiliser-les-nouvelles-applications-argocd-post-version-9-11-5)). Une fois les `drifts` corrigés, demandez à la Service Team de lancer le script de migration : l'application historique est alors supprimée sans toucher aux ressources déployées.
+
+### Mon environnement n'a pas d'application ArgoCD
+
+Vérifiez la [configuration du plugin ArgoCD](/guide/external-services#configuration-des-plugins) du projet : une valeur `*` dans cette configuration peut provoquer la création d'applications ou d'environnements fantômes et empêcher la création de l'application attendue. Retirez-la, puis reprovisionnez le projet.
+
+### J'ai supprimé une application ou un projet dans ArgoCD
+
+**Ne supprimez jamais une application ou un projet depuis l'interface ArgoCD** (hors suppression de ressources autorisée par votre rôle, voir [ArgoCD](/guide/rbac/argocd)). Ces objets sont gérés par la console : un reprovisionnement ne les recrée pas toujours correctement. Si c'est déjà fait, ouvrez un ticket.
+
+### Une action ArgoCD répond `permission denied`
+
+- Sur les déploiements gérés par la console (nouveau mode, voir ci-dessus), les modifications se font depuis la console et GitLab (dépôt d'infrastructure, fichiers values), **pas depuis ArgoCD**. Les actions de modification directe peuvent donc être refusées ou écrasées.
+- Après une mise à jour de la console qui modifie les droits, il peut être nécessaire de **reprovisionner le projet** puis de **vous déconnecter et vous reconnecter** à ArgoCD pour récupérer vos droits.
+- Vos droits dépendent de votre rôle dans le projet : voir [Groupes Keycloak et ArgoCD](/guide/rbac/argocd). Si vous ne voyez plus votre application, vérifiez que vous avez le rôle `DevOps` ou `Développeur` sur le projet.
+
+### Des ressources sont restées après la suppression d'un dépôt d'infrastructure
+
+Si l'environnement n'est pas en synchronisation automatique, la suppression d'un dépôt d'infrastructure dans la console ne supprime pas toujours les ressources qu'il avait déployées. Elles restent dans le namespace et doivent être supprimées depuis ArgoCD (action de suppression de ressources, selon votre rôle) ou, à défaut, via un ticket.
+
+### Les noms de ressources dépassent la limite de longueur
+
+Avec le nommage des applications depuis la version 9.11.5, le nom de l'application est plus long. Si votre chart Helm l'utilise comme nom de release, certains noms de ressources peuvent dépasser la limite de 63 caractères imposée par Kubernetes, ce qui empêche leur création. Il s'agit d'une anomalie connue, prise en compte par l'équipe de la plateforme. En attendant, privilégiez des noms de projet, d'environnement et de dépôt courts, ou ouvrez un ticket : le support peut ajuster le nom de release de l'application.
+
+### Puis-je utiliser la CLI ArgoCD ?
+
+Non, la connexion à la CLI ArgoCD par SSO n'est pas supportée sur la plateforme (la redirection vers `localhost` n'est pas autorisée par Keycloak). Utilisez l'interface web d'ArgoCD.

@@ -6,7 +6,7 @@ La Service Team est l'équipe qui vous accompagne pour embarquer sur l'offre Clo
 
 L'accompagnement technique se fera sur 2 plateformes :
 
-- Plateforme PAX; plateforme non lié aux réseaux interministères et a pour objectif de fournir aux projets un accès plus rapide à la console et aux services Cloud π native. Ainsi les projets peuvent anticiper en effectuat leurs premiers tests.
+- **PAX (plateforme d'accélération)** : environnement Cloud π Native hébergé sur un cloud public (Scaleway), accessible depuis Internet et non relié aux réseaux interministériels. Elle donne aux projets un accès plus rapide à la console et aux services, pour anticiper leurs premiers tests avant le déploiement au ministère.
 
 - Cluster Cloud π native sur les infrastructures du ministère de l'intérieur
 
@@ -40,17 +40,23 @@ En plus de ces prérequis, les éléments suivants sont à fournir par le projet
 
 - Création de compte pour l'accès à la console et aux services
 - Accostage entre la chaine primaire et la chaine secondaire (github action)
-- Contruction des images Docker
+- Construction des images Docker
 - Prise en main de la console :
   - Intégration des projets applicatifs et construction de la chaine de construction sur DSO (gitlab-ci-dso)
   - Intégration des repos d'infra et intégation sur ArgoCD
-  - Accès aux éléments de monitoring
 
 ## Accompagnement sur Cloud π
 
-Identique à l'accompagnement sur OVH plus :
+Identique à l'accompagnement sur PAX, plus :
 - Ouverture de flux
 - Adaptation des triggers de déploiement sur l'environnement Cloud π native
+- Accès aux éléments de monitoring (Grafana n'est pas disponible sur la PAX)
+
+## Accès aux clusters
+
+Les projets n'ont **pas d'accès direct aux clusters** (pas de `kubectl` ni de `oc`) : ils travaillent exclusivement avec les outils mis à disposition par la plateforme, accessibles depuis la Console (GitLab, ArgoCD, Vault, Harbor, Grafana, etc.). ArgoCD permet notamment de suivre l'état des ressources, de consulter les événements et les journaux des pods, de synchroniser une application et, selon le rôle, de supprimer une ressource.
+
+Les opérations qui nécessitent un accès direct au cluster sont réalisées par la Service Team, sur demande via l'outil de ticketing. Voir aussi la page [Dépannage](/guide/troubleshooting).
 
 ## Outils de communication
 

@@ -18,8 +18,8 @@ Dans la suite de cette page :
 ## Import d'un dépôt externe depuis la Console DSO
 
 La déclaration des dépôts externes à synchroniser se fait depuis la **Console** Cloud π Native, une fois que le projet est créé. Les opérations suivantes sont réalisées par la Console DSO :
- - Création d'un groupe GitLab : <NOM_ORGANISATION>/<NOM_PROJET> sur le GitLab interne ;
- - Attribution de droits d'administration sur le groupe GitLab <NOM_ORGANISATION>/<NOM_PROJET> à l'utilisateur qui crée le projet ;
+ - Création d'un groupe GitLab : <SLUG_PROJET> sur le GitLab interne ;
+ - Attribution de droits d'administration sur le groupe GitLab <SLUG_PROJET> à l'utilisateur qui crée le projet ;
  - Création d'un dépôt vide correspondant au dépôt distant dans le groupe ci-dessus ;
  - Création d'un dépôt « miroir » avec les informations de synchronisation permettant de copier le dépôt Git externe vers le dépôt interne créé précédemment.
 
@@ -44,7 +44,7 @@ Deux types de dépôts sont pris en compte par l'offre Cloud π Native :
 
 Les dépôts applicatifs contiennent le code source de vos applications.
 
-Les projets présents sur la plateforme Cloud π Native sont paramétrés pour exécuter un pipeline GitLab CI. Les informations de votre pipeline sont présentes dans le fichier **gitlab-ci-dso.yml**, qui doit être présent à la racine du dépôt externe de votre projet. Pour vous aider à construire vos premiers pipelines GitLab, nous vous proposons, dans la Console de la plateforme Cloud π Native, des modèles pour vous accompagner dans la construction de projets dans différents langages de programmation (Java, Node.js, Python, etc.). Ces modèles sont directement paramétrés avec des variables prédéfinies liées au projet courant. Cependant, ils sont donnés à titre d'exemple et doivent être adaptés aux besoins réels de vos projets.
+Les projets présents sur la plateforme Cloud π Native sont paramétrés pour exécuter un pipeline GitLab CI. Les informations de votre pipeline sont présentes dans le fichier **.gitlab-ci-dso.yml**, qui doit être présent à la racine du dépôt externe de votre projet. Pour vous aider à construire vos premiers pipelines GitLab, nous vous proposons, dans la Console de la plateforme Cloud π Native, des modèles pour vous accompagner dans la construction de projets dans différents langages de programmation (Java, Node.js, Python, etc.). Ces modèles sont directement paramétrés avec des variables prédéfinies liées au projet courant. Cependant, ils sont donnés à titre d'exemple et doivent être adaptés aux besoins réels de vos projets.
 
 Les projets applicatifs sont analysés et construits, et les images de conteneurs construites sont analysées, puis déposées dans le registre d'images de conteneurs Harbor.
 
@@ -64,6 +64,16 @@ Un certain nombre de variables prédéfinies s'ajoutent aux variables standard d
  - VAULT_AUTH_ROLE : chemin dans l'URL d'accès à Vault pour la récupération des rôles à partir des appels GitLab ;
  - VAULT_SERVER_URL : URL d'accès à l'instance Vault (gestionnaire de secrets).
 
+### Limites et bonnes pratiques de build
+
+- **Nom du fichier** : le fichier de pipeline de la chaîne DSO est `.gitlab-ci-dso.yml`, à la racine du dépôt. En cas d'erreur `Missing CI config file` ou d'étapes inattendues, vérifiez son nom et son emplacement.
+- **Runners** : les pipelines de la plateforme s'exécutent sur les runners fournis, qui accèdent aux services internes (Nexus, Harbor, Vault, SonarQube). Un runner externe n'est donc pas supporté.
+- **Artefacts** : conservez uniquement ce qui est nécessaire aux jobs suivants. Ne publiez pas `node_modules`, `.git` ou les dossiers de dépendances : un artefact trop volumineux est refusé (erreur HTTP 413).
+- **Mémoire** : les jobs disposent d'une mémoire limitée. Un build qui consomme trop est interrompu (`Killed`). Préférez un `Dockerfile` en plusieurs étapes (*multi-stage*) pour compiler et installer les dépendances dans des étapes séparées, et évitez de lancer plusieurs builds gourmands en parallèle.
+- **Builds inutiles** : limitez les jobs avec `rules:changes` pour ne reconstruire une image que si les fichiers concernés ont changé, et utilisez des ConfigMaps pour les configurations qui varient selon l'environnement plutôt que de reconstruire l'image.
+
+En cas d'échec d'un job, consultez la page [Dépannage](/guide/troubleshooting#pipeline-en-echec).
+
 ### Dépôts de sources d'infrastructure applicative
 
 Conformément aux principes *GitOps*, les déploiements sur l'orchestrateur de conteneurs (celui de la plateforme Cloud π Native ou le vôtre) sont pilotés par un dépôt Git contenant les manifestes Kubernetes, des charts **Helm** ou **Kustomize**. Ces dépôts de code, appelés dépôts d'infrastructure, permettent de déployer vos images de conteneurs, ainsi que vos objets Kubernetes (services, ingress, configmaps, etc.).
@@ -73,7 +83,7 @@ Ces dépôts de sources sont utilisés par Argo CD afin de déployer l'infrastru
 ## Gestion des ressources GitLab par la Console
 
 La Console Cloud π Native pilote l'ensemble des ressources GitLab créées dans
-le groupe du projet (`<NOM_ORGANISATION>/<NOM_PROJET>`) lors de chaque
+le groupe du projet (`<SLUG_PROJET>`) lors de chaque
 **provisionnement** et **reprovisionnement**. Elle maintient un état de
 cohérence : les dépôts présents sur le GitLab interne sont comparés à ceux
 déclarés dans la Console, et les dépôts non conformes sont supprimés.
@@ -121,6 +131,10 @@ Console pour créer, modifier et supprimer les dépôts d'un projet.
 > reprovisionnement est lancé alors qu'une suppression est déjà en cours, la
 > Console ignore l'erreur transitoire `already marked for deletion` et poursuit
 > la réconciliation.
+
+## Fonctionnalités non disponibles
+
+- **GitLab Pages** n'est pas activé sur le GitLab de la plateforme. La demande est suivie dans l'[issue #1636 du dépôt de la console](https://github.com/cloud-pi-native/console/issues/1636). En attendant, hébergez vos pages statiques comme une application classique (voir [Exposer son application](/guide/expose-application)).
 
 ## Schéma de fonctionnement
 Le schéma ci-dessous présente le fonctionnement général :

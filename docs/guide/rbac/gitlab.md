@@ -58,3 +58,16 @@ Ce que chaque rôle Console obtient réellement dans GitLab :
 | Identité OIDC / groupes Keycloak   | **Keycloak**              |
 | Groupes GitLab, membres & niveaux  | **Console** (automatique) |
 | Application des droits             | **GitLab**                |
+
+## 5. Obtenir le rôle Maintainer
+
+Depuis la version **9.29.0** de la Console, le niveau **Maintainer** dans GitLab s'obtient uniquement en ayant, dans la Console, le rôle **Administrateur** ou **DevOps** sur le projet (voir [Rôles](/guide/roles)) :
+
+1. Demandez à un Administrateur du projet de vous attribuer le rôle **DevOps** dans la Console (onglet « Equipe », voir [Gestion des équipes](/guide/team)).
+2. Si le niveau n'est pas appliqué immédiatement, utilisez le bouton *Reprovisionner le projet* (voir [Gestion des projets](/guide/projects-management)), puis reconnectez-vous à GitLab.
+
+Ce droit est conservé aux synchronisations suivantes, contrairement à un droit posé à la main dans GitLab (voir point 3).
+
+::: warning Versions antérieures à 9.29.0
+Avant cette version, les rôles de la Console n'étaient pas tous traduits en niveaux GitLab. Le niveau **Maintainer** était donné manuellement par l'équipe de support, sur demande (ticket de type « Droit Maintainer », avec l'e-mail de la personne et l'identifiant numérique du **groupe GitLab** du projet, visible dans le menu « ⋮ » de la page du groupe). Ces droits manuels pouvaient être perdus lors d'un reprovisionnement. Si vous êtes sur une version antérieure, contactez le support.
+:::

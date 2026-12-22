@@ -2,6 +2,21 @@
 
 Choisir entre un déploiement via le dépôt d'Infrastructure As Code `Manifestes` ou `Helm` lors de l'ajout du dépôt d'infrastructure dans la console.
 
+## Parcours de formation
+
+Les travaux pratiques de la formation Cloud π Native sont à suivre dans cet ordre. Chaque dépôt contient un `README.md` qui décrit les étapes ; le README du premier dépôt est le point d'entrée du parcours et renvoie vers la suite.
+
+> Nécessite un compte sur l'environnement de formation. Ces tutoriels sont réalisés lors des sessions de formations et il sonr rappelés ici à titre d'information.
+
+| Ordre | Dépôt | Contenu |
+| ----- | ----- | ------- |
+| 1 | <https://github.com/cloud-pi-native/formation-cpin-gestion-projet> | Création du projet, d'un rôle en lecture seule et ajout d'un membre ; présentation des dépôts et des environnements |
+| 2 | <https://github.com/cloud-pi-native/formation-cpin-repo-applicatif> | Ajout du dépôt applicatif, du fichier `.gitlab-ci-dso.yml`, synchronisation des dépôts, build et consultation de SonarQube |
+| 3 | <https://github.com/cloud-pi-native/formation-cpin-harbor-trivy> | Consultation de Harbor et de Trivy, visualisation des vulnérabilités |
+| 4 | <https://github.com/cloud-pi-native/formation-cpin-deploiement> | Ajout d'un chart Helm, création d'un environnement et d'un déploiement, suivi dans ArgoCD |
+| 5 | <https://github.com/cloud-pi-native/formation-cpin-gestion-secret> | Création d'un secret avec SOPS puis avec Vault |
+| 6 | <https://github.com/cloud-pi-native/formation-cpin-observabilite> | Dashboards Grafana et dashboard as code (Grafana n'est pas disponible sur la PAX) |
+
 ## Déployer une application stateless
 
 Tutoriel de déploiement d'un serveur web servant une page html statique.
@@ -83,11 +98,11 @@ Ce mock contenant les outils suivants:
 
 Pour l'utiliser, forker le dépôt et modifier le chart helm.
 
-Il est accompagné d'un autre chart helm disponible [ici](https://github.com/cloud-pi-native/mock-data-tooling-minio) permettant d'installer un S3 (minio) avec un certain nombre de buckets créés par défaut.
+Il est accompagné d'un autre chart helm disponible [ici](https://github.com/cloud-pi-native/mock-data-tooling-minio) permettant d'installer un S3 (minio) avec un certain nombre de buckets créés par défaut. MinIO n'étant plus supporté, pour un S3 de test consultez plutôt la page [Bouchons](/agreement/mocks#bucket-s3) (Garage).
 
 ### INES et Passage 2
 
-Une fois que vous avez validé votre déploiement sur la console DSO d'OVH, la suite logique est de répéter ce procédé au sein du réseau ministériel. Et dépendamment des besoins de votre application, vous aurez besoin ou non de communiquer avec les équipes de Passage2 et d'INES.
+Une fois que vous avez validé votre déploiement sur la PAX, la suite logique est de répéter ce procédé au sein du réseau ministériel. Et dépendamment des besoins de votre application, vous aurez besoin ou non de communiquer avec les équipes de Passage2 et d'INES.
 
 Pour vous aider, un mock a été mis en place [ici](https://github.com/cloud-pi-native/helm-projects-mocks/)
 

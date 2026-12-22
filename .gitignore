@@ -10,6 +10,8 @@
 # KDE directory preferences
 .directory
 
+.token
+openproj
 # Linux trash folder which might appear on any partition or disk
 .Trash-*
 
@@ -370,3 +372,4 @@ secrets.json
 .netrc
 .npmrc
 .pypirc
+Claude outputs/

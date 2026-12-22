@@ -19,7 +19,9 @@ Ce nouveau système permet notamment :
 
 Pour utiliser ce nouveau système, les permissions doivent être ajoutées dans la gestion des rôles du projet.
 
-Depuis l'onglet **Rôles**, modifier le rôle concerné puis activer les droits :
+Les rôles système créés par défaut (Administrateur, DevOps, Développeur, Lecture seule, Sécurité) ne sont pas modifiables. Pour donner ces droits, il faut donc créer un rôle personnalisé ou utiliser le rôle Administrateur : le rôle DevOps n'a pas le droit de gérer les déploiements.
+
+Depuis l'onglet **Rôles**, modifier le rôle concerné (ou en créer un) puis activer les droits :
 
 - **Voir les déploiements** : permet de visualiser les déploiements et leurs configurations.
 - **Gérer les déploiements** : permet de créer, éditer et supprimer des déploiements.

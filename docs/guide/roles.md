@@ -56,6 +56,10 @@ Le champ `Nom du rôle` permet de choisir le nom du rôle à créer.
   - Gérer les dépôts : Permet de créer, éditer, supprimer des dépôts
   - Voir les dépôts : Permet de visualiser tous les dépôts et leurs configurations
 
+- Déploiements
+  - Gérer les déploiements : Permet de créer, éditer et supprimer des déploiements
+  - Voir les déploiements : Permet de visualiser tous les déploiements et leurs configurations
+
 Cliquer sur `Enregistrer` pour créer le rôle.
 
 ### Ajouter/retirer des membres à un rôle
@@ -89,8 +93,6 @@ Pour les identifier, vérifier que les champs de paramétrage sont non modifiabl
 La Console est la source de vérité des rôles projet. Selon les intégrations actives et le niveau de synchronisation, l'affectation à un rôle peut se traduire par des droits visibles dans des services externes.
 
 Si aucune intégration externe n'est active, la vérification se fait uniquement dans la Console (onglets `Équipe` et `Rôles`).
-
-À ce jour, GitLab est le service intégré pour ce contrôle : la correspondance groupes Keycloak → niveaux d'accès est détaillée dans la fiche [Groupes Keycloak et GitLab](/guide/rbac/gitlab).
 
 ## Exemple de rôle
 
