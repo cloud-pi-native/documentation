@@ -21,7 +21,7 @@ Sur GitLab:
 
 Toutes les images déployées sur la plateforme Cloud π Native doivent :
   - Etre construite par l'offre
-  - Faire partie des repo publics autorisés par exemple Bitnami (règle non encore mise en place)
+  - Faire partie des repo publics autorisés par exemple les images officielles de Docker Hub (règle non encore mise en place)
 
 Afin de construire une image personnalisée, il est nécessaire de créer un Dockerfile dans son repo de sources applicative et d'intégrer la construction de cette image dans l'étape de construction de l'application.
 
@@ -49,11 +49,11 @@ CMD [ "command_to_execute"]
 
 ### Puis-je pousser directement un binaire non construit par l'offre Cloud π Native ?
 
-Toutes les images et librairies utilisées sur la plateforme doivent être construites par la chaine DSO ou être disponibles sur les repos publics dont l'auteur est reconnu et autorisé (par exemple bitnami).
+Toutes les images et librairies utilisées sur la plateforme doivent être construites par la chaine DSO ou être disponibles sur les repos publics dont l'auteur est reconnu et autorisé (par exemple les images officielles de Docker Hub).
 
 Il n'est pas possible d'uploader un binaire directement sur le gestionnaire d'artefacts (Nexus) en dehors de la chaine de construction DSO.
 
-Ainsi, il est possible d'utiliser une image non construite sur DSO, par exemple, bitnami/postgresql, en revanche il est interdit d'utiliser my-nickname/postgresql ni de faire un docker push d'une image construite sur son poste.
+Ainsi, il est possible d'utiliser une image non construite sur DSO, par exemple, l'image officielle postgres, en revanche il est interdit d'utiliser my-nickname/postgresql ni de faire un docker push d'une image construite sur son poste.
 
 ### Quelles sont les contraintes génériques d'Openshift par rapport à Kubernetes ?
 
@@ -92,23 +92,38 @@ Si cela ne corrige pas le pb, ajouter dans le fichier .gitlab-ci.dso.yml la vari
 
 ### Comment déployer une base postgreSQL via manifests ?
 
-Le fichier manifest suivant présente le déploiement d'un service [PostgreSQL](/examples/postgres.yaml) à partir d'une image bitnami. Il peut servir de base pour un déploiement manuel d'une instance PostgreSQL. Pour un déploiement plus complexe, par exemple avec une gestion du clustering, il est préférable d'utiliser un déploiement par chart Helm ou par opérateur.
+Le fichier manifest suivant présente le déploiement d'un service [PostgreSQL](/examples/postgres.yaml) à partir de l'image officielle PostgreSQL. Il peut servir de base pour un déploiement manuel d'une instance PostgreSQL. Pour un déploiement plus complexe, par exemple avec une gestion du clustering, il est préférable d'utiliser un déploiement par chart Helm ou par opérateur.
 
 ### Comment déployer une base postgreSQL via un chart Helm ?
 
 L'utilisation de chart Helm est une autre solution pour déployer une base de données PostgreSQL pour son application. Helm permet de déclarer des dépendances vers d'autres charts Helm existants. Ainsi, il est possible de packager son application sous la forme d'un chart Helm et de déclarer une dépendances vers un chart de base de données postgreSQL.
 
-Voici un exemple de déclaration de dépendances vers le chart Helm de PostgreSQL de Bitnami :
+Voici un exemple de déclaration de dépendances vers le chart Helm PostgreSQL de CloudPirates, utilisé dans la formation :
 ```yaml
 dependencies:
-  - name: postgresql
-    version: 12.2.2
-    repository: "https://charts.bitnami.com/bitnami"
+  - name: postgres
+    version: "0.11.1"
+    repository: "oci://registry-1.docker.io/cloudpirates"
 ```
 
-la configuration de chart Helm se fait
+La configuration de la base se fait dans la section `postgres` du fichier `values.yaml` de votre chart, par exemple :
+```yaml
+postgres:
+  fullnameOverride: postgres
+  auth:
+    existingSecret: pg-secret # secret géré avec SOPS ou Vault
+    username: "userdemo"
+    database: "userdemo"
+  resources:
+    limits:
+      memory: "512Mi"
+      cpu: "500m"
+    requests:
+      memory: "512Mi"
+      cpu: "100m"
+```
 
-Un exemple complet est présent sur le tutoriel de déploiement [dso-tuto-java-helm](https://github.com/cloud-pi-native/tuto-java-infra-helm.git)
+Un exemple complet est présent dans le dépôt de la formation [formation-cpin-deploiement](https://github.com/cloud-pi-native/formation-cpin-deploiement).
 
 ### Comment déployer une base postgreSQL via un opérateur ?
 

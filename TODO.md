@@ -1,0 +1,76 @@
+# TODO documentation
+
+Modifications identifiées lors de l'audit de la documentation (22/12/2026) et **non réalisées**. Le plan complet est dans `Claude outputs/audit-documentation-cpin.md` (ignoré par git).
+
+## Partie administration (reportée)
+
+- [ ] `docs/administration/organisations.md` : supprimer la page (organisations supprimées depuis la v9) et son entrée dans `docs/.vitepress/sidebar.json`.
+- [ ] `docs/administration/introduction.md` : retirer Organisations et Quotas ; ajouter Rôles, Jetons, Chaînes de service, Réglages système ; corriger « Jounaux » (aussi dans `sidebar.json`).
+- [ ] `docs/administration/environnements.md` : retirer les quotas (intro, étape 2, mise à jour). L'image `environnement_creation.png` reste en l'état (décision : références OVH acceptables côté administration, mais elle montre encore les quotas).
+- [ ] `docs/administration/plugins.md` : indiquer que depuis la console 9.29.0 le backend ne charge plus de plugins externes ; remplacer « Mes services » par « Services externes » (ligne 17).
+- [ ] `docs/administration/zones.md` et `environnements.md` : le texte dit `formation-app` alors que les captures montrent `formation-ovh`. Aligner texte et captures.
+
+## Guide d'installation (conservé en l'état)
+
+- [ ] `docs/installation/` décrit `install.yaml`, absent du `socle` (remplacé par `install-gitops.yaml`). Écarts : cluster d'administration avec Vault et Argo CD requis, Kubernetes supporté (pas seulement OpenShift), Kubed retiré, versions d'images anciennes, références Bitnami (`configuration.md`, `installation.md`, `versions.md`). Référence : `https://github.com/cloud-pi-native/socle/blob/main/INSTALL.md` et `versions.md`.
+- [ ] Ancres cassées : `configuration.md:196`, `installation.md:5, 27`, `versions.md:19, 22`, `uninstallation.md:56`.
+
+## Changelog
+
+- [ ] `docs/guide/changelog.md` : s'arrête à la v9 (février 2025). Compléter jusqu'à la dernière version, ou renvoyer vers `CHANGELOGS/` du dépôt `console`. Versions à couvrir à définir.
+
+## Section 2 (contradictions) : points restant à vérifier
+
+- [ ] `docs/guide/secrets-vault.md:21` : le cubbyhole est dit « commun à tous les projets ». Il est privé à chaque jeton (garder la consigne de ne pas l'utiliser).
+- [ ] `docs/guide/secrets-vault.md:156` : `<organisation>-<nom du projet>` devient le slug du projet ; `mi-vaultdemo` ne correspond pas à `mi-demovault`.
+- [ ] `docs/guide/best-practices.md:249` : les flux sont laissés au projet, alors que des règles Kyverno automatiques autorisent déjà le même namespace, l'ingress, le logging et le monitoring (`agreement/kyverno.md`).
+- [ ] `docs/guide/best-practices.md:47` vs `docs/platform/compatibility.md:10` : préciser « racine en lecture seule, écriture par volume monté ».
+- [ ] `docs/agreement/labels-list.md` duplique la section labels de `best-practices.md` et n'est pas dans le menu : garder une seule source.
+- [ ] `docs/guide/images-sign.md:95` : l'image `bitnami/cosign:2.4.1-debian-12-r0` n'est plus disponible en tag versionné sur `docker.io/bitnami` (depuis le 28/08/2025).
+- [ ] `docs/agreement/mocks.md` : page obsolète (TODO dans la page), retirée du menu.
+
+## Section 4 : formation (autres dépôts, manuel)
+
+- [ ] `formation-cpin-repo-applicatif`, `deploiement`, `gestion-secret`, `harbor-trivy`, `observabilite` : lien mort `formation-cpin-repo-applicatif/tree/tuto` dans les README (branche inexistante, utiliser `main`).
+- [ ] `formation-cpin-harbor-trivy/README.md:51` : le tag annoncé est `tuto`, celui du TP est `main`.
+- [ ] `formation-cpin-deploiement/templates/secret.yaml` : mot de passe en base64, donc lisible. L'annoncer comme volontaire et temporaire, ou le chiffrer.
+- [ ] `formation-cpin-deploiement` : le chart n'a pas les labels `app`, `env`, `tier` exigés par Kyverno en production.
+- [ ] `formation-cpin-gestion-secret/sops/img/cle-sops-clusters.png` : ancien domaine en `.com`.
+- [ ] PDF « Formation technique v0.3 » : p. 31 `.gitlab-ci-dso.yaml` → `.yml` ; p. 44 annotation ou label `exposition` à confirmer ; p. 74 certification par formulaire Google, le site renvoie vers une démarche simplifiée.
+
+## Autres dépôts (section 1.6, manuel)
+
+- [ ] `helm-projects-mocks` : `Chart.yaml` (nom `dso-chart-ovh`, description), `README.md:3`, `values.yaml:257` (`env: ovh`).
+- [ ] `exemples_ServiceTeam` : `.sops.yaml`, `secrets/sops/` (dossiers et fichiers `ovh`), `sso/keycloak/values.yaml:1`.
+
+## Section 5 : reste
+
+- [ ] `docs/guide/logs/loki.md` : vérifier la relecture des définitions de labels.
+- [ ] `docs/agreement/faq.md` : la section « Comment déployer une base postgreSQL via un opérateur ? » est vide ; deux autres sections vides (lignes ~121, 217, 219) ; phrase tronquée ligne ~117.
+
+## Section 6 : sujets manquants
+
+- [ ] Nouvelle page « PAX et MI : les différences » (PDF de formation p. 72) : S3 (service Gen2 au MI, S3 externe ou MinIO sur PAX), sortie réseau (proxy/INES au MI, directe sur PAX), certificats des domaines internes et CDS propres au MI, Passage2 et INES absents de PAX, Kubernetes proche d'OpenShift sur PAX avec des différences de sécurité, un déploiement réussi sur PAX ne garantit pas un déploiement identique au MI.
+- [ ] Nouvelle page « Exposer son application » (PDF p. 42-44) : Ingress, wildcard DNS par cluster sur PAX (onglet Clusters), CDS et OpenCDS au MI, FIP Internet et RIE.
+- [ ] Glossaire : définir CDS et INES (développés à fournir). NP (Non Protégé) et DR (Diffusion Restreinte) sont définis dans `agreement/introduction.md`.
+- [ ] Zones : harmoniser « Usuelle », « NP », « NR », « Défaut » et « DSO ».
+- [ ] `docs/guide/secrets-management.md:7` : « SecNumCloud MIOM » alors que le PDF (p. 7) parle de « garanties équivalentes ».
+- [ ] Contenus vides : `docs/platform/roadmap.md` ; « À COMPLÉTER » dans `docs/certification/certification.md:21, 49`.
+- [ ] `docs/platform/compatibility.md` : deux sections « Prérequis techniques ».
+- [ ] `docs/services/gitlab.md:94` présente `infra-apps` comme le dépôt d'infrastructure du projet ; la formation le dit inutilisé.
+
+## Section 7 : liens, coquilles, images (non commencée)
+
+- [ ] Liens : `guide/dashboardsecurite.md:24` (`/img/guide/kyverno.png` → `kyverno_dashboard.png`), `guide/projects-management.md:5` (viser `/guide/environments-management`), `README.md:110` (`docs/guilde/` → `docs/guide/`), `platform/introduction.md:14` (`console/blob/main/misc/plugins.md` n'existe plus), liens absolus à rendre relatifs (`agreement/introduction.md`, `services/sonarqube.md:14`).
+- [ ] Coquilles (16) : Jounaux, Dasboard, logcielle ×4, SonaQube, contruction ×2, GiHub, SoapSecret, gitab.com, herbéger, dashbords, kuztomize, articfact, featues, namesapce, argoCG, enrollement.
+- [ ] 42 images non référencées (dont tout `guide/kibana/`) : vérifier chaque nom avec `git grep` avant suppression ; garder `guide/kyverno_dashboard.png`. Supprimer `environnement/create-env.png`.
+- [ ] Images à refaire, laissées en l'état : `onboarding-process.png`, `cluster-env.png`, `mocks-argo.png` (références OVH) ; capture `monprojet_secrets.png` déjà mise à jour.
+
+## Contrôles finaux
+
+```bash
+git grep -n -i -I ovh -- docs README.md
+git grep -n -I 'numerique-interieur\.com' -- docs        # seul support.dev doit rester
+git grep -n 'console/reader' -- docs
+pnpm install --frozen-lockfile && pnpm run build         # signale les liens internes morts, pas les ancres
+```

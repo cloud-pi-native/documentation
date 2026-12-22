@@ -264,5 +264,5 @@ spec:
       tier: frontend
   ingress:
   - ports:
-    - port: 80
+    - port: 8080
 ```

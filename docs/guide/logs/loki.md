@@ -35,12 +35,12 @@ Certains labels sont statiques (générés par l'équipe CPiN) et il est aussi p
 Pour les labels statiques:
 
 - cluster: nom du cluster où est déployée l'application
-- container:
-- job:
+- container: nom du container ayant produit le log
+- job: nom du job ayant exécuté le pod/container
 - namespace: le namespace où est le pod générant les logs
-- service_name:
+- service_name: nom du service ayant lancé le pod
 - stream: la sortie des logs, stdout ou stderr
-- tenant:
+- tenant: identifiant du tenant
 
 ### Labels dynamiques
 
