@@ -55,6 +55,12 @@ ArgoCD :
 - [ ] Tableau des actions ArgoCD autorisées sur un déploiement v2 et sur un déploiement historique (édition de ressource, scale, restart, pause/resume, création de job, suppression de pod, logs) pour `docs/guide/rbac/argocd.md`. À confirmer avec l'équipe socle (ticket #1389).
 - [ ] FAQ : astuce du CronJob suspendu pour les opérations ponctuelles en l'absence de `kubectl` (ticket #524), à ajouter si souhaité.
 
+Opérateurs (page `docs/platform/operators.md`) :
+- [ ] Valider la liste des opérateurs et services réellement fournis aux projets (CloudNativePG et plugin Barman Cloud, opérateur SOPS, Vault Secrets Operator, cert-manager, Strimzi, KEDA ?, PGEdge ?, trust-manager ?) et si cela varie entre cluster mutualisé et cluster dédié. Les tickets citent aussi PGEdge (#1421, #1422) et KEDA, sans statut clair d'offre.
+- [ ] Préciser la politique de cert-manager : `Issuer` namespacé autorisé, `ClusterIssuer` refusé (ticket #1281) ; HTTPS automatique et classe d'ingress par défaut (ticket #569).
+- [ ] Compléter l'exemple CloudNativePG de la FAQ : `ObjectStore` complet, `ScheduledBackup`, limite connue de la politique de rétention (`retentionPolicy`) sur certains stockages S3 (tickets #535, #559). Valider l'exemple avec la version réellement installée.
+- [ ] Où retrouver la version d'un opérateur côté projet (dashboard Trivy Operator, ticket #1468) : confirmer.
+
 Observabilité :
 - [ ] Rétention : `docs/agreement/observability.md` annonce 6 mois pour les logs et 1 an (prod) pour les métriques. Un ticket de 2024 parlait de 7 jours glissants (ancienne solution Kibana) et le ticket #1266 (octobre 2026) évoque une saturation du stockage S3 de Loki et un « sujet rétention / limite de débit » en suspens. Confirmer les durées réelles (logs, métriques prod et hors prod) et les limites de débit.
 - [ ] Contrainte sur le nom d'un environnement pour l'observabilité (« pas de tiret », ticket #105 de 2024) : toujours valable ? Et prérequis d'activation (environnement vide pour initialiser les composants).

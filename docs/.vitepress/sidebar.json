@@ -42,6 +42,10 @@
         "link": "/platform/compatibility"
       },
       {
+        "text": "Opérateurs",
+        "link": "/platform/operators"
+      },
+      {
         "text": "Architecture IAM",
         "link": "/platform/iam"
       },

@@ -121,6 +121,11 @@ spec:
               key: data-name0
 ```
 
+## Dépannage
+
+- **ArgoCD affiche une erreur indiquant que la ressource `SopsSecret` est introuvable (CRD absente)** : l'opérateur SOPS n'est pas installé sur le cluster cible. Ouvrez un ticket en précisant le cluster concerné (voir [Opérateurs](/platform/operators)).
+- **La clé publique à utiliser est propre à chaque cluster** : chiffrez vos secrets avec la clé du cluster sur lequel ils seront déployés (voir plus haut où la retrouver dans la console).
+
 ## Chiffrement partiel
 
 Il est aussi possible de chiffrer **partiellement** le SopsSecret si celui-ci contient des données plus ou moins sensibles si dans le fichier suivant on veut chiffrer que la clé password

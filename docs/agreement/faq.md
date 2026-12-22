@@ -127,6 +127,36 @@ Un exemple complet est présent dans le dépôt de la formation [formation-cpin-
 
 ### Comment déployer une base postgreSQL via un opérateur ?
 
+La plateforme propose l'opérateur [CloudNativePG](https://cloudnative-pg.io/) (voir [Opérateurs](/platform/operators)). Vous déclarez dans votre dépôt d'infrastructure une ressource `Cluster` dans le namespace de votre projet, qui respecte les [règles Kyverno](/agreement/kyverno) (labels, `requests` et `limits`). Exemple à adapter :
+
+```yaml
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: ma-base
+  labels:
+    app: mon-application
+    env: dev
+    tier: backend
+spec:
+  instances: 2
+  storage:
+    size: 5Gi
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+```
+
+Pour sauvegarder la base vers un stockage S3, l'opérateur utilise le **plugin Barman Cloud** : vous référencez dans le `Cluster` une ressource `ObjectStore` (groupe `barmancloud.cnpg.io`) que vous créez dans votre namespace, avec les paramètres de votre bucket S3 et le secret contenant les identifiants.
+
+> Si ArgoCD indique que la ressource `ObjectStore` (ou tout autre CRD) est introuvable, le plugin n'est pas installé sur votre cluster : ouvrez un ticket. Voir [Opérateurs](/platform/operators).
+
+Surveillez la taille des volumes, en particulier celui des journaux d'écriture (WAL), qui doit rester dimensionné pour éviter que la base ne démarre plus (voir [Bonnes pratiques](/guide/best-practices#volumes-persistants)).
+
 ## Exploitation
 
 Questions concernant l'exploitabilité et l'observabilité des applications
