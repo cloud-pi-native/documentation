@@ -61,7 +61,32 @@ Modifications identifiées lors de l'audit de la documentation (22/12/2026) et *
 
 ## Section 7 : images inutilisées (liens et coquilles faits)
 
-- [ ] 37 images ne sont référencées par aucune page (vérifié avec `git grep` sur le nom de fichier). À supprimer après validation : tout `guide/kibana/` (9 fichiers) et `guide/kibana_*.png` (2), `tuto/` (11), `guide/roles/` (2), `iam/` (2), `environnement/create-env.png`, `guide/grafana_dashboard_submenu.png`, `guide/services/configuration-plugins.png`, `team/permission-environnement.png`, `agreement/acces_services_observabilité.png`, `gitlab.svg`, `sonarqube.svg`, `vault.svg`. Images de la partie administration (`console_admin/cluster_liste.png`, `console_admin/quota_creation.png`, `environnement/quota-env.png`) à traiter avec l'administration.
+- [ ] 28 images ne sont référencées par aucune page (vérifié avec `git grep` sur le nom de fichier). Le dossier `guide/kibana/` (9 fichiers) est déjà supprimé. Reste à supprimer après validation :
+  - `docs/public/img/guide/kibana_authorize_access.png`
+  - `docs/public/img/guide/kibana_login_openshift.png`
+  - `docs/public/img/tuto/2tuto-acces-services.png`
+  - `docs/public/img/tuto/2tuto-commander-projet.png`
+  - `docs/public/img/tuto/2tuto-creer-projet-termine.png`
+  - `docs/public/img/tuto/2tuto-creer-projet.png`
+  - `docs/public/img/tuto/3tuto-depots-ajouter-gitlab-ci.png`
+  - `docs/public/img/tuto/3tuto-depots-ajouter-ok.png`
+  - `docs/public/img/tuto/3tuto-environnement.png`
+  - `docs/public/img/tuto/4argocd-app-details.png`
+  - `docs/public/img/tuto/4argocd.png`
+  - `docs/public/img/tuto/etat-services.png`
+  - `docs/public/img/guide/roles/membres.png`
+  - `docs/public/img/guide/roles/recap_membres_projet.png`
+  - `docs/public/img/iam/console-home.png`
+  - `docs/public/img/iam/gitlab-group-members.png`
+  - `docs/public/img/environnement/create-env.png`
+  - `docs/public/img/guide/grafana_dashboard_submenu.png`
+  - `docs/public/img/guide/services/configuration-plugins.png`
+  - `docs/public/img/team/permission-environnement.png`
+  - `docs/public/img/agreement/acces_services_observabilité.png`
+  - `docs/public/img/gitlab.svg`
+  - `docs/public/img/sonarqube.svg`
+  - `docs/public/img/vault.svg`
+  - Partie administration, à traiter avec l'administration : `docs/public/img/console_admin/cluster_liste.png`, `docs/public/img/console_admin/quota_creation.png`, `docs/public/img/environnement/quota-env.png`
 - [ ] Coquille « Jounaux » restante, côté administration : `docs/.vitepress/sidebar.json:305` et `docs/administration/introduction.md:14`.
 - [ ] Images à refaire, laissées en l'état : `onboarding-process.png`, `cluster-env.png`, `mocks-argo.png` (références OVH).
 
