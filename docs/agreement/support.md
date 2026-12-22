@@ -44,13 +44,13 @@ En plus de ces prérequis, les éléments suivants sont à fournir par le projet
 - Prise en main de la console :
   - Intégration des projets applicatifs et construction de la chaine de construction sur DSO (gitlab-ci-dso)
   - Intégration des repos d'infra et intégation sur ArgoCD
-  - Accès aux éléments de monitoring
 
 ## Accompagnement sur Cloud π
 
 Identique à l'accompagnement sur PAX, plus :
 - Ouverture de flux
 - Adaptation des triggers de déploiement sur l'environnement Cloud π native
+- Accès aux éléments de monitoring (Grafana n'est pas disponible sur la PAX)
 
 ## Outils de communication
 

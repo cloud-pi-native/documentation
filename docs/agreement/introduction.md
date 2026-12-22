@@ -73,6 +73,15 @@ Un parcours technique d'apprentissage permettant de valider les prérequis et d'
 - Étape 4 : [Embarquement](/guide/get-started) de l'application sur l'offre
 - Étape 5 : félicitations ! Vous êtes maintenant un utilisateur de la plateforme Cloud π Native et votre application peut passer en production via les principes d'[exploitation et observabilité](/agreement/exploitation) de vos projets.
 
+Pour la prise en main de la console et des outils, un parcours de formation en six travaux pratiques est proposé. Il est à suivre dans cet ordre (détail dans les [tutoriels](/guide/tutorials#parcours-de-formation)) :
+
+1. [Gestion de projet](https://github.com/cloud-pi-native/formation-cpin-gestion-projet)
+2. [Dépôt applicatif](https://github.com/cloud-pi-native/formation-cpin-repo-applicatif)
+3. [Harbor et Trivy](https://github.com/cloud-pi-native/formation-cpin-harbor-trivy)
+4. [Déploiement](https://github.com/cloud-pi-native/formation-cpin-deploiement)
+5. [Gestion des secrets](https://github.com/cloud-pi-native/formation-cpin-gestion-secret)
+6. [Observabilité](https://github.com/cloud-pi-native/formation-cpin-observabilite)
+
 À tout moment, vous pouvez consulter la [documentation détaillée](/platform/introduction) de la plateforme Cloud π Native, son architecture et les services proposés.
 
 Enfin notre [FAQ](/agreement/faq) permet de lister les questions fréquentes de nos clients, et des exemples pour réaliser des bouchons (S3, SMTP, ...).
