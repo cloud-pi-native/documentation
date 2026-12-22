@@ -263,6 +263,10 @@ Depuis la version 9.29.0 de la Console, le niveau Maintainer est donné automati
 
 Certaines demandes reviennent régulièrement alors que la plateforme ne les permet pas (ou pas encore). Les évolutions demandées sont suivies sous forme d'issues sur le [dépôt de la console](https://github.com/cloud-pi-native/console/issues) (voir aussi [Contribuer](/contribution/contribute)).
 
+### Puis-je utiliser GitLab Pages ?
+
+Non, GitLab Pages n'est pas activé pour le moment. La demande est suivie dans l'[issue #1636 de la console](https://github.com/cloud-pi-native/console/issues/1636).
+
 ### Puis-je donner des accès différents selon les environnements d'un même projet ?
 
 Non, pas pour le moment. Les rôles s'appliquent au projet : un membre de l'équipe a le même niveau d'accès sur tous les environnements du projet (voir [Gestion des rôles](/guide/roles)). Si vous avez un besoin fort de cloisonnement (par exemple, une équipe de développement qui ne doit pas accéder à la production), la seule solution est de créer **deux projets distincts**. Dans ce cas, les namespaces sont séparés, les images doivent être reconstruites dans chaque projet et les échanges entre les deux projets passent par des *NetworkPolicies*.

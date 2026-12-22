@@ -132,6 +132,10 @@ Console pour créer, modifier et supprimer les dépôts d'un projet.
 > Console ignore l'erreur transitoire `already marked for deletion` et poursuit
 > la réconciliation.
 
+## Fonctionnalités non disponibles
+
+- **GitLab Pages** n'est pas activé sur le GitLab de la plateforme. La demande est suivie dans l'[issue #1636 du dépôt de la console](https://github.com/cloud-pi-native/console/issues/1636). En attendant, hébergez vos pages statiques comme une application classique (voir [Exposer son application](/guide/expose-application)).
+
 ## Schéma de fonctionnement
 Le schéma ci-dessous présente le fonctionnement général :
 

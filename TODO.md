@@ -131,6 +131,13 @@ CI et build d'images :
 - [ ] Procédure officielle de demande d'un robot Harbor en pull pour un usage externe (#216, #1186).
 - [ ] Vérifier la section « Dépannage » de `docs/services/artefacts.md` (reprovisionnement pour régénérer secrets et robots) avec l'équipe d'exploitation.
 
+## Divers : points en attente de réponse
+
+- [ ] Import / export de projets GitLab (tickets #360, #363, #366) : les demandes passaient par l'octroi du rôle Maintainer avec droit d'import. Confirmer la procédure actuelle (RBAC ≥ 9.29.0, limite de taille) avant de la documenter.
+- [ ] HPA : confirmer que le metrics-server est disponible sur tous les clusters (y compris dédiés) avant d'affirmer que l'HPA fonctionne partout (tickets #185, #223).
+- [ ] Bouchon MinIO : décider du remplacement (Garage ?, ticket #830) et mettre à jour `docs/agreement/mocks.md` (page encore marquée « A mettre à jour », références Passage2 à revoir).
+- [ ] Export de configuration d'un Keycloak déployé par un projet (`kc.sh export`, ticket #706) : pas de solution documentée, à étudier.
+
 ## Contrôles finaux
 
 ```bash

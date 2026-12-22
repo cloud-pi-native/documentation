@@ -221,6 +221,36 @@ Users --HTTPS-> ReverseProxy --HTTPS-> Ingress Kubernetes --HTTP-> Container   (
 
 Le scaling est très important afin de répondre aux besoins en termes d'affluence. Il est aujourd'hui un atout majeur pour avoir une application qui soit le plus disponible possible avec des performances élevées. Pour cela il est donc possible de définir des triggers afin d'upscale l'applicatif (CPU, RAM, Métriques Applicatives).
 
+Exemple de `HorizontalPodAutoscaler` basé sur le CPU :
+
+```yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: app-scale
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment   # ou StatefulSet
+    name: app          # doit correspondre exactement au nom du workload
+  minReplicas: 1
+  maxReplicas: 3
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50
+```
+
+Points d'attention :
+
+- Le pourcentage est calculé par rapport aux **`requests`** du conteneur : sans `requests.cpu` défini, l'HPA ne peut pas fonctionner (voir [Règles Kyverno](/agreement/kyverno)).
+- Juste après le déploiement, des événements d'avertissement (métriques indisponibles) sont **normaux** pendant quelques secondes, le temps que les premières métriques soient collectées.
+- Si l'HPA ne fonctionne pas, vérifiez en priorité que `scaleTargetRef` désigne le bon workload.
+- Le nombre maximal de réplicas reste borné par le **quota** de l'environnement (voir [Gestion des environnements](/guide/environments-management)) : dimensionnez `maxReplicas` en conséquence.
+
 ## QOS
 
 Il est important de définir les consommations de chaque POD (prévisionnelles), savoir si il serait intéressant que certains disposent d’une "request" égal a la "limit" afin d’assurer une réservation des ressources. (Guaranteed Class)

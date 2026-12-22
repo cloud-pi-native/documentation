@@ -143,6 +143,8 @@ smtp:
 
 Le chart permet également de créer un bucket de stockage objet S3 via MinIO.
 
+> MinIO est déployé **dans votre namespace** : pour disposer d'un bucket, il faut obligatoirement déployer MinIO, soit avec ce chart de bouchons, soit avec le chart MinIO dans votre projet. Si le volume (PVC) de MinIO reste en `Pending`, réduisez la taille demandée par défaut (paramètre de persistance du chart) pour rester dans le quota de l'environnement. Ce bouchon est **un exemple pour tester** : MinIO ne publie plus d'images pré-construites et une solution de remplacement est à l'étude.
+
 ```yaml
 minio:
   enabled: true # Activation de minIO
