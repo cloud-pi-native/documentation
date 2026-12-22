@@ -98,7 +98,7 @@ Ce mock contenant les outils suivants:
 
 Pour l'utiliser, forker le dépôt et modifier le chart helm.
 
-Il est accompagné d'un autre chart helm disponible [ici](https://github.com/cloud-pi-native/mock-data-tooling-minio) permettant d'installer un S3 (minio) avec un certain nombre de buckets créés par défaut.
+Il est accompagné d'un autre chart helm disponible [ici](https://github.com/cloud-pi-native/mock-data-tooling-minio) permettant d'installer un S3 (minio) avec un certain nombre de buckets créés par défaut. MinIO n'étant plus supporté, pour un S3 de test consultez plutôt la page [Bouchons](/agreement/mocks#bucket-s3) (Garage).
 
 ### INES et Passage 2
 

@@ -27,7 +27,7 @@ Modifications identifiées lors de l'audit de la documentation (22/12/2026) et *
 - [ ] `docs/guide/best-practices.md:47` vs `docs/platform/compatibility.md:10` : préciser « racine en lecture seule, écriture par volume monté ».
 - [ ] `docs/agreement/labels-list.md` duplique la section labels de `best-practices.md` et n'est pas dans le menu : garder une seule source.
 - [ ] `docs/guide/images-sign.md:95` : l'image `bitnami/cosign:2.4.1-debian-12-r0` n'est plus disponible en tag versionné sur `docker.io/bitnami` (depuis le 28/08/2025).
-- [ ] `docs/agreement/mocks.md` : page obsolète (TODO dans la page), retirée du menu.
+- [ ] `docs/agreement/mocks.md` : page obsolète (« A mettre à jour » dans la page), retirée du menu ; bouchon MinIO à remplacer (voir « Divers »).
 
 ## Section 4 : formation (autres dépôts, manuel)
 
@@ -46,7 +46,7 @@ Modifications identifiées lors de l'audit de la documentation (22/12/2026) et *
 ## Section 5 : reste
 
 - [ ] `docs/guide/logs/loki.md` : vérifier la relecture des définitions de labels.
-- [ ] `docs/agreement/faq.md` : la section « Comment déployer une base postgreSQL via un opérateur ? » est vide ; deux autres sections vides (lignes ~121, 217, 219) ; phrase tronquée ligne ~117.
+- [ ] `docs/agreement/faq.md` : vérifier la phrase tronquée signalée vers la ligne ~117. (Les sections PostgreSQL via opérateur, logs et métriques sont maintenant remplies.)
 
 ## Analyse des tickets support : points en attente de réponse
 
@@ -135,7 +135,7 @@ CI et build d'images :
 
 - [ ] Import / export de projets GitLab (tickets #360, #363, #366) : les demandes passaient par l'octroi du rôle Maintainer avec droit d'import. Confirmer la procédure actuelle (RBAC ≥ 9.29.0, limite de taille) avant de la documenter.
 - [ ] HPA : confirmer que le metrics-server est disponible sur tous les clusters (y compris dédiés) avant d'affirmer que l'HPA fonctionne partout (tickets #185, #223).
-- [ ] Bouchon MinIO : décider du remplacement (Garage ?, ticket #830) et mettre à jour `docs/agreement/mocks.md` (page encore marquée « A mettre à jour », références Passage2 à revoir).
+- [ ] Garage remplace MinIO (dépôt `cpin-serviceteam-garage`) : relire `docs/agreement/mocks.md` (section « Bucket S3 » réécrite d'après le README ; endpoint exact, path-style, taille du PVC et prérequis Kyverno/quotas non documentés dans le dépôt), retirer le bouchon MinIO du chart `helm-projects-mocks`, mettre à jour le chart `mock-data-tooling-minio` cité dans `docs/guide/tutorials.md`, et la page encore marquée « A mettre à jour » (références Passage2 à revoir).
 - [ ] Export de configuration d'un Keycloak déployé par un projet (`kc.sh export`, ticket #706) : pas de solution documentée, à étudier.
 
 ## Contrôles finaux

@@ -141,34 +141,37 @@ smtp:
 
 ### Bucket S3
 
-Le chart permet également de créer un bucket de stockage objet S3 via MinIO.
+Pour simuler un stockage objet compatible S3, utilisez **Garage** avec le dépôt d'exemple [cpin-serviceteam-garage](https://github.com/cloud-pi-native/cpin-serviceteam-garage). Il remplace MinIO, qui n'est plus supporté (l'ancien bouchon MinIO du chart `helm-projects-mocks` ne doit plus être utilisé).
 
-> MinIO est déployé **dans votre namespace** : pour disposer d'un bucket, il faut obligatoirement déployer MinIO, soit avec ce chart de bouchons, soit avec le chart MinIO dans votre projet. Si le volume (PVC) de MinIO reste en `Pending`, réduisez la taille demandée par défaut (paramètre de persistance du chart) pour rester dans le quota de l'environnement. Ce bouchon est **un exemple pour tester** : MinIO ne publie plus d'images pré-construites et une solution de remplacement est à l'étude.
+> Ce chart est fourni **en l'état et sans support** : c'est un exemple pour tester une application, pas une solution « production ». Chaque projet doit l'adapter à son besoin. Garage est déployé **dans votre namespace**, avec un seul réplica et sans redondance.
 
-```yaml
-minio:
-  enabled: true # Activation de minIO
-  ingress:
-    enabled: true # Activation de l'ingress pour l'IHM
-    hostname: minio-st.app.cpin.numerique-interieur.fr # Hostname de l'IHM à adapter par projet
-  defaultBuckets: "my-bucket-app, my-second-bucket" # Nom de bucket par defaut
-```
+**Principe de mise en œuvre**
 
-Le chart dans cette configuration va créer sur le namespace :
- - 2 buckets S3 nommés my-bucket-app et my-second-bucket
- - Un secret contenant 2 clés **root-password** et **root-user** pour se connecter à l'IHM permettant d'administrer minIO (création de bucket de 'AK/SK).
+1. Ajoutez le dépôt comme dépôt d'infrastructure du projet depuis la Console, comme pour les autres bouchons (voir [Utilisation](#utilisation)).
+2. Dans `garage-cpin/values-garage.yaml`, adaptez au minimum le nom d'hôte de l'ingress S3 (`s3customdomain.<suffixe de votre environnement>`).
+3. Une fois synchronisé dans ArgoCD, un job d'initialisation (hook `PostSync`) configure automatiquement le cluster Garage.
+4. Créez le bucket et sa clé d'accès en déclenchant **manuellement** le CronJob `bucket-bootstrap` depuis ArgoCD (action *Create Job* : il est volontairement suspendu et ne se lance jamais seul). Pour créer un autre bucket ou une autre clé, modifiez les valeurs du chart puis relancez le job.
 
-Pour utiliser MinIO sur un pod, il faut créer et injecter la configuration via configMap ou Secret :
+Le job crée le bucket, une clé d'accès avec les droits de lecture/écriture, puis un `Secret` Kubernetes contenant :
+
+| Clé du secret           | Contenu                       |
+| ----------------------- | ----------------------------- |
+| `AWS_ACCESS_KEY_ID`     | identifiant de la clé d'accès |
+| `AWS_SECRET_ACCESS_KEY` | secret de la clé d'accès      |
+| `AWS_DEFAULT_REGION`    | `garage`                      |
+| `BUCKET`                | nom du bucket                 |
+
+> Le secret de la clé n'est affiché qu'à la création : il n'est pas consultable dans l'interface ArgoCD et ne peut pas être récupéré par la suite. Si une clé existe déjà sans `Secret` Kubernetes associé, le job échoue volontairement.
+
+Pour utiliser le bucket dans un pod, injectez ce secret en variables d'environnement, et configurez votre client S3 avec la région `garage` et l'adresse de l'ingress S3 comme point d'accès :
 
 ```yaml
 # [...]
 containers:
   # [...]
   envFrom:
-    - configMapRef:
-        name: cm-name
     - secretRef:
-        name: secret-name
+        name: <nom-du-secret-créé-par-le-job>
 # [...]
 ```
 

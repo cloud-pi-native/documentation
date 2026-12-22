@@ -257,7 +257,11 @@ Depuis la version 9.29.0 de la Console, le niveau Maintainer est donné automati
 
 ### Comment puis-je accéder aux logs de mon application ?
 
+Les logs de vos conteneurs sont collectés automatiquement et consultables dans **Grafana (Loki)** : dans la Console, ouvrez `Mes projets > votre projet > Services externes` et cliquez sur l'icône Grafana du cluster concerné, puis **Explore** et la source de données **Loki**. Filtrez par `namespace` pour retrouver les logs de votre application. Pour un diagnostic rapide, les logs d'un pod sont aussi visibles dans l'onglet *Logs* de la ressource dans ArgoCD. Voir [Loki](/guide/logs/loki) pour le détail (filtres, parsing JSON/logfmt, dashboards) et ses [limites connues](/guide/logs/loki#limites-connues). Si les logs sont absents, consultez le [dépannage](/guide/troubleshooting#logs-ou-métriques-absents).
+
 ### Comment puis-je accéder aux métriques de mon application ?
+
+Les métriques de vos namespaces (CPU, mémoire, réseau, stockage, quotas) sont consultables dans **Grafana** : dans la Console, ouvrez `Mes projets > votre projet > Services externes` et cliquez sur l'icône Grafana du cluster concerné. Un dashboard d'infrastructure est fourni par défaut, et vous pouvez créer les vôtres. Pour exposer les métriques propres à votre application, déclarez un `ServiceMonitor` ou un `PodMonitor`. Voir [Métriques](/guide/metrics) et ses [limites connues](/guide/metrics#limites-connues), ainsi que [Alerting](/guide/alerting) pour être prévenu en cas de dépassement de seuil.
 
 ## Limites connues de la plateforme
 
@@ -297,5 +301,5 @@ Non, la politique de rétention des images est gérée par la plateforme et n'es
 
 ### Les bouchons fournis sont-ils utilisables en production ?
 
-Non. Les bouchons (S3/MinIO, etc.) sont fournis à titre d'exemple pour tester une application. Ce ne sont pas des solutions de production. Les nouveaux bouchons proposés par les projets sont les bienvenus : proposez-les sur le dépôt des bouchons ([helm-projects-mocks](https://github.com/cloud-pi-native/helm-projects-mocks)).
+Non. Les bouchons (S3 avec Garage, etc.) sont fournis à titre d'exemple pour tester une application. Ce ne sont pas des solutions de production. Les nouveaux bouchons proposés par les projets sont les bienvenus : proposez-les sur le dépôt des bouchons ([helm-projects-mocks](https://github.com/cloud-pi-native/helm-projects-mocks)).
 
