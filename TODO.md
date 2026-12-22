@@ -84,7 +84,7 @@ CI et build d'images :
 ## Section 6 : sujets manquants
 
 - [ ] Nouvelle page « PAX et MI : les différences » (PDF de formation p. 72) : S3 (service Gen2 au MI, S3 externe ou MinIO sur PAX), sortie réseau (proxy/INES au MI, directe sur PAX), certificats des domaines internes et CDS propres au MI, Passage2 et INES absents de PAX, Kubernetes proche d'OpenShift sur PAX avec des différences de sécurité, un déploiement réussi sur PAX ne garantit pas un déploiement identique au MI.
-- [ ] Nouvelle page « Exposer son application » (PDF p. 42-44) : Ingress, wildcard DNS par cluster sur PAX (onglet Clusters), CDS et OpenCDS au MI, FIP Internet et RIE.
+- [ ] Page « Exposer son application » créée (`docs/guide/expose-application.md`) sans les détails internes (CDS, FIP, contrôleur d'ingress, différences entre plateformes). À compléter plus tard si souhaité : wildcard DNS par cluster (onglet Clusters), valeurs du label `exposition` à publier par type de cluster, exemple de sidecar mTLS. Les détails internes sont dans `doc_interne`.
 - [ ] Glossaire : définir CDS et INES (développés à fournir). NP (Non Protégé) et DR (Diffusion Restreinte) sont définis dans `agreement/introduction.md`.
 - [ ] Zones : harmoniser « Usuelle », « NP », « NR », « Défaut » et « DSO ».
 - [ ] `docs/guide/secrets-management.md:7` : « SecNumCloud MIOM » alors que le PDF (p. 7) parle de « garanties équivalentes ».

@@ -190,6 +190,10 @@
         "link": "/guide/deployment-with-argo"
       },
       {
+        "text": "Exposer son application",
+        "link": "/guide/expose-application"
+      },
+      {
         "text": "Règles kyverno",
         "link": "/agreement/kyverno"
       },
