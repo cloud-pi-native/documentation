@@ -85,7 +85,7 @@ package-app:
     - .java:build
 ```
 
-Si cela ne corrige pas le pb, ajouter dans le fichier .gitlab-ci.dso.yml la variable MAVEN_CLI_OPTS pour ignorer les erreurs de certificat
+Si cela ne corrige pas le problème, ouvrez un ticket auprès du support en joignant le journal du job : ne désactivez pas la vérification des certificats.
 
 
 ## Déploiement

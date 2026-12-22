@@ -64,6 +64,16 @@ Un certain nombre de variables prédéfinies s'ajoutent aux variables standard d
  - VAULT_AUTH_ROLE : chemin dans l'URL d'accès à Vault pour la récupération des rôles à partir des appels GitLab ;
  - VAULT_SERVER_URL : URL d'accès à l'instance Vault (gestionnaire de secrets).
 
+### Limites et bonnes pratiques de build
+
+- **Nom du fichier** : le fichier de pipeline de la chaîne DSO est `.gitlab-ci-dso.yml`, à la racine du dépôt. En cas d'erreur `Missing CI config file` ou d'étapes inattendues, vérifiez son nom et son emplacement.
+- **Runners** : les pipelines de la plateforme s'exécutent sur les runners fournis, qui accèdent aux services internes (Nexus, Harbor, Vault, SonarQube). Un runner externe n'est donc pas supporté.
+- **Artefacts** : conservez uniquement ce qui est nécessaire aux jobs suivants. Ne publiez pas `node_modules`, `.git` ou les dossiers de dépendances : un artefact trop volumineux est refusé (erreur HTTP 413).
+- **Mémoire** : les jobs disposent d'une mémoire limitée. Un build qui consomme trop est interrompu (`Killed`). Préférez un `Dockerfile` en plusieurs étapes (*multi-stage*) pour compiler et installer les dépendances dans des étapes séparées, et évitez de lancer plusieurs builds gourmands en parallèle.
+- **Builds inutiles** : limitez les jobs avec `rules:changes` pour ne reconstruire une image que si les fichiers concernés ont changé, et utilisez des ConfigMaps pour les configurations qui varient selon l'environnement plutôt que de reconstruire l'image.
+
+En cas d'échec d'un job, consultez la page [Dépannage](/guide/troubleshooting#pipeline-en-echec).
+
 ### Dépôts de sources d'infrastructure applicative
 
 Conformément aux principes *GitOps*, les déploiements sur l'orchestrateur de conteneurs (celui de la plateforme Cloud π Native ou le vôtre) sont pilotés par un dépôt Git contenant les manifestes Kubernetes, des charts **Helm** ou **Kustomize**. Ces dépôts de code, appelés dépôts d'infrastructure, permettent de déployer vos images de conteneurs, ainsi que vos objets Kubernetes (services, ingress, configmaps, etc.).

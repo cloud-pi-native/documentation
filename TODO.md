@@ -48,6 +48,20 @@ Modifications identifiées lors de l'audit de la documentation (22/12/2026) et *
 - [ ] `docs/guide/logs/loki.md` : vérifier la relecture des définitions de labels.
 - [ ] `docs/agreement/faq.md` : la section « Comment déployer une base postgreSQL via un opérateur ? » est vide ; deux autres sections vides (lignes ~121, 217, 219) ; phrase tronquée ligne ~117.
 
+## Analyse des tickets support : points en attente de réponse
+
+ArgoCD :
+- [ ] Synchronisation automatique : `docs/guide/environments-management.md` (section « Synchronisation ArgoCD ») dit qu'on peut la désactiver, alors que le support indique qu'elle est imposée sur la nouvelle gestion des applications (tickets #650, #656) et que `docs/guide/deployment-with-argo.md` dit que le script de migration l'active. Confirmer le comportement réel par version, puis harmoniser.
+- [ ] Tableau des actions ArgoCD autorisées sur un déploiement v2 et sur un déploiement historique (édition de ressource, scale, restart, pause/resume, création de job, suppression de pod, logs) pour `docs/guide/rbac/argocd.md`. À confirmer avec l'équipe socle (ticket #1389).
+- [ ] FAQ : astuce du CronJob suspendu pour les opérations ponctuelles en l'absence de `kubectl` (ticket #524), à ajouter si souhaité.
+
+CI et build d'images :
+- [ ] Limite de requêtes Docker Hub (erreur 429) : comment un projet doit-il récupérer ses images de base (projet proxy-cache Harbor ? variable injectée ?). Le modèle Kaniko du catalogue ne configure pas de miroir. À documenter dans `docs/services/artefacts.md` une fois confirmé.
+- [ ] Limites des runners : valeurs actuelles de mémoire par job, durée de conservation des artefacts (le support cite environ 30 min pour le secret `read_secret`), et possibilité de surcharger la mémoire (`KUBERNETES_MEMORY_LIMIT`). À documenter dans `docs/services/gitlab.md` (section « Limites et bonnes pratiques de build »).
+- [ ] Erreur 504 au push d'images volumineuses : cause et piste à documenter dans `docs/guide/troubleshooting.md` (tableau « Pipeline en échec »).
+- [ ] Concurrence des builds : le support a déjà recommandé de limiter à 2 builds en parallèle (ticket #64), à confirmer.
+- [ ] Faire retirer ou documenter le modèle `.buildkit:build-push` du catalogue `gitlab-ci-catalog`, alors que seul Kaniko est validé.
+
 ## Section 6 : sujets manquants
 
 - [ ] Nouvelle page « PAX et MI : les différences » (PDF de formation p. 72) : S3 (service Gen2 au MI, S3 externe ou MinIO sur PAX), sortie réseau (proxy/INES au MI, directe sur PAX), certificats des domaines internes et CDS propres au MI, Passage2 et INES absents de PAX, Kubernetes proche d'OpenShift sur PAX avec des différences de sécurité, un déploiement réussi sur PAX ne garantit pas un déploiement identique au MI.
@@ -96,5 +110,7 @@ Modifications identifiées lors de l'audit de la documentation (22/12/2026) et *
 git grep -n -i -I ovh -- docs README.md
 git grep -n -I 'numerique-interieur\.com' -- docs        # seul support.dev doit rester
 git grep -n 'console/reader' -- docs
-pnpm install --frozen-lockfile && pnpm run build         # signale les liens internes morts, pas les ancres
+npx vitepress build docs                                  # signale les liens internes morts, pas les ancres
+# Lancer depuis un terminal dont le chemin commence par « C:\ » en majuscule : avec « c:\ » le build échoue (erreur 'imports').
+# `pnpm run build` échoue actuellement (« packages field missing or empty » : pnpm-workspace.yaml).
 ```

@@ -80,6 +80,15 @@ Ces symptômes indiquent en général un **incident de connectivité de la plate
 | Variables `IMAGE_REPOSITORY`, `REGISTRY_HOST` vides dans un job | Le job doit dépendre du job `read_secret` (`needs`), qui fournit ces variables. |
 | L'image est poussée vers `docker.io` | Les variables de registry ne sont pas positionnées. Vérifiez le point précédent, puis reprovisionnez le projet depuis la [page projet](/guide/projects-management). |
 | SonarQube : `not authorized` | Utilisez `sonar.token` (et non `sonar.login`, déprécié) avec `-Dsonar.projectKey=<clé du projet>`. Voir [SonarQube](/services/sonarqube). |
+| Construction d'image avec un autre outil que Kaniko (BuildKit, Buildah, Docker) qui échoue | Seul Kaniko est validé sur la plateforme : utilisez les modèles `.kaniko:simple-build-push` ou `.kaniko:build-push`. Voir [Artefacts](/services/artefacts#depots-d-images-de-conteneurs-harbor). |
+| Kaniko : `must specify a tag name` | Le tag de l'image est vide : renseignez la variable `TAG` (ou `IMAGE_NAMES` avec `nom:tag`). Voir [Artefacts](/services/artefacts#depots-d-images-de-conteneurs-harbor). |
+| Le tag de l'image est refusé | Un tag d'image ne peut contenir que des lettres, chiffres, `_`, `.` et `-` (maximum 128 caractères). Le caractère `+` est notamment interdit : remplacez-le, par exemple par `-`. |
+| `Missing CI config file` ou étapes de pipeline inattendues | Le fichier de pipeline de la chaîne DSO doit s'appeler exactement `.gitlab-ci-dso.yml` et se trouver à la racine du dépôt : vérifiez son nom et son emplacement. Voir [Gestionnaire de sources](/services/gitlab#depots-applicatifs-et-chaine-de-construction-gitlab-ci). |
+| Maven : `Could not resolve dependencies`, dépôt introuvable | Les dépendances passent par le proxy Nexus de la plateforme, qui ne contient que les dépôts configurés. Utilisez `$MVN_CONFIG_FILE` (voir [Artefacts](/services/artefacts#utilisation-depuis-la-ci)) et, pour un dépôt tiers absent, demandez son ajout au support. |
+| Maven : `PKIX path building failed` | Problème de certificat : voir la [FAQ](/agreement/faq#j-ai-une-erreur-de-recuperation-des-dependances-java-via-maven-a-cause-d-un-probleme-de-certificat-ssl). Ne désactivez pas la vérification des certificats. |
+| Erreur HTTP 413 lors de l'envoi d'un artefact | Les artefacts sont trop volumineux. Ne publiez pas `node_modules`, `.git` ni les dossiers de dépendances ; limitez les `artifacts:paths` au strict nécessaire. |
+| Job `Killed` / `OOMKilled` pendant un build | Mémoire du job insuffisante. Réduisez la consommation du build (build multi-étapes dans le `Dockerfile`, une seule tâche gourmande à la fois, voir [Gestionnaire de sources](/services/gitlab#limites-et-bonnes-pratiques-de-build)) ; si le besoin est justifié, ouvrez un ticket. |
+| Job `Pending` : `no runners online` / plusieurs jobs bloqués | Incident des runners de la plateforme. Patientez et relancez ; si cela dure, ouvrez un ticket. |
 | Échec ponctuel (502, timeout) au premier essai | Relancez le job. Si l'échec se reproduit systématiquement, ouvrez un ticket avec le journal du job. |
 
 ## Informations à joindre au ticket
