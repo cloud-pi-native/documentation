@@ -53,6 +53,6 @@ Les images seronts publiées (Push) sur l'url prédéfini de harbor ayant le for
 
 Exemple: `harbor.dso.cpin.numerique-interieur.fr/mi-monprojet/monimage-backend:v2`
 
-> *Les images publiées par la CI seront signées afin de garantir leur origine et harbor autorisera uniquement l'utilisation d'une image signée*
+> *La signature des images est optionnelle : elle permet de garantir leur origine. Pour en savoir plus, consultez [la signature des images](/guide/images-sign).*
 
 Harbor est également accessible aux utilisateurs afin de pouvoir vérifier les analyses de sécurité des images de conteneurs.

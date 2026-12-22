@@ -11,7 +11,7 @@ Ce que chaque rôle Console obtient réellement dans Vault. Les chemins `/consol
 | Admin plateforme      | `/console/admin`            | Gestion complète `sys/*` (auth, mounts, policies, entities)                                    |
 | Administrateur projet | `/<slug>/console/admin`     | Owner du projet : tout `devops` + gestion des rôles/policies AppRole/transit du projet         |
 | DevOps                | `/<slug>/console/devops`    | Lecture + écriture des secrets du projet (`<name>/data/*`)                                     |
-| Développeur           | `/<slug>/console/developer` | Liste des secrets du projet uniquement (pas de lecture/écriture du contenu)                    |
+| Développeur           | `/<slug>/console/developer` | Console ≥ 9.29.0 : lecture + écriture des secrets du projet. Avant : liste uniquement          |
 | Lecture seule         | `/<slug>/console/reader`    | Liste des secrets du projet uniquement                                                         |
 | Lecture seule         | `/console/reader`           | Lecture plateforme non-sensible : `sys/health`, `sys/mounts`, `sys/auth`, `sys/policies`       |
 | Security              | `/<slug>/console/security`  | Audit projet : `<name>/metadata/*`, `transit/keys/<name>/*`                                    |
@@ -35,7 +35,7 @@ La Console génère, pour chaque projet, les groupes d'identité Vault suivants 
 | `/console/reader` (groupe d'identité Vault `console-reader`)     | `platform--reader`           | **Lecture plateforme non-sensible** : `sys/health`, `sys/mounts`, `sys/auth`, `sys/policies`. Pas `<name>/data/*`.                                                                                                                                    |
 | `/<slug>/console/admin`                                          | `app--<name>--admin`         | **Owner périmètre projet** : tout ce que `devops` + **gestion des rôles d'accès du projet** (policies préfixées projet, AppRole/JWT du projet, clés transit du projet). Pas d'accès hors projet.                                                      |
 | `/<slug>/console/devops`                                         | `project--<name>--devops`    | **RW secrets du projet** (mount `<name>`, chemins relatifs au mount) : `<name>/data/*` {create,read,update,delete,list} ; `<name>/metadata/*` {read,list} ; `<name>/delete\|undelete\|destroy/*` {update}. Pas d'accès aux clés transit ni à AppRole. |
-| `/<slug>/console/developer`                                      | `project--<name>--developer` | **List strict projet** : `<name>/data/*` {list}. Rien d'autre.                                                                                                                                                                                        |
+| `/<slug>/console/developer`                                      | `project--<name>--developer` | **RW secrets du projet** (≥ 9.29.0) : `<name>/data/*` {create,read,update,delete,list} ; `<name>/metadata/*` {read,list}. **Avant 9.29.0 : list strict projet**, `<name>/data/*` {list}, rien d'autre. |
 | `/<slug>/console/security`                                       | `project--<name>--security`  | **Audit projet** : `<name>/metadata/*` {list} ; `transit/keys/<name>/*` {list}. Pas `<name>/data/*`.                                                                                                                                                  |
 | `/<slug>/console/reader`                                         | `project--<name>--reader`    | **List strict projet** : `<name>/data/*` {list}. Rien d'autre.                                                                                                                                                                                        |
 
@@ -43,7 +43,7 @@ La Console génère, pour chaque projet, les groupes d'identité Vault suivants 
 
 ## 3. Points d'attention
 
-- **Développeur = liste seule.** Le rôle `developer` ne dispose que de la capacité `list` sur `<name>/data/*` : il ne peut ni lire ni écrire le contenu d'un secret.
+- **Développeur : dépend de la version de la console.** Avant la 9.29.0, le rôle `developer` ne dispose que de la capacité `list` sur `<name>/data/*` : il ne peut ni lire ni écrire le contenu d'un secret. À partir de la 9.29.0, il peut lire, créer, modifier et supprimer les secrets du projet (`<name>/data/*`). Vérifiez la version déployée sur votre environnement.
 - **Security = audit, pas données.** Les groupes `security` (plateforme et projet) n'ont accès qu'aux _métadonnées_ et à la posture (`sys/audit`, `<name>/metadata`, `transit/keys`) ; jamais au contenu (`<name>/data`).
 - **Admin projet ≠ admin plateforme.** `/<slug>/console/admin` est confiné au mount `<name>/*` ; seul le groupe `/console/admin` obtient `sys/*`.
 - **Noms canoniques.** le chemin Keycloak réel créé par la Console dépend de la configuration déployée.
