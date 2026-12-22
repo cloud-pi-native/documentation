@@ -70,3 +70,22 @@ Exemple: `harbor.dso.cpin.numerique-interieur.fr/mi-monprojet/monimage-backend:v
 > *La signature des images est optionnelle : elle permet de garantir leur origine. Pour en savoir plus, consultez [la signature des images](/guide/images-sign).*
 
 Harbor est également accessible aux utilisateurs afin de pouvoir vérifier les analyses de sécurité des images de conteneurs.
+
+### Analyse de sécurité et vulnérabilités
+
+- Les images poussées dans Harbor sont **analysées automatiquement** (analyse périodique quotidienne en plus de l'analyse au push).
+- Harbor **ne bloque pas** le déploiement d'une image qui contient des vulnérabilités, et la notion de *quality gate* n'existe pas dans Harbor (elle est portée par SonarQube, par projet). Une CVE, même critique, peut ne pas avoir de correctif ou ne pas être exploitable dans votre contexte : **le suivi et l'acceptation du risque relèvent de chaque projet**, la plateforme fournit les indicateurs ([Harbor](/guide/dashboardsecurite), Trivy, SonarQube).
+- La rétention des images n'est pas configurable par les projets (voir [Limites connues](/agreement/faq#limites-connues-de-la-plateforme)) : conservez vos images de référence dans un tag que vous reconstruisez si nécessaire.
+
+### Dépannage
+
+| Symptôme | Cause probable | Que faire |
+| -------- | -------------- | --------- |
+| `unauthorized` ou `ImagePullBackOff` au déploiement d'une image du registry de la plateforme | Le Deployment ne référence pas le secret de pull | Ajoutez `imagePullSecrets: [{ name: registry-pull-secret }]` à **chaque** Deployment/CronJob/Pod qui tire une image Harbor (le secret `registry-pull-secret` est créé automatiquement dans le namespace). Vérifiez l'onglet *Events* de l'application dans ArgoCD |
+| `Unable to retrieve some image pull secrets (registry-pull-secret)` ou `unauthorized` alors que le manifeste est correct | Le secret du namespace est périmé ou absent (rotation des secrets, reprovisionnement, migration) | Lancez un **reprovisionnement** du projet depuis la console, puis resynchronisez l'application d'environnement dans ArgoCD. Ne recréez pas le secret à la main : il serait écrasé. Si le problème persiste, ouvrez un ticket |
+| `error checking push permissions` / `unauthorized` au **push** depuis la CI (Kaniko) | Les comptes *robot* Harbor du projet sont absents ou obsolètes (nouveau projet, projet renommé ou migré) | Lancez un reprovisionnement du projet depuis la console ; si l'erreur persiste, demandez au support de forcer la recréation des robots Harbor |
+| `TOOMANYREQUESTS` au build ou au pull d'une image de base | Limite de débit de Docker Hub | Relancez plus tard ; si possible, utilisez une image de base hébergée dans votre projet Harbor |
+| Pull impossible depuis **l'extérieur** de la plateforme | Les comptes robot de la console ne sont prévus que pour les clusters et la CI de la plateforme | Demandez au support un compte robot dédié en pull |
+| `timeout` au pull sur plusieurs namespaces simultanément | Incident réseau de la plateforme | Vérifiez l'état du service auprès du support avant de modifier vos manifestes |
+
+> Joignez toujours le message d'erreur complet (onglet *Events* d'ArgoCD) à votre ticket, jamais le contenu d'un secret.

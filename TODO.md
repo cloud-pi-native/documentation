@@ -123,6 +123,14 @@ CI et build d'images :
 - [ ] Coquille « Jounaux » restante, côté administration : `docs/.vitepress/sidebar.json:305` et `docs/administration/introduction.md:14`.
 - [ ] Images à refaire, laissées en l'état : `onboarding-process.png`, `cluster-env.png`, `mocks-argo.png` (références OVH).
 
+## Harbor : points en attente de réponse
+
+- [ ] Génération automatique du SBOM dans Harbor (ticket #629) : confirmer si activée, puis le documenter.
+- [ ] Proxy cache Harbor (ticket #634) : confirmer s'il est proposé aux projets (et comment) pour contourner la limite Docker Hub.
+- [ ] Rétention des images : confirmer la règle par défaut (nombre de tags conservés par dépôt) avant de la documenter.
+- [ ] Procédure officielle de demande d'un robot Harbor en pull pour un usage externe (#216, #1186).
+- [ ] Vérifier la section « Dépannage » de `docs/services/artefacts.md` (reprovisionnement pour régénérer secrets et robots) avec l'équipe d'exploitation.
+
 ## Contrôles finaux
 
 ```bash
