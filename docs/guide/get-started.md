@@ -26,7 +26,7 @@ Ajouter vos dépôts (qui peuvent être synchronisés - manuellement ou via un a
 Il existe deux types de dépôts:
 
 - dépôt avec du code applicatif : génère une image docker utilisée plus tard dans vos déploiements (doit contenir un Dockerfile et un fichier gitlab-ci nommé `.gitlab-ci-dso.yml`)
-- dépôt avec du code d'infrastructure : manifest / template kuztomize / chart helm générant votre infrastructure via ArgoCD
+- dépôt avec du code d'infrastructure : manifest / template kustomize / chart helm générant votre infrastructure via ArgoCD
 
 > Note: il est possible d'avoir un seul dépôt avec les deux fonctionnalités
 

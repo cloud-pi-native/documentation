@@ -1,6 +1,6 @@
 # Gestion des dépôts
 
-En phase de développement, les équipes projets sont autonomes et travaillent avec leurs outils. La synchronisation des dépôts est le processus qui permet de *copier* les dépôts externes stockés sur github, gitab.com, bitbucket, etc. vers le dépôt de code de la plateforme Cloud π Native. la seule contrainte est que le dépôt externe soit accessible depuis Internet. Ce dépôt peut être public ou privé. Pour plus d'information, voir la page dédiée au [dépôt de code](/services/gitlab)
+En phase de développement, les équipes projets sont autonomes et travaillent avec leurs outils. La synchronisation des dépôts est le processus qui permet de *copier* les dépôts externes stockés sur github, gitlab.com, bitbucket, etc. vers le dépôt de code de la plateforme Cloud π Native. la seule contrainte est que le dépôt externe soit accessible depuis Internet. Ce dépôt peut être public ou privé. Pour plus d'information, voir la page dédiée au [dépôt de code](/services/gitlab)
 
 Cliquez sur l'onglet **ressources**
 ![menu-projet-depot](/img/tuto/3tuto-depots.png)
@@ -11,7 +11,7 @@ Puis sur le bouton **+ Ajouter un nouveau dépôt**
 
 Remplir le formulaire des dépôts :
 
-- Choisir un nom pour votre dépôt interne (herbéger sur la plateforme)
+- Choisir un nom pour votre dépôt interne (héberger sur la plateforme)
 - Deux types de dépôt peuvent être ajoutés :
   - Un dépôt applicatif: contenant du code applicatif et qui sera construit afin de créer des images Docker à déployer sur l'infrastructure cible. Choix par défaut.
   - Un dépôt d'infra: contenant les manifests de déploiement ou chart HELM contenant *l'infrastructure as code* du projet a déployé. Il suffit de cocher la case associée.

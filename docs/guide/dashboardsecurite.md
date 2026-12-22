@@ -1,4 +1,4 @@
-# Dasboard Sécurité
+# Dashboard Sécurité
 
 Retrouver ce service dans la console Cloud Pi via le menu `Projet > Mes Projets > Sélectionner un projet > Services externes` et cliquer sur l'icône Grafana correspondant au cluster sur lequel votre déploiement applicatif est présent.
 
@@ -21,7 +21,7 @@ Par défaut, les équipes de Cloud Pi Native ont prévu un dashboard reprenant l
 ![dashboard_infra](/img/guide/dashboard_infra.png)
 
 ### Kyverno
-Le dashboard [PolicyReport](/img/guide/kyverno.png) remonte les informations l'état de la conformité des règles Kyverno. La consultation permet d'avoir le détail du nombre de règles respecté ou non ainsi que les règles en question.
+Le dashboard [PolicyReport](/img/guide/kyverno_dashboard.png) remonte les informations l'état de la conformité des règles Kyverno. La consultation permet d'avoir le détail du nombre de règles respecté ou non ainsi que les règles en question.
 
 ### Trivy
 Le dashboard [Trivy Operator](/img/guide/trivy_dashboard.png) permet de consulter les vulnérabilités (CVE) et criticité pour les différentes workload ainsi que leur évolution dans le temps.

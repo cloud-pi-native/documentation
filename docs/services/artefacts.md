@@ -4,7 +4,7 @@
 
 ### Présentation
 
-Pour stocker et gérer vos artefacts applicatifs, l'usine logcielle de l'offre Cloud π Native vous propose le service de gestionnaire d'artefacts applicatif **Nexus** en version communautaire.
+Pour stocker et gérer vos artefacts applicatifs, l'usine logicielle de l'offre Cloud π Native vous propose le service de gestionnaire d'artefacts applicatif **Nexus** en version communautaire.
 
 Il est mis à à disposition des projets afin de stocker les artefacts "intermédiaires" (library java, js, ...) necessaires pour la construction des artefacts finaux embarqués sur les images des conteneurs projets.
 

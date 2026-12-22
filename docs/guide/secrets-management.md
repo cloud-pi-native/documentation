@@ -123,7 +123,7 @@ spec:
 
 ## Chiffrement partiel
 
-Il est aussi possible de chiffrer **partiellement** le SoapSecret si celui-ci contient des données plus ou moins sensibles si dans le fichier suivant on veut chiffrer que la clé password
+Il est aussi possible de chiffrer **partiellement** le SopsSecret si celui-ci contient des données plus ou moins sensibles si dans le fichier suivant on veut chiffrer que la clé password
 
 ```yaml
 apiVersion: isindir.github.com/v1alpha3

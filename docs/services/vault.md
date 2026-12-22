@@ -2,7 +2,7 @@
 
 ## Présentation
 
-Pour la gestion de l'ensemble des secrets, l'usine logcielle de l'offre Cloud π Native vous propose le service de gestion de secrets **Vault** en version communautaire.
+Pour la gestion de l'ensemble des secrets, l'usine logicielle de l'offre Cloud π Native vous propose le service de gestion de secrets **Vault** en version communautaire.
 
 Les secrets des services de l'usine logicielle de l'offre Cloud π Native sont gérés par un coffre [Hashicorp Vault](https://www.vaultproject.io/). Ce service permet également aux clients (utilisateurs de l'offre Cloud π Native) de gérer leurs secrets via la gestion des secrets applicatifs voir la [documentation dédiée](/guide/secrets-management).
 
@@ -41,4 +41,4 @@ et les logs:
 
 ![log_read_secret](/img/gitlab-ci-vault.png)
 
-> Cette étape est **obligatoire** afin de réaliser une contruction d'artefact.
+> Cette étape est **obligatoire** afin de réaliser une construction d'artefact.

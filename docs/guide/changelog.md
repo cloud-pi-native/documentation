@@ -1,6 +1,6 @@
 # Changelog
 
-Cette page présente les principales featues mises en place en fonction des versions de la Console et des impacts utilisateurs associées.
+Cette page présente les principales fonctionnalités mises en place en fonction des versions de la Console et des impacts utilisateurs associées.
 
 La version de la console est affichée en bas à droite :
 ![version de la console](/img/guide/changelog/version.png)
@@ -47,7 +47,7 @@ Depuis le tableau de bord du projet on peut voir plusieurs informations importan
 
 Le nom du namespace est devenu opaque par la génération d'UUID. Ce nom est consultable depuis l'onglet ressources puis en cliquant sur la ligne d'un environnement :
 
-![nom namespace](/img/guide/changelog/nom-ns-v9.png) Le nom du namespace est devenu un UUID et sera utile dans les outils de monitoring afin de consulter les métriques et logs associé à son namesapce.
+![nom namespace](/img/guide/changelog/nom-ns-v9.png) Le nom du namespace est devenu un UUID et sera utile dans les outils de monitoring afin de consulter les métriques et logs associé à son namespace.
 
 Sur ce même écran, il est possible de voir les informations du cluster notamment :
  - Les FIP internet et RIE

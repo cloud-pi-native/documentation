@@ -78,7 +78,7 @@ A côté du bouton `Add` se trouve le bouton pour sauvegarder le dashboard, cliq
 Remplir les informations et cliquer sur `Save`
 
 ---
-Votre dashboard est maintenant disponible dans la liste des dashbords
+Votre dashboard est maintenant disponible dans la liste des dashboards
 ![dashboard_list](/img/guide/grafana_list_dashboard_final.png)
 
 >[!WARNING]

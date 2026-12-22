@@ -40,7 +40,7 @@ En plus de ces prérequis, les éléments suivants sont à fournir par le projet
 
 - Création de compte pour l'accès à la console et aux services
 - Accostage entre la chaine primaire et la chaine secondaire (github action)
-- Contruction des images Docker
+- Construction des images Docker
 - Prise en main de la console :
   - Intégration des projets applicatifs et construction de la chaine de construction sur DSO (gitlab-ci-dso)
   - Intégration des repos d'infra et intégation sur ArgoCD

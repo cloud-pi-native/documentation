@@ -52,6 +52,6 @@ Deux types de repos peuvent ainsi être créés :
    - Un repo de type RELEASE
    - Un repo de type groupe pointant sur les deux repos SNAPSHOT et RELEASE du projet.
 
-La configuration du plugin permet au projet d'activer ou non la création du ou des repos ainsi que la politique d'écriture associée (la possibilité de redéployer un articfact avec la même version)
+La configuration du plugin permet au projet d'activer ou non la création du ou des repos ainsi que la politique d'écriture associée (la possibilité de redéployer un artefact avec la même version)
 
 ![configuration-argocd](/img/guide/services/configuration-nexus.png)

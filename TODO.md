@@ -59,12 +59,11 @@ Modifications identifiées lors de l'audit de la documentation (22/12/2026) et *
 - [ ] `docs/platform/compatibility.md` : deux sections « Prérequis techniques ».
 - [ ] `docs/services/gitlab.md:94` présente `infra-apps` comme le dépôt d'infrastructure du projet ; la formation le dit inutilisé.
 
-## Section 7 : liens, coquilles, images (non commencée)
+## Section 7 : images inutilisées (liens et coquilles faits)
 
-- [ ] Liens : `guide/dashboardsecurite.md:24` (`/img/guide/kyverno.png` → `kyverno_dashboard.png`), `guide/projects-management.md:5` (viser `/guide/environments-management`), `README.md:110` (`docs/guilde/` → `docs/guide/`), `platform/introduction.md:14` (`console/blob/main/misc/plugins.md` n'existe plus), liens absolus à rendre relatifs (`agreement/introduction.md`, `services/sonarqube.md:14`).
-- [ ] Coquilles (16) : Jounaux, Dasboard, logcielle ×4, SonaQube, contruction ×2, GiHub, SoapSecret, gitab.com, herbéger, dashbords, kuztomize, articfact, featues, namesapce, argoCG, enrollement.
-- [ ] 42 images non référencées (dont tout `guide/kibana/`) : vérifier chaque nom avec `git grep` avant suppression ; garder `guide/kyverno_dashboard.png`. Supprimer `environnement/create-env.png`.
-- [ ] Images à refaire, laissées en l'état : `onboarding-process.png`, `cluster-env.png`, `mocks-argo.png` (références OVH) ; capture `monprojet_secrets.png` déjà mise à jour.
+- [ ] 37 images ne sont référencées par aucune page (vérifié avec `git grep` sur le nom de fichier). À supprimer après validation : tout `guide/kibana/` (9 fichiers) et `guide/kibana_*.png` (2), `tuto/` (11), `guide/roles/` (2), `iam/` (2), `environnement/create-env.png`, `guide/grafana_dashboard_submenu.png`, `guide/services/configuration-plugins.png`, `team/permission-environnement.png`, `agreement/acces_services_observabilité.png`, `gitlab.svg`, `sonarqube.svg`, `vault.svg`. Images de la partie administration (`console_admin/cluster_liste.png`, `console_admin/quota_creation.png`, `environnement/quota-env.png`) à traiter avec l'administration.
+- [ ] Coquille « Jounaux » restante, côté administration : `docs/.vitepress/sidebar.json:305` et `docs/administration/introduction.md:14`.
+- [ ] Images à refaire, laissées en l'état : `onboarding-process.png`, `cluster-env.png`, `mocks-argo.png` (références OVH).
 
 ## Contrôles finaux
 

@@ -2,7 +2,7 @@
 
 ## Philosophie et principes
 
-Pour le déploiement de votre infrastructure applicatif, l'usine logcielle de l'offre Cloud π Native vous propose le service GitOps [ArgoCD](https://argo-cd.readthedocs.io/en/stable/) en version communautaire.
+Pour le déploiement de votre infrastructure applicatif, l'usine logicielle de l'offre Cloud π Native vous propose le service GitOps [ArgoCD](https://argo-cd.readthedocs.io/en/stable/) en version communautaire.
 
 Gitops est un modèle de workflow permettant provisionner son infrastructure à l'image d'un repo git assurant
 ansi la reproductibilité et le versionning. Ceci implique :

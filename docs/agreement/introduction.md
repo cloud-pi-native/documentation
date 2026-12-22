@@ -26,13 +26,13 @@ L'usage de standards industriels largement distribués tel que kubernetes, Gitop
 
 Lorsque que l'équipe projet est prête avec une première base de code fonctionnelle, il est possible de l'intégrer sur l'offre Cloud π Native.
 
-Vous trouverez le détail de cette offre [ici](https://cloud-pi-native.fr/platform/introduction.html)
+Vous trouverez le détail de cette offre [ici](/platform/introduction)
 
 Le cadre interministériel d'utilisaton de l'offre est disponible à l'emplacement suivant : <https://github.com/cloud-pi-native/cct-cloud-native>
 
-Dés que les [prérequis](https://cloud-pi-native.fr/agreement/support.html) sont présents, la souscription à l'offre Cloud π Native est possible en suivant les étapes suivantes :
+Dés que les [prérequis](/agreement/support) sont présents, la souscription à l'offre Cloud π Native est possible en suivant les étapes suivantes :
  - Contacter l’adresse suivante pour faire une demande: dtnum-brm-contacts@interieur.gouv.fr
- - Après acceptation de la demande, l'équipe [Accompagnement](https://cloud-pi-native.fr/agreement/introduction.html#accompagnement) prendra contact avec vous pour la phase d'accompagnement.
+ - Après acceptation de la demande, l'équipe [Accompagnement](/agreement/introduction#accompagnement) prendra contact avec vous pour la phase d'accompagnement.
 
 Enfin, le déploiement s'effectue sur différentes cibles d'hébergement possibles :
 

@@ -2,7 +2,7 @@
 
 Un projet est un espace virtuel cloisonné pour une seule application.
 
-Celui-ci permet la gestion d'une équipe et des droits associés aux membres (voir [Gestion des équipes](/guide/team)), de dépôts de code (voir [Gestion des dépôts](/guide/repositories-management.md)) ainsi que des environnements (voir [Gestion des environnements](/guide/repositories-management.md))
+Celui-ci permet la gestion d'une équipe et des droits associés aux membres (voir [Gestion des équipes](/guide/team)), de dépôts de code (voir [Gestion des dépôts](/guide/repositories-management.md)) ainsi que des environnements (voir [Gestion des environnements](/guide/environments-management.md))
 
 ## Création d'un projet
 

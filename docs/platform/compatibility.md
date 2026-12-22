@@ -12,7 +12,7 @@ Les critères permettant de déterminer la compatibilité de vos applications à
 ## Prérequis organisationnels
 
 - Avoir un compte dans le service SSO (Keycloak) de la plateforme Cloud π Native.
-- Dans le cas ou votre dépôt de source externe est privé, un jeton d'accès personnel (PAT dans GiHub) avec le scope `repo` permettant de pull le dépôt sera demandé lors de l'enrolement sur la plateforme Cloud π Native.
+- Dans le cas ou votre dépôt de source externe est privé, un jeton d'accès personnel (PAT dans GitHub) avec le scope `repo` permettant de pull le dépôt sera demandé lors de l'enrolement sur la plateforme Cloud π Native.
 
 ## Prérequis techniques
 
