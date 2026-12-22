@@ -52,7 +52,7 @@ La certification "Cloud Pi Native" est remise par le ministère de l'Intérieur 
 Elle est pour l'instant valable pour un an.
 
 Si vous êtes intéressés, avez des questions et/ou suggestions, contactez-nous à:
-<cloudpinative-relations@interieur.gouv.fr>
+<dtnum-brm-contacts@interieur.gouv.fr>
 
 **Dans ce repository vous trouverez un article qui présente l'ensemble des compétences requises:**
 

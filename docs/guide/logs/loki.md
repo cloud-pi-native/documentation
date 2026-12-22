@@ -62,7 +62,7 @@ Pour parser la ligne suivante:
 ```json
 {
   "protocol": "HTTP/2.0",
-  "servers": ["129.0.1.1", "10.2.1.3"],
+  "servers": ["129.0.x.x", "10.2.x.x"],
   "request": {
     "time": "6.032",
     "method": "GET",
@@ -99,7 +99,7 @@ Avec la ligne LogQL `{namespace="mi-demo"} | json` cela donne (à noter que les 
 Pour parser la ligne suivante:
 
 ```log
-at=info method=GET path=/ host=grafana.net fwd="124.133.124.161" service=8ms status=200
+at=info method=GET path=/ host=grafana.net fwd="x.x.x.x" service=8ms status=200
 ```
 
 Avec la ligne LogQL `{namespace="mi-demo"} | logfmt` cela donne:
@@ -109,7 +109,7 @@ Avec la ligne LogQL `{namespace="mi-demo"} | logfmt` cela donne:
 "method" => "GET"
 "path" => "/"
 "host" => "grafana.net"
-"fwd" => "124.133.124.161"
+"fwd" => "x.x.x.x"
 "service" => "8ms"
 "status" => "200"
 ```
@@ -119,7 +119,7 @@ Avec la ligne LogQL `{namespace="mi-demo"} | logfmt` cela donne:
 Ligne de log:
 
 ```log
-0.191.12.2 - - [10/Jun/2021:09:14:29 +0000] "GET /api/plugins/versioncheck HTTP/1.1" 200 2 "-" "Go-http-client/2.0" "13.76.247.102, 34.120.177.193" "TLSv1.2" "US" ""
+x.x.x.x - - [10/Jun/2021:09:14:29 +0000] "GET /api/plugins/versioncheck HTTP/1.1" 200 2 "-" "Go-http-client/2.0" "x.x.x.x, x.x.x.x" "TLSv1.2" "US" ""
 ```
 
 LogQL: `{namespace="mi-demo"} | pattern "<ip> - - <_> \"<method> <uri> <_>\" <status> <size> <_> \"<agent>\" <_>"`
@@ -127,7 +127,7 @@ LogQL: `{namespace="mi-demo"} | pattern "<ip> - - <_> \"<method> <uri> <_>\" <st
 Champs extraits:
 
 ```txt
-"ip" => "0.191.12.2"
+"ip" => "x.x.x.x"
 "method" => "GET"
 "uri" => "/api/plugins/versioncheck"
 "status" => "200"
@@ -142,8 +142,8 @@ Loki étant fortement intégré à l'écosystème Grafana, il est possible d'uti
 Pour l'exemple suivant, les logs utilisés sont au format apache:
 
 ```log
-10.129.4.2 - - [15/Oct/2024:08:22:34 +0000] "GET / HTTP/1.1" 200 734 "-" "kube-probe/1.26" "-"
-10.131.4.226 - blackboxchargement [15/Oct/2024:08:22:05 +0000] "GET /chargement?limit=1&order=id.desc&select=status:status_chargement HTTP/1.1" 200 - "" "Blackbox Exporter/0.24.0"
+10.x.x.x - - [15/Oct/2024:08:22:34 +0000] "GET / HTTP/1.1" 200 734 "-" "kube-probe/1.26" "-"
+10.x.x.x - blackboxchargement [15/Oct/2024:08:22:05 +0000] "GET /chargement?limit=1&order=id.desc&select=status:status_chargement HTTP/1.1" 200 - "" "Blackbox Exporter/0.24.0"
 ```
 
 Ces lignes représentes les champs suivants (séparé par des espaces):

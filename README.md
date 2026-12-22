@@ -122,13 +122,13 @@ L'offre Cloud π Native est en cours de construction incrémentale. Notre [feuil
 Voici les grandes fonctionnalités prévus dans les prochaines semaines :
  - Réduction de la quantité de code / manifest à produire;
  - Automatisation des services d'infrastructure;
- - et surtout, prise en compte des retours des primo-accédants.
+ - et surtout, prise en compte des retours des utilisateurs.
 
 ## Contact
 
-Pour toute information ou demande pour rejoindre la betatest, veuillez nous contacter à l'adresse suivante : <cloudpinative-relations@interieur.gouv.fr>.
+Pour toute information ou demande, veuillez nous contacter à l'adresse suivante : <dtnum-brm-contacts@interieur.gouv.fr>.
 
-Si vous souhaitez devenir primo accédant, beta testeurs ou avez des questions, veuillez nous contacter directement via le serveur Mattermost prévu à cet effet (si vous n'avez pas été ajouté au serveur Mattermost, veuillez contacter l'adresse mail précédente).
+Si vous avez des questions ou souhaitez être accompagné, veuillez nous contacter directement via le serveur Mattermost prévu à cet effet (si vous n'avez pas été ajouté au serveur Mattermost, veuillez contacter l'adresse mail précédente).
 
 ## Contribuer
 
