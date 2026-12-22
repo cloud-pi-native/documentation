@@ -120,4 +120,3 @@ Cliquer sur `Add policy` pour créer la nouvelle politique imbriquée, que l'on 
 - **Points de contact et politiques de notification** : ils se configurent uniquement depuis l'interface Grafana, ils ne peuvent pas être gérés *as code*. Seules les alertes peuvent l'être, en déposant leur définition dans le répertoire `files/rules/` du dépôt `infra-observability` (voir [Dashboard as code](/agreement/observability#dashboard-as-code)).
 - **Alertes as code de type `PrometheusRule`** : une anomalie connue de la plateforme peut empêcher leur affichage dans Grafana, alors que la ressource est bien présente dans ArgoCD. Le sujet est pris en compte par l'équipe de la plateforme ; en attendant, créez vos alertes depuis l'interface Grafana.
 - **Ressources Grafana autorisées dans `infra-observability`** : seule la ressource `GrafanaDashboard` est disponible. La création de dossiers (`GrafanaFolder`) n'est pas possible pour le moment.
-

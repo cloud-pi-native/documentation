@@ -87,7 +87,6 @@ package-app:
 
 Si cela ne corrige pas le problème, ouvrez un ticket auprès du support en joignant le journal du job : ne désactivez pas la vérification des certificats.
 
-
 ## Déploiement
 
 ### Comment déployer une base postgreSQL via manifests ?
@@ -102,7 +101,7 @@ Voici un exemple de déclaration de dépendances vers le chart Helm PostgreSQL d
 ```yaml
 dependencies:
   - name: postgres
-    version: "0.11.1"
+    version: 0.11.1
     repository: "oci://registry-1.docker.io/cloudpirates"
 ```
 
@@ -112,15 +111,15 @@ postgres:
   fullnameOverride: postgres
   auth:
     existingSecret: pg-secret # secret géré avec SOPS ou Vault
-    username: "userdemo"
-    database: "userdemo"
+    username: userdemo
+    database: userdemo
   resources:
     limits:
-      memory: "512Mi"
-      cpu: "500m"
+      memory: 512Mi
+      cpu: 500m
     requests:
-      memory: "512Mi"
-      cpu: "100m"
+      memory: 512Mi
+      cpu: 100m
 ```
 
 Un exemple complet est présent dans le dépôt de la formation [formation-cpin-deploiement](https://github.com/cloud-pi-native/formation-cpin-deploiement).
@@ -302,4 +301,3 @@ Non, la politique de rétention des images est gérée par la plateforme et n'es
 ### Les bouchons fournis sont-ils utilisables en production ?
 
 Non. Les bouchons (S3 avec Garage, etc.) sont fournis à titre d'exemple pour tester une application. Ce ne sont pas des solutions de production. Les nouveaux bouchons proposés par les projets sont les bienvenus : proposez-les sur le dépôt des bouchons ([helm-projects-mocks](https://github.com/cloud-pi-native/helm-projects-mocks)).
-

@@ -99,4 +99,3 @@ Ouvrez le pipeline du dépôt `mirror` du projet dans GitLab (menu *Build > Pipe
 La console affiche les dépôts qu'elle a enregistrés. Si un dépôt a été ajouté pendant un incident ou une erreur (par exemple un message « Erreur inconnue » alors que le dépôt apparaît dans la liste), il peut ne pas avoir été créé dans GitLab. Lancez un **reprovisionnement du projet** pour le créer. Si le dépôt n'apparaît toujours pas, ouvrez un ticket avec le nom du dépôt et du projet.
 
 La création d'un dépôt avec le nom d'un dépôt précédemment supprimé peut aussi échouer tant que la suppression n'est pas terminée dans tous les outils : patientez un peu avant de le recréer, ou choisissez un autre nom.
-

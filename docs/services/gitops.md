@@ -26,7 +26,7 @@ ArgoCD offre une console de déploiement permettant de consulter et visualiser s
 
 ![ArgoCD-console](/img/argocd-example.png)
 
-> A noter qu'un nouvel objet ```Déploiement``` est maintenant disponible depuis la console et permet de faire le lien entre repos d'infra et environnements permettant de choisir de façon fine quels repos sont déployés sur quels environnements. Voir la [documentation dédiée](/guide/deployment-management). 
+> A noter qu'un nouvel objet ```Déploiement``` est maintenant disponible depuis la console et permet de faire le lien entre repos d'infra et environnements permettant de choisir de façon fine quels repos sont déployés sur quels environnements. Voir la [documentation dédiée](/guide/deployment-management).
 
 ## Déploiement et redéploiement
 

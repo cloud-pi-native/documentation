@@ -231,8 +231,8 @@ metadata:
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
-    kind: Deployment   # ou StatefulSet
-    name: app          # doit correspondre exactement au nom du workload
+    kind: Deployment # ou StatefulSet
+    name: app # doit correspondre exactement au nom du workload
   minReplicas: 1
   maxReplicas: 3
   metrics:
