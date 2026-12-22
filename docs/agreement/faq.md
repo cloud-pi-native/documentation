@@ -258,3 +258,40 @@ Depuis la version 9.29.0 de la Console, le niveau Maintainer est donné automati
 ### Comment puis-je accéder aux logs de mon application ?
 
 ### Comment puis-je accéder aux métriques de mon application ?
+
+## Limites connues de la plateforme
+
+Certaines demandes reviennent régulièrement alors que la plateforme ne les permet pas (ou pas encore). Les évolutions demandées sont suivies sous forme d'issues sur le [dépôt de la console](https://github.com/cloud-pi-native/console/issues) (voir aussi [Contribuer](/contribution/contribute)).
+
+### Puis-je donner des accès différents selon les environnements d'un même projet ?
+
+Non, pas pour le moment. Les rôles s'appliquent au projet : un membre de l'équipe a le même niveau d'accès sur tous les environnements du projet (voir [Gestion des rôles](/guide/roles)). Si vous avez un besoin fort de cloisonnement (par exemple, une équipe de développement qui ne doit pas accéder à la production), la seule solution est de créer **deux projets distincts**. Dans ce cas, les namespaces sont séparés, les images doivent être reconstruites dans chaque projet et les échanges entre les deux projets passent par des *NetworkPolicies*.
+
+### Puis-je partager des images ou des ressources entre deux projets ?
+
+Non. Il n'est pas possible de partager des images entre projets : le projet qui déploie une application doit aussi construire ses images. De même, au sein d'un projet, toute l'équipe a une visibilité sur l'ensemble des ressources (dépôts, environnements, déploiements) : il n'est pas possible de masquer le code applicatif à certains membres ou de séparer les droits entre développeurs et exploitants au-delà des rôles du projet.
+
+### Puis-je avoir plusieurs propriétaires pour un projet ?
+
+Non, un projet n'a qu'un seul propriétaire. Il est possible de changer de propriétaire depuis la page *Equipe* du projet (voir [Gestion des équipes](/guide/team)). Pour éviter de dépendre d'une seule personne, donnez le rôle **Administrateur** à d'autres membres de l'équipe.
+
+### Puis-je créer des ressources à l'échelle du cluster (`ClusterRole`, `ClusterIssuer`…) ?
+
+Non, ces ressources sont réservées à la plateforme (voir [Opérateurs](/platform/operators)). En revanche, les ressources limitées à votre namespace, comme `Role` et `RoleBinding`, sont autorisées : un de vos pods peut par exemple créer dynamiquement un `Job` dans son namespace si vous lui donnez les droits correspondants avec un `Role`.
+
+### Puis-je utiliser ArgoCD Image Updater, la console du cluster ou la CLI ArgoCD ?
+
+Non. ArgoCD Image Updater n'est pas disponible, la console web de l'orchestrateur Kubernetes n'est pas accessible aux projets (voir [Accompagnement](/agreement/support#acces-aux-clusters)) et la connexion à la CLI ArgoCD par SSO n'est pas supportée. Utilisez les outils de la Console.
+
+### Puis-je utiliser une image de base ou un chart Helm hébergés dans un registre privé ?
+
+Pas en autonomie. Une image de base qui nécessite une authentification (par exemple sur Docker Hub), ou un chart Helm hébergé dans un registre OCI privé, doit être rendu accessible par la plateforme, par exemple avec un proxy du registre dans Harbor, créé par la Service Team à partir des identifiants que vous fournissez. Ouvrez un ticket.
+
+### Puis-je régler la rétention des images dans Harbor ?
+
+Non, la politique de rétention des images est gérée par la plateforme et n'est pas modifiable par le projet. Conservez dans vos pipelines les tags dont vous avez besoin (par exemple ceux des branches principales) et ne comptez pas sur des tags anciens.
+
+### Les bouchons fournis sont-ils utilisables en production ?
+
+Non. Les bouchons (S3/MinIO, etc.) sont fournis à titre d'exemple pour tester une application. Ce ne sont pas des solutions de production. Les nouveaux bouchons proposés par les projets sont les bienvenus : proposez-les sur le dépôt des bouchons ([helm-projects-mocks](https://github.com/cloud-pi-native/helm-projects-mocks)).
+
