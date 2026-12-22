@@ -24,6 +24,8 @@ Les projets n'ont **pas d'accès direct aux clusters** (pas de `kubectl` ni de `
 | `Multi-Attach error` sur un volume | Volume en `ReadWriteOnce` encore attaché à un autre nœud | [Volume déjà attaché](#volume-deja-attache-multi-attach) |
 | 502 / 503 / timeout sur l'URL de l'application | Application en erreur, aucun pod prêt, ou appel à un service tiers qui échoue | [Application inaccessible](#application-inaccessible-502-503) |
 | ArgoCD : `i/o timeout`, application `Missing` ou `Unknown`, cluster inaccessible | Perte de connectivité vers le cluster (incident de plateforme) | [ArgoCD ne joint pas le cluster](#argocd-ne-joint-pas-le-cluster) |
+| Grafana : `400 request header or cookie too large`, ou ArgoCD : `502 Bad Gateway`, alors que cela fonctionne pour vos collègues | Votre compte appartient à trop de projets : le cookie de connexion dépasse la taille maximale | [Accès refusé à Grafana ou ArgoCD](#acces-refuse-a-grafana-ou-argocd-400-502) |
+| Logs ou métriques absents dans Grafana | Incident de collecte, job terminé trop vite, ou limite connue | [Logs ou métriques absents](#logs-ou-metriques-absents) |
 | Job GitLab : `read_secret` en erreur (HTTP 500 sur l'envoi d'artefact) | Incident temporaire côté plateforme | [Pipeline en échec](#pipeline-en-echec) |
 | Image poussée vers `docker.io` au lieu du registry Harbor du projet | Variables de registry absentes ou projet à reprovisionner | [Pipeline en échec](#pipeline-en-echec) |
 
@@ -71,6 +73,21 @@ Un volume `ReadWriteOnce` ne peut être attaché qu'à un seul nœud à la fois.
 Symptômes : message `failed to get server version … i/o timeout`, applications en `Missing` ou `Unknown`, ressources qui ne se rafraîchissent plus, secrets Vault qui ne se synchronisent plus.
 
 Ces symptômes indiquent en général un **incident de connectivité de la plateforme**, qui n'est pas lié à votre configuration. Vérifiez qu'ils touchent aussi d'autres applications ou projets, patientez un court moment, puis relancez la synchronisation. Si le problème persiste, ouvrez un ticket en précisant le nom du cluster, l'application ArgoCD concernée et l'heure de début.
+
+## Accès refusé à Grafana ou ArgoCD (400 / 502)
+
+Si Grafana affiche `400 request header or cookie too large` ou si ArgoCD répond `502 Bad Gateway` **pour vous seul**, alors que vos collègues y accèdent normalement, la cause est en général la taille du cookie de connexion : il contient la liste de vos groupes, c'est-à-dire de vos projets, et dépasse la taille maximale autorisée (4 Ko) lorsque vous appartenez à beaucoup de projets. Vider le cache ou utiliser la navigation privée n'y change rien.
+
+- Retirez-vous des projets de la console qui ne vous concernent plus, puis reconnectez-vous.
+- Si le problème persiste, ouvrez un ticket en précisant l'outil concerné, la date et la liste des projets dont vous êtes membre.
+
+## Logs ou métriques absents
+
+1. Vérifiez la période et les filtres (namespace, container) de votre requête, puis le dashboard ou la source de données sélectionnés.
+2. Les logs d'un job ou d'un CronJob de très courte durée peuvent ne pas être collectés : consultez les logs du pod créé (voir les [limites connues de Loki](/guide/logs/loki#limites-connues)).
+3. Les événements Kubernetes et les métriques de l'infrastructure ne sont pas exposés aux projets (voir les [limites connues des métriques](/guide/metrics#limites-connues)).
+4. Si plusieurs projets ou plusieurs outils d'observabilité sont touchés en même temps, il s'agit sans doute d'un incident de plateforme : les données non collectées pendant l'incident ne sont en général pas récupérables.
+5. Sinon, ouvrez un ticket en précisant le cluster, l'environnement, le namespace et la période concernée.
 
 ## Pipeline en échec
 

@@ -113,3 +113,11 @@ Exemple si le label `refapp`est égal à `demo`, alors l'alerte est routée vers
 
 Cliquer sur `Add policy` pour créer la nouvelle politique imbriquée, que l'on retrouve sous celle par défaut dans cet exemple:
 ![notification_policies](/img/guide/alerting/notification_policies.png)
+
+## Limites actuelles
+
+- **Notification par e-mail** : elle n'est pas disponible. Le serveur SMTP utilisé par Grafana n'est pas configuré, et cette configuration est commune à tous les projets de la plateforme. Utilisez un autre canal, par exemple un *webhook* (voir [Points de contact](#points-de-contact)).
+- **Points de contact et politiques de notification** : ils se configurent uniquement depuis l'interface Grafana, ils ne peuvent pas être gérés *as code*. Seules les alertes peuvent l'être, en déposant leur définition dans le répertoire `files/rules/` du dépôt `infra-observability` (voir [Dashboard as code](/agreement/observability#dashboard-as-code)).
+- **Alertes as code de type `PrometheusRule`** : une anomalie connue de la plateforme peut empêcher leur affichage dans Grafana, alors que la ressource est bien présente dans ArgoCD. Le sujet est pris en compte par l'équipe de la plateforme ; en attendant, créez vos alertes depuis l'interface Grafana.
+- **Ressources Grafana autorisées dans `infra-observability`** : seule la ressource `GrafanaDashboard` est disponible. La création de dossiers (`GrafanaFolder`) n'est pas possible pour le moment.
+

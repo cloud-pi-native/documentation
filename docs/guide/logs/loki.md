@@ -171,6 +171,14 @@ La requête LogQL utilisée est la suivante: `rate({namespace="mi-demo", service
 
 *La représentation graphique dans l'exemple est une heatmap*
 
+## Limites connues
+
+- **Labels personnalisés** : les labels ou annotations que vous ajoutez à vos pods ne sont pas disponibles comme filtres dans Loki. Pour cibler les logs d'un déploiement précis, filtrez avec les labels `service_name` ou `container`.
+- **Pods terminés** : seuls les logs des pods en cours d'exécution sont collectés. Les logs d'un job ou d'un CronJob de très courte durée, terminé avant d'être collecté, peuvent être absents. Conservez un historique suffisant (`successfulJobsHistoryLimit`, `ttlSecondsAfterFinished`) et consultez les logs du **pod** créé par le job (ArgoCD n'affiche pas de logs sur le CronJob lui-même).
+- **Événements Kubernetes** : les événements (par exemple le motif d'une éviction ou d'une suppression de pod) ne sont pas exposés dans Grafana pour le moment. Ils sont visibles dans l'onglet *Events* de la ressource dans ArgoCD.
+- **Logs de l'infrastructure** : seuls les logs applicatifs de vos namespaces sont accessibles, pas ceux de l'infrastructure qui héberge la plateforme.
+- **Export de logs** : l'interface Grafana limite l'affichage et l'export à 5000 lignes, et l'accès direct à l'API Loki n'est pas ouvert. Pour récupérer un gros volume ou conserver vos logs, mettez en place un [archivage vers un bucket S3](/guide/archive-logs).
+
 ## Aller plus loin
 
 La création de dashboard as code se trouve [ici](/agreement/observability#dashboard-as-code)

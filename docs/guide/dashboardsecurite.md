@@ -24,7 +24,10 @@ Par défaut, les équipes de Cloud Pi Native ont prévu un dashboard reprenant l
 Le dashboard [PolicyReport](/img/guide/kyverno_dashboard.png) remonte les informations l'état de la conformité des règles Kyverno. La consultation permet d'avoir le détail du nombre de règles respecté ou non ainsi que les règles en question.
 
 ### Trivy
+
 Le dashboard [Trivy Operator](/img/guide/trivy_dashboard.png) permet de consulter les vulnérabilités (CVE) et criticité pour les différentes workload ainsi que leur évolution dans le temps.
+
+> Astuce : ce dashboard permet aussi de retrouver la **version des images** des composants déployés sur le cluster, par exemple la version d'un opérateur (CloudNativePG, etc.), via le dashboard *Trivy Operator – Vulnérabilités*.
 
 ### Falco
 Le Falco dashboard permet d'avoir une vision au runtime des activités anormales (Lancement d'un shell dans un container, etc ...).

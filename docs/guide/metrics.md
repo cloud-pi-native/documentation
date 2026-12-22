@@ -84,6 +84,12 @@ Votre dashboard est maintenant disponible dans la liste des dashboards
 >[!WARNING]
 > Afin de sauvegarder vos dashboard suivez la documentation sur le [dashboard as code](/agreement/observability#dashboard-as-code)
 
+## Limites connues
+
+- **Périmètre** : vous accédez aux métriques de vos applications et de vos namespaces. Les métriques de l'infrastructure qui héberge la plateforme (capacité des nœuds, ingress, etc.) ne sont pas exposées aux projets.
+- **Trous ou valeurs aberrantes** : si vous constatez des trous dans une courbe ou des valeurs manifestement impossibles (par exemple un compteur qui saute à plusieurs milliards), ouvrez un ticket en précisant le cluster, le namespace, la métrique concernée et la période.
+- **Séries rejetées pour labels dupliqués** (`duplicate label names`) : vérifiez que la configuration de collecte de votre application (ServiceMonitor, PodMonitor) n'ajoute pas un label déjà présent (par exemple `namespace` ou `pod`) ; renommez-le par un `relabeling`.
+
 ## Aller plus loin
 La communauté propose des dashboards pré-définis pour la plupart des outils.
 

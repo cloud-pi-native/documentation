@@ -55,6 +55,15 @@ ArgoCD :
 - [ ] Tableau des actions ArgoCD autorisées sur un déploiement v2 et sur un déploiement historique (édition de ressource, scale, restart, pause/resume, création de job, suppression de pod, logs) pour `docs/guide/rbac/argocd.md`. À confirmer avec l'équipe socle (ticket #1389).
 - [ ] FAQ : astuce du CronJob suspendu pour les opérations ponctuelles en l'absence de `kubectl` (ticket #524), à ajouter si souhaité.
 
+Observabilité :
+- [ ] Rétention : `docs/agreement/observability.md` annonce 6 mois pour les logs et 1 an (prod) pour les métriques. Un ticket de 2024 parlait de 7 jours glissants (ancienne solution Kibana) et le ticket #1266 (octobre 2026) évoque une saturation du stockage S3 de Loki et un « sujet rétention / limite de débit » en suspens. Confirmer les durées réelles (logs, métriques prod et hors prod) et les limites de débit.
+- [ ] Contrainte sur le nom d'un environnement pour l'observabilité (« pas de tiret », ticket #105 de 2024) : toujours valable ? Et prérequis d'activation (environnement vide pour initialiser les composants).
+- [ ] PodMonitor / ServiceMonitor : labels et sélecteurs attendus pour que la collecte fonctionne (ticket #1180) ; ServiceMonitor ou VMServiceScrape qui reste en `Progressing` dans ArgoCD (tickets #1417 et #1418, en attente).
+- [ ] Métriques uniquement sur les environnements de type production sur le cluster de formation (ticket #567) : comportement voulu ? Dashboards de sécurité par défaut absents (ticket #570).
+- [ ] Alertes `PrometheusRule` non visibles dans Grafana (tickets #889, #1157) : retirer la mention de l'anomalie dans `docs/guide/alerting.md` quand elle sera corrigée. Idem pour l'envoi d'e-mails si un SMTP est configuré (ticket #1159).
+- [ ] `docs/guide/rbac/grafana.md` : section de dépannage (erreur 400 avec le double rôle lecture seule et lecture-écriture, « You don't have permission to access this tenant », effet du reprovisionnement qui réapplique les droits) : à confirmer avec le correctif de la console 9.28.
+- [ ] Dynatrace : INTERNE tant que l'offre n'est pas publique.
+
 Stockage et sauvegardes :
 - [ ] Fenêtre de sauvegarde nocturne (2 h à 4 h, confirmée) : préciser si possible le fuseau horaire et la liste exacte des services touchés (le ticket #1111 cite le registry et le coffre de secrets). Rédiger la procédure de restauration dans `docs/agreement/exploitation.md` (section « Sauvegarde et restauration »).
 - [ ] Confirmer que les volumes persistants sont bien en `ReadWriteOnce` par défaut et lister les classes de stockage disponibles.
