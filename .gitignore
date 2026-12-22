@@ -370,3 +370,4 @@ secrets.json
 .netrc
 .npmrc
 .pypirc
+Claude outputs/

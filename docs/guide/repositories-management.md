@@ -78,7 +78,7 @@ Le bouton **Lancer la synchronisation** démarre une pipeline sur la GitLab DSO 
 >             -F ref=main \
 >             -F variables[GIT_BRANCH_DEPLOY]=$BRANCH_TO_SYNC \
 >             -F variables[PROJECT_NAME]=$REPOSITORY_NAME \
->             "https://gitlab.apps.dso.numerique-interieur.com/api/v4/projects/$GIT_MIRROR_PROJECT_ID/trigger/pipeline"
+>             "https://gitlab.dso.cpin.numerique-interieur.fr/api/v4/projects/$GIT_MIRROR_PROJECT_ID/trigger/pipeline"
 > ```
 >
 > A noter dans l'exemple précèdent qu'il convient d'utiliser le bon url Gitlab.

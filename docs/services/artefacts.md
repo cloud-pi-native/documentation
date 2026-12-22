@@ -51,7 +51,7 @@ Les images seronts publiées (Push) sur l'url prédéfini de harbor ayant le for
 
 `<REGISTRY_URL>/<ORGANISATION>-<PROJECT_NAME>/<IMAGE_NAME>/<TAG>`
 
-Exemple: `harbor.apps.c6.numerique-interieur.com/mi-monprojet/monimage-backend:v2`
+Exemple: `harbor.dso.cpin.numerique-interieur.fr/mi-monprojet/monimage-backend:v2`
 
 > *Les images publiées par la CI seront signées afin de garantir leur origine et harbor autorisera uniquement l'utilisation d'une image signée*
 

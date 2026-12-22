@@ -133,7 +133,7 @@ spec:
       verifyImages:
         - type: Cosign
           imageReferences:
-            - "harbor.apps.dso.numerique-interieur.com/mi-home/*"
+            - "harbor.dso.cpin.numerique-interieur.fr/mi-home/*"
           imageRegistryCredentials:
             secrets:
               - registry-pull-secret

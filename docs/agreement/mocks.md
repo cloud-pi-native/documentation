@@ -146,7 +146,7 @@ minio:
   enabled: true # Activation de minIO
   ingress:
     enabled: true # Activation de l'ingress pour l'IHM
-    hostname: minio-st.dso.numerique-interieur.com # Hostname de l'IHM à adapter par projet
+    hostname: minio-st.app.cpin.numerique-interieur.fr # Hostname de l'IHM à adapter par projet
   defaultBuckets: "my-bucket-app, my-second-bucket" # Nom de bucket par defaut
 ```
 
