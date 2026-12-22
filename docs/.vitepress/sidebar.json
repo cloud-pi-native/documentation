@@ -194,6 +194,10 @@
         "link": "/guide/best-practices"
       },
       {
+        "text": "Dépannage",
+        "link": "/guide/troubleshooting"
+      },
+      {
         "text": "Métriques",
         "link": "/guide/metrics"
       },

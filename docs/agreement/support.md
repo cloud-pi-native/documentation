@@ -52,6 +52,12 @@ Identique à l'accompagnement sur PAX, plus :
 - Adaptation des triggers de déploiement sur l'environnement Cloud π native
 - Accès aux éléments de monitoring (Grafana n'est pas disponible sur la PAX)
 
+## Accès aux clusters
+
+Les projets n'ont **pas d'accès direct aux clusters** (pas de `kubectl` ni de `oc`) : ils travaillent exclusivement avec les outils mis à disposition par la plateforme, accessibles depuis la Console (GitLab, ArgoCD, Vault, Harbor, Grafana, etc.). ArgoCD permet notamment de suivre l'état des ressources, de consulter les événements et les journaux des pods, de synchroniser une application et, selon le rôle, de supprimer une ressource.
+
+Les opérations qui nécessitent un accès direct au cluster sont réalisées par la Service Team, sur demande via l'outil de ticketing. Voir aussi la page [Dépannage](/guide/troubleshooting).
+
 ## Outils de communication
 
 Pour contacter la Service Team, plusieurs moyens sont mis en place :
