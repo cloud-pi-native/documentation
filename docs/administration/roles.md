@@ -31,6 +31,12 @@ L’onglet `Membres` permet d’ajouter ou retirer des utilisateurs.
 
 ![Membres d’un rôle plateforme](/img/iam/admin-role-members.png)
 
+## Reconnexion après un reprovisionnement
+
+Les droits d’un rôle s’appuient sur les groupes OIDC portés par le jeton de session. Ce jeton n’est émis qu’à la connexion ou à son actualisation : après la modification des groupes d’un utilisateur côté service d’authentification, la session conserve les anciens groupes jusqu’à la reconnexion.
+
+La Console affiche alors une bannière d’invitation à actualiser la session ; l’invitation disparaît une fois la session renouvelée avec les groupes à jour.
+
 ## Voir aussi
 
 - [Groupes Keycloak et GitLab](/guide/rbac/gitlab)
