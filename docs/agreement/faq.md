@@ -221,6 +221,10 @@ services:
     image: [image-name]
     read_only: true
 ```
+### Comment obtenir les droits Maintainer dans GitLab ? Mon rôle Maintainer a disparu.
+
+Depuis la version 9.29.0 de la Console, le niveau Maintainer est donné automatiquement aux membres du projet ayant le rôle **Administrateur** ou **DevOps**. Demandez à un administrateur de votre projet de vous attribuer l'un de ces rôles dans la Console. Un droit posé à la main dans GitLab est écrasé à la synchronisation suivante : c'est la cause habituelle d'un rôle qui « disparaît ». Pour les versions antérieures et les cas particuliers (transfert de propriété, droits d'administration), voir [Obtenir le rôle Maintainer](/guide/rbac/gitlab#_5-obtenir-le-role-maintainer).
+
 ### Comment puis-je accéder aux logs de mon application ?
 
 ### Comment puis-je accéder aux métriques de mon application ?
