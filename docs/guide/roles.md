@@ -90,8 +90,6 @@ La Console est la source de vérité des rôles projet. Selon les intégrations 
 
 Si aucune intégration externe n'est active, la vérification se fait uniquement dans la Console (onglets `Équipe` et `Rôles`).
 
-À ce jour, GitLab est le service intégré pour ce contrôle : la correspondance groupes Keycloak → niveaux d'accès est détaillée dans la fiche [Groupes Keycloak et GitLab](/guide/rbac/gitlab).
-
 ## Exemple de rôle
 
 Voici quelques exemples de rôle pour une équipe.

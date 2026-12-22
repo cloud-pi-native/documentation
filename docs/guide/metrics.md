@@ -1,11 +1,11 @@
 # Métriques
 
-Retrouver ce service dans la console Cloud Pi Native via le menu `Projet > Mes Projets > Sélectionner un projet > Mes Services` et cliquer sur l'icône Grafana correspondant au cluster sur lequel votre déploiement applicatif est présent.
+Retrouver ce service dans la console Cloud Pi Native via le menu `Projet > Mes Projets > Sélectionner un projet > Services externes` et cliquer sur l'icône Grafana correspondant au cluster sur lequel votre déploiement applicatif est présent.
 
 Dans cette section, nous allons découvrir comment créer un nouveau dashboard contenant un graphique.
 
 ## Connexion
-Pour visualiser vos métriques, sélectionner Grafana dans le tableau de bord "Mes Services".
+Pour visualiser vos métriques, sélectionner Grafana dans le tableau de bord "Services externes".
 
 Pour se logguer, cliquer sur le bouton en bas de page commençant par "Sign in with..."
 

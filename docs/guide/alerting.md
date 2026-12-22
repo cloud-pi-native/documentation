@@ -1,11 +1,11 @@
 # Alerting
 
-Retrouver ce service dans la console Cloud Pi via le menu `Projet > Mes Projets > Sélectionner un projet > Mes Services` et cliquer sur l'icône Grafana qui vous intéresse.
+Retrouver ce service dans la console Cloud Pi via le menu `Projet > Mes Projets > Sélectionner un projet > Services externes` et cliquer sur l'icône Grafana qui vous intéresse.
 
 Dans cette section, nous allons découvrir comment créer une alerte et la router vers un service web.
 
 ## Connexion
-Pour visualiser vos métriques, sélectionner Grafana dans le tableau de bord "Mes Services".
+Pour visualiser vos métriques, sélectionner Grafana dans le tableau de bord "Services externes".
 
 Pour se logguer, cliquer sur le bouton en bas de page commençant par "Sign in with..."
 

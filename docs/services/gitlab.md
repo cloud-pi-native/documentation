@@ -18,8 +18,8 @@ Dans la suite de cette page :
 ## Import d'un dépôt externe depuis la Console DSO
 
 La déclaration des dépôts externes à synchroniser se fait depuis la **Console** Cloud π Native, une fois que le projet est créé. Les opérations suivantes sont réalisées par la Console DSO :
- - Création d'un groupe GitLab : <NOM_ORGANISATION>/<NOM_PROJET> sur le GitLab interne ;
- - Attribution de droits d'administration sur le groupe GitLab <NOM_ORGANISATION>/<NOM_PROJET> à l'utilisateur qui crée le projet ;
+ - Création d'un groupe GitLab : <SLUG_PROJET> sur le GitLab interne ;
+ - Attribution de droits d'administration sur le groupe GitLab <SLUG_PROJET> à l'utilisateur qui crée le projet ;
  - Création d'un dépôt vide correspondant au dépôt distant dans le groupe ci-dessus ;
  - Création d'un dépôt « miroir » avec les informations de synchronisation permettant de copier le dépôt Git externe vers le dépôt interne créé précédemment.
 
@@ -73,7 +73,7 @@ Ces dépôts de sources sont utilisés par Argo CD afin de déployer l'infrastru
 ## Gestion des ressources GitLab par la Console
 
 La Console Cloud π Native pilote l'ensemble des ressources GitLab créées dans
-le groupe du projet (`<NOM_ORGANISATION>/<NOM_PROJET>`) lors de chaque
+le groupe du projet (`<SLUG_PROJET>`) lors de chaque
 **provisionnement** et **reprovisionnement**. Elle maintient un état de
 cohérence : les dépôts présents sur le GitLab interne sont comparés à ceux
 déclarés dans la Console, et les dépôts non conformes sont supprimés.

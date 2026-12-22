@@ -7,7 +7,7 @@ Les critères permettant de déterminer la compatibilité de vos applications à
 - Vos applications doivent être **sans état** (`stateless`) et partir  du principe qu'un composant applicatif (`pod`) peut être détruit à tout moment. Le stockage persistant de données est porté **principalement** par les bases de données. En cas de maintien de session applicative, un déport vers un composant de type Redis est nécessaire.
 - La configuration de vos applications se font par leurs environnement (principalement par des variables d'environnements). Seuls ces éléments changent entre vos environnements applicatifs (environnement dev et production par exemple) : il s'agit de la même image de conteneur déployée avec un configuration différente.
 - Vos images de conteneurs doivent être **rootless**.
-- Le FileSystem de vos images de conteneurs doivent être en lecture seule.
+- La racine du FileSystem de vos images de conteneurs est en lecture seule. L'écriture se fait via des PVC.
 
 ## Prérequis organisationnels
 

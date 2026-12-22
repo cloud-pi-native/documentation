@@ -60,11 +60,11 @@ L'application doit se déployer à l'aide de fichiers d'__Infrastructure As Code
 Les ressources doivent comporter des labels permettant de les identifier. Ils peuvent être décomposés de la façon suivante :
 
 ``` Yaml
-App : " "
-Env : " "
-Tier : " "
-Criticality : " "
-Component : " "
+app : " "
+env : " "
+tier : " "
+criticality : " "
+component : " "
 ```
 
 Dans le cadre de l'offre de services du MIOM, il sera demandé d'ajouter les labels suivants sur vos ressources kubernetes :
@@ -184,7 +184,7 @@ Les secrets comportent toutes les informations sensibles. Les différents types 
 - Usernames
 - Tokens
 
-Tous les secrets devront être contenus dans un Vault qui sera mis a disposition pour l'ensemble des projets. Les objets contenus dans le Vault sont séparés par projets (NS).
+Tous les secrets devront être contenus dans un Vault (ou gérés via SOPS) qui sera mis a disposition pour l'ensemble des projets. Les objets contenus dans le Vault sont séparés par projets (NS).
 
 ## Liveness et Readiness
 
@@ -195,14 +195,14 @@ Cela peut-être une fonctionnalité de l'application, une page d'un site web, un
 livenessProbe:
   httpGet:
     path: /
-    port: 80
+    port: 8080
     httpHeaders:
   initialDelaySeconds: 3
   periodSeconds: 3
 readinessProbe:
   httpGet:
     path: /ready
-    port: 80
+    port: 8080
   initialDelaySeconds: 3
   periodSeconds: 3
 ```
@@ -261,7 +261,7 @@ metadata:
 spec:
   podSelector:
     matchLabels:
-      Tier: frontend
+      tier: frontend
   ingress:
   - ports:
     - port: 80

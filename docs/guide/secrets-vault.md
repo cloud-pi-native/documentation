@@ -2,7 +2,7 @@
 
 [Hashicorp Vault](https://www.vaultproject.io/) est une solution de la société Hashicorp pour sécuriser les secrets applicatifs.
 
-Chaque projet de la console Hexaforge dispose d'un coffre de type clé-valeur (kv-v1 dans la nomenclature Hashicorp), accessible via une WebUI avec l'identifiant de la console.
+Chaque projet de la console Hexaforge dispose d'un coffre de type clé-valeur (kv-v2 dans la nomenclature Hashicorp), accessible via une WebUI avec l'identifiant de la console.
 
 ## Création d'un secret
 
@@ -15,10 +15,10 @@ Une nouvelle fenêtre s'ouvre pour s'authentifier, cliquer sur le bouton bleu **
 
 ---
 
-Une fois authentifié, vous retrouvez ici tous les coffres auquels vous avez accès avec comme nom `<organisation>-<nom du projet>` (dans la nomenclature Hashicorp ce nom sera référencé en tant que **mount**).
+Une fois authentifié, vous retrouvez ici tous les coffres auquels vous avez accès avec comme nom `<slug-projet>` (dans la nomenclature Hashicorp ce nom sera référencé en tant que **mount**).
 ![coffres](/img/guide/secrets/vso/mount_list.png)
 
-> Un coffre nommé **cubbyhole** est disponible par défaut dans toutes les installations vault, ne pas l'utiliser ! Etant commun, tous les projets ont accès à ce coffre.
+> Un coffre nommé **cubbyhole** est disponible par défaut dans toutes les installations vault, ne pas l'utiliser ! Etant commun, tous les projets ont accès à ce coffre. Seul le coffre de type kv-v2 est à utiliser.
 
 ---
 

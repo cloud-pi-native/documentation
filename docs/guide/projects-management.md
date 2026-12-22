@@ -14,8 +14,12 @@ Cliquez sur le bouton **+ Créer un projet** afin d'ajouter un nouveau projet:
 
 Sur cet écran il est nécessaire de renseigner :
 
-- **Nom de l'organisation** : correspondant à l'entité administrative de rattachement.
 - **Nom du projet** : ce nom servira à créer un projet sur la plateforme Cloud π Native.
+
+La partie basse permet de configurer le projet :
+![configurer projet](/img/guide/project/config_project.png)
+
+Sur cet écran il est nécessaire de renseigner les quotas en termes de CPU/RAM/GPU pour le projet.
 
 Valider la saisie en cliquant sur **Commander mon espace projet**
 

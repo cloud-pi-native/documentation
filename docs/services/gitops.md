@@ -15,16 +15,18 @@ ansi la reproductibilité et le versionning. Ceci implique :
 
 ArgoCD assure la mise en conformité de votre infrastructure avec le dépôt git d'infrastructure qui est la source de vérité.
 
-Lors de l'ajout d'un dépôt de type infrastructure depuis la console de plateforme Cloud π Native, un projet ArgoCD est automatiquement créé avec les informations du projet et de l'organisation. Ces dépôts d'infrastructure peuvent être au format :
+Lors de l'ajout d'un dépôt de type infrastructure depuis la console de plateforme Cloud π Native, un projet ArgoCD est automatiquement créé avec les informations du projet. Ces dépôts d'infrastructure peuvent être au format :
   - Manifests Kubernetes
   - Kustomize
   - Helm
 
-Un namespace est créé par projet. Ainsi, il est possible d'avoir plusieurs repos d'infrastructure pour un même projet DSO, par exemple un au format Helm et un au format Kustomize.
+Un namespace est créé par projet/environnement. Ainsi, il est possible d'avoir plusieurs repos d'infrastructure pour un même projet DSO, par exemple un au format Helm et un au format Kustomize.
 
 ArgoCD offre une console de déploiement permettant de consulter et visualiser ses déploiement de façon graphique et également d'accéder aux *events* et *logs* de chaque ressource :
 
 ![ArgoCD-console](/img/argocd-example.png)
+
+> A noter qu'un nouvel objet ```Déploiement``` est maintenant disponible depuis la console et permet de faire le lien entre repos d'infra et environnements permettant de choisir de façon fine quels repos sont déployés sur quels environnements. Voir la [documentation dédiée](/guide/deployment-management). 
 
 ## Déploiement et redéploiement
 

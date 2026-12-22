@@ -49,7 +49,7 @@ Il sera possible de définir différentes variables d'environnement dans GITLAB 
 
 Les images seronts publiées (Push) sur l'url prédéfini de harbor ayant le format suivant :
 
-`<REGISTRY_URL>/<ORGANISATION>-<PROJECT_NAME>/<IMAGE_NAME>/<TAG>`
+`<REGISTRY_URL>/<SLUG_PROJET>/<IMAGE_NAME>/<TAG>`
 
 Exemple: `harbor.dso.cpin.numerique-interieur.fr/mi-monprojet/monimage-backend:v2`
 

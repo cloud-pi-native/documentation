@@ -18,9 +18,10 @@
 | Kyverno       | Moteur de politiques appliquant des règles (labels, sécurité) sur les ressources Kubernetes des clusters       |
 | MI / MIOM     | Ministère de l'Intérieur et des Outre-mer                                                                      |
 | Nexus         | Service d'hébergement d'artefacts (ex: lib npm)                                                                |
-| Passage2      | Service d'authentification unique (SSO) du ministère ; un bouchon permet de le simuler sur la PAX              |
+| Passage2      | Service d'authentification unique (SSO) du ministère              |
 | PAX           | Plateforme d'accélération : environnement Cloud π Native hébergé sur un cloud public, accessible depuis Internet et non relié aux réseaux interministériels. Il permet d'anticiper les premiers tests avant le déploiement au ministère |
 | RIE           | Réseau interministériel de l'État                                                                              |
+| Services externes | Services DSO accessibles hors de la console (GitLab, Vault, Grafana, Harbor, ArgoCD, SonarQube, etc.), depuis l'onglet **Services externes** d'un projet |
 | Sonarqube     | Service d'analyse de la qualité de code                                                                        |
 | SOPS          | Outil de chiffrement de secrets, permettant de versionner un secret chiffré dans Git                           |
 | Trivy         | Service d'analyse de CVE dans les images de conteneur                                                          |
