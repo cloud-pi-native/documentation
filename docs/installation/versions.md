@@ -87,6 +87,48 @@ La version d'image utilisée par la Console Cloud π Native est directement lié
 
 Il est recommandé de ne pas modifier cette version de chart, sauf si vous savez ce que vous faites.
 
+### Passage à la Console 10.0.0 : adresses Swagger {#console-10-swagger}
+
+La Console 10.0.0 sert la documentation de son API à de nouvelles adresses. L'ancienne adresse n'est pas redirigée.
+
+| Usage | Console 9.x | Console 10.0.0 |
+|---|---|---|
+| Interface Swagger | `/swagger-ui-server-nestjs` | `/swagger-ui` |
+| Description OpenAPI (JSON) | `/swagger-ui-server-nestjs-json` | `/swagger-ui-json` |
+| Description OpenAPI (YAML) | `/swagger-ui-server-nestjs-yaml` | `/swagger-ui-yaml` |
+
+En 10.0.0, les adresses de la colonne 9.x renvoient une erreur **404**.
+
+Ces routes sont exposées par l'Ingress du chart `cpn-console`. **La version du chart et celle de la Console doivent donc évoluer ensemble** :
+
+| Chart `cpn-console` | Console (`appVersion`) | Routes Swagger exposées |
+|---|---|---|
+| 3.0.5 et antérieures | 9.x | `/swagger-ui-server-nestjs*` |
+| 3.0.6 à 3.0.8 | 10.0.0 (candidats) | `/swagger-ui`, `/swagger-ui-json`, `/swagger-ui-yaml` |
+| 3.0.9 | 10.0.0 | `/swagger-ui`, `/swagger-ui-json`, `/swagger-ui-yaml` |
+
+Ne surchargez pas l'image de la Console avec une version 10.x en gardant un chart 3.0.5 ou antérieur, ni l'inverse : les routes de l'Ingress ne correspondraient plus à celles du backend, et Swagger ne serait plus accessible. Si vous surchargez `ingress` dans les values du chart, ou si vous exposez la Console par un autre moyen (route, reverse proxy), ajoutez les trois nouvelles routes vers le service backend.
+
+Après la mise à jour, vérifiez que l'Ingress expose les nouvelles routes (remplacez `dso-console` par le namespace de votre Console si vous l'avez modifié) :
+
+```bash
+kubectl -n dso-console get ingress -o jsonpath='{range .items[*].spec.rules[*].http.paths[*]}{.path}{" -> "}{.backend.service.name}{"\n"}{end}'
+```
+
+Le résultat doit contenir `/swagger-ui`, `/swagger-ui-json` et `/swagger-ui-yaml`, tous dirigés vers le service `…-backend`, et plus aucune route `/swagger-ui-server-nestjs`.
+
+Puis contrôlez les adresses depuis l'extérieur (remplacez `console.example.com` par l'adresse de votre Console) :
+
+```bash
+for p in swagger-ui swagger-ui-json swagger-ui-yaml swagger-ui-server-nestjs; do
+  printf '%-26s %s\n' "/$p" "$(curl -sL -o /dev/null -w '%{http_code}' "https://console.example.com/$p")"
+done
+```
+
+Résultat attendu : `200` pour les trois premières adresses, `404` pour `/swagger-ui-server-nestjs`. Si l'une des trois nouvelles adresses renvoie `404`, la requête n'atteint pas le backend : elle est servie par le client de la Console, qui répond `404` à toute adresse commençant par `/swagger-ui`. L'Ingress déployé, ou votre propre exposition, ne contient pas les nouvelles routes.
+
+Pensez enfin à mettre à jour les favoris, les liens de vos pages internes et les outils qui consomment la description OpenAPI (génération de clients, tests de contrat, passerelles d'API).
+
 ## GitLab
 
 La version d'image utilisée par GitLab est directement liée à la version de chart déployée. Elle est donc déjà gelée par défaut.
