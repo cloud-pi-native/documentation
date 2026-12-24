@@ -68,16 +68,18 @@ Pour chaque dépôt inclus dans un déploiement, il est possible de configurer :
 
 L'ancien champ texte *Fichiers values (Helm)*, où les chemins étaient saisis un par ligne, est remplacé par une liste de **sources de valeurs**. Chaque dépôt du déploiement possède sa propre liste.
 
-Chaque source est ajoutée avec le bouton **Ajouter une source de valeurs**, et peut être déplacée (flèches haut / bas) ou supprimée.
+Chaque source est ajoutée avec le bouton **Ajouter une source de valeurs**, et peut être déplacée (boutons **Monter** / **Descendre**) ou supprimée.
 
 Deux types de sources sont disponibles :
 
 - **Interne** : un fichier de values situé dans le dépôt déployé lui-même.
-- **Externe** : un fichier de values situé dans un **autre dépôt** du projet.
+- **Externe** : un fichier de values situé dans un **autre dépôt** du projet, déclaré une fois comme référence externe (voir [Valeurs externes](#source-externe)).
+
+Pour chaque fichier, le formulaire affiche le chemin résolu tel qu'il sera transmis à ArgoCD.
 
 ### Ordre des sources
 
-La liste est ordonnée : **chaque source surcharge les précédentes**. La dernière source de la liste a donc la priorité sur toutes les autres.
+La liste est ordonnée : **chaque source surcharge les précédentes**. La dernière source de la liste a donc la priorité sur toutes les autres ; elle porte la mention **priorité la plus haute**.
 
 Si aucune source n'est déclarée, le fichier `values.yaml` du dépôt déployé est utilisé par défaut.
 
@@ -85,24 +87,33 @@ Si aucune source n'est déclarée, le fichier `values.yaml` du dépôt déployé
 
 Une source interne ne demande qu'un champ :
 
-- **Chemin du fichier de valeurs** : chemin relatif à la racine du dépôt déployé, par exemple `values/common.yaml`.
+- **Chemin du fichier de valeurs** : chemin relatif au **répertoire à déployer**, par exemple `values/common.yaml`. Si le répertoire à déployer est `chart`, le fichier utilisé est `chart/values/common.yaml`.
 
 Le nombre de sources internes n'est pas limité.
 
 ### Source externe
 
-Une source externe permet de déporter les values dans un dépôt dédié, par exemple un dépôt de configuration commun à plusieurs applications, versionné indépendamment du chart.
+Les valeurs externes permettent de déporter les values dans un dépôt dédié, par exemple un dépôt de configuration commun à plusieurs applications, versionné indépendamment du chart.
 
-Elle demande les champs suivants :
+Cochez **Utiliser des valeurs externes** sur le dépôt du déploiement, puis renseignez une seule fois la référence externe :
 
-- **Dépôt de valeurs** : le dépôt du projet contenant les fichiers de values. Le dépôt déployé n'apparaît pas dans la liste : pour un fichier du dépôt déployé, utiliser une source interne.
-- **Nom de la source (ref)** : nom court donné à cette source pour qu'ArgoCD la référence, par exemple `infra-values`. Il doit être unique au sein du déploiement.
+- **Dépôt de valeurs externes** : le dépôt du projet contenant les fichiers de values. Le dépôt déployé n'apparaît pas dans la liste : pour un fichier du dépôt déployé, utiliser une source interne.
+- **Nom de la source (ref)** : nom court donné au dépôt de valeurs pour qu'ArgoCD le référence, par exemple `infra-values`.
 - **Révision (branche, tag, commit)** : révision du dépôt de valeurs. Si le champ est vide, la cible sera `HEAD`.
-- **Chemin du fichier de valeurs** : chemin relatif à la racine du dépôt de valeurs, par exemple `values.yaml`.
 
-> Une seule source externe est autorisée par dépôt du déploiement. Une fois qu'une source externe est définie, le choix **Externe** est désactivé sur les autres lignes.
+Le choix **Interne** / **Externe** apparaît alors sur chaque source. Pour une source externe, seul le champ suivant est demandé :
+
+- **Chemin du fichier de valeurs** : chemin relatif à la racine du dépôt de valeurs, par exemple `values.yaml`. Le chemin résolu prend la forme `$infra-values/values.yaml`.
+
+Chaque dépôt du déploiement a **une seule référence externe**, mais vous pouvez y rattacher **autant de fichiers que nécessaire**, et les intercaler avec des sources internes dans l'ordre d'application souhaité. Par exemple :
+
+1. Interne : `values.yaml`
+2. Externe : `commun/values.yaml` (résolu en `$infra-values/commun/values.yaml`)
+3. Externe : `production/values.yaml` (résolu en `$infra-values/production/values.yaml`, **priorité la plus haute**)
 
 La révision du dépôt de valeurs est indépendante de celle du dépôt déployé : un même chart peut ainsi être déployé avec des values issues d'une branche différente selon l'environnement.
+
+> Depuis la Console 10.0.0, plusieurs fichiers peuvent utiliser la même référence externe ; auparavant, un seul fichier externe était autorisé par dépôt. Les déploiements existants sont repris tels quels par la migration.
 
 ## Multi branches et target revision
 
