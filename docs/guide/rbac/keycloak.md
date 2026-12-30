@@ -44,12 +44,12 @@ La Console crée et réconcilie automatiquement l'arborescence suivante, propag�
 | `/<slug>/grafana/<hprod\|prod>-<RO\|RW>` | Sous-groupes **Grafana** (environnement-scoped)                     | Grafana                                   |
 | Groupes `AdminRole` liés via `oidcGroup` | Rôles admin Console                                                 | —                                         |
 
-> ℹ️ Les **rôles projet Console** (`Administrateur`, `DevOps`, `Développeur`, `Lecture seule`) sont systématiquement créés avec le projet et liés aux groupes `/<slug>/console/{admin,devops,developer,readonly}`. Le groupe `/<slug>/console/security` n'existe pas par défaut : il n'est alimenté que si un outil (ou un admin) le référence. Les rôles admin (`AdminRole`) sont les **seuls** pouvant être liés à un groupe Keycloak **existant** via `oidcGroup` (le préfixe `/` est obligatoire).
+> ℹ️ Les **rôles projet Console** (`Administrateur`, `DevOps`, `Développeur`, `Lecture seule`, `Sécurité`) sont systématiquement créés avec le projet et liés aux groupes `/<slug>/console/{admin,devops,developer,readonly,security}`. Les rôles admin (`AdminRole`) sont les **seuls** pouvant être liés à un groupe Keycloak **existant** via `oidcGroup` (le préfixe `/` est obligatoire).
 
 ## 3. Points d'attention
 
 - **`/admin` est le seul groupe plateforme admin.** Groupe d'amorçage géré en dehors de la Console ; il ne porte des droits que sur la Console CPiN (aucune propagation vers les outils).
-- **Groupes environnement vs groupes projet.** Seul Grafana s'appuie sur des sous-groupes **environment-scoped** (`grafana/<hprod|prod>-RO/RW`). Tous les autres outils, y compris ArgoCD, s'appuient sur les groupes **projet-role** (`/<slug>/console/{admin,devops,developer,reader,security}`).
+- **Groupes environnement vs groupes projet.** Seul Grafana s'appuie sur des sous-groupes **environment-scoped** (`grafana/<hprod|prod>-RO/RW`). Tous les autres outils, y compris ArgoCD, s'appuient sur les groupes **projet-role** (`/<slug>/console/{admin,devops,developer,readonly,security}`).
 - **Security / Lecture seule (`readonly`) sont des portées de lecture/audit**, jamais d'écriture, sur la plupart des outils.
 - **Utilisateurs tiers (IDP externe).** Aucun groupe par défaut n'est attribué ; ils n'ont aucun droit tant qu'un membre les ajoute à un projet avec le niveau adéquat.
 

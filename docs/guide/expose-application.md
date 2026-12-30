@@ -6,6 +6,8 @@ Cette page explique comment rendre une application accessible depuis l'extérieu
 
 L'exposition d'une application se déclare dans votre dépôt d'infrastructure avec une ressource `Ingress`, déployée par ArgoCD dans le namespace de votre environnement (voir [Déploiement de votre application](/guide/deployment-with-argo)).
 
+Avant de déployer, faites valider avec l'équipe Cloud π Native :
+
 - le type d'exposition de chaque environnement (Internet, réseau interministériel, etc.) ;
 - le **nom de domaine** de chaque environnement et les certificats associés.
 

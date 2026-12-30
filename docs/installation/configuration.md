@@ -193,4 +193,4 @@ Voici les liens vers les documentations de chart Helm pour les outils concernés
 - [SOPS](https://github.com/isindir/sops-secrets-operator/tree/master/chart/helm3/sops-secrets-operator)
 - [HashiCorp Vault](https://github.com/hashicorp/vault-helm)
 
-S'agissant du gel des versions de charts ou d'images pour les outils en question, **nous vous invitons fortement à consulter la section détaillée [Gel des versions](#gel-des-versions)** située plus bas dans le présent document.
+S'agissant du gel des versions de charts ou d'images pour les outils en question, **nous vous invitons fortement à consulter la page détaillée [Gel des versions](/installation/versions)**.

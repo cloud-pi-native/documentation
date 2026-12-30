@@ -18,7 +18,6 @@ Pour les équipes intégrées
 Pour les "DevSecOps/SRE/Champions/enabling team"
 * Mettre les équipes intégrées dans une cycle d'amélioration continue des projets
 * Être orienté sur le partage et la montée en compétence collective
-* s'assurer de la _À COMPLÉTER_
 * mettre en place la culture de l'excellence et les pratiques DevSecOps au sein des équipes intégrées
 * assurer le provisionnement des infrastructures et pipeline, le flux et la stabilité de la solution
 * démontrer sa maitrise sur des prérequis techniques d'intégration et d'exploitabilité d'application
@@ -46,7 +45,7 @@ Condition d'obtention :
 
 Le matériel pédagogique proposé en open-source permet simultanément de former les experts et également leur fournir des outils permettant d'aider à définir le plan d'accompagnement et de formation des équipes *enabling*.
 
-L'évaluation prend en charge la compétence nécessaire à soutenir l'usage de l'offre Cloud native et l'agilité mais ne couvre pas le cadre méthodologique ou les certifications techniques telles que kubernetes, helm, ArgoCD, etc...  ce sont de _À COMPLÉTER_.
+L'évaluation prend en charge la compétence nécessaire à soutenir l'usage de l'offre Cloud native et l'agilité mais ne couvre pas le cadre méthodologique ou les certifications techniques telles que kubernetes, helm, ArgoCD, etc...
 
 La certification "Cloud Pi Native" est remise par le ministère de l'Intérieur ou via les entités qui ont reçu l'accréditation pour le faire. La certification est remise sous la forme d'un mail et d'un badge numérique.
 Elle est pour l'instant valable pour un an.
