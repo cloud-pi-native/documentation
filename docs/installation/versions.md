@@ -16,10 +16,10 @@ Lorsque vos values sont à jour **pour tous les outils concernés**, avec les ve
 kubectl apply -f ma-conf-dso.yaml
 ```
 
-Puis relancez l'[Installation](#installation).
+Puis relancez l'[Installation](/installation/installation).
 
 Les sections suivantes détaillent la façon de procéder au gel de version d'image pour chaque outil :
-- [Gel des versions d'images](#gel-des-versions-dimages)
+- [Gel des versions d'images](#gel-des-versions-d-images)
   - [Argo CD](#argo-cd)
   - [Cert-manager](#cert-manager)
   - [CloudNativePG](#cloudnativepg)

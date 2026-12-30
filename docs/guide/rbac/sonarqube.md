@@ -39,7 +39,7 @@ La Console mappe chaque groupe OIDC vers un ensemble de **permissions projet Son
 | `/<slug>/console/security`             | `scan`, `user`, `codeviewer`, `issueadmin`, `securityhotspotadmin`                                                       |
 | `/<slug>/console/readonly`               | `user`, `codeviewer`                                                                                                     |
 
-> **Égalité devops = developer = security.** Sur un projet, les trois rôles `devops`, `developer` et `security` reçoivent **exactement les mêmes permissions** (`scan`, `user`, `codeviewer`, `issueadmin`, `securityhotspotadmin`). Seul `admin` ajoute `admin`. `reader` se limite à `user` + `codeviewer`.
+> **Égalité devops = developer = security.** Sur un projet, les trois rôles `devops`, `developer` et `security` reçoivent **exactement les mêmes permissions** (`scan`, `user`, `codeviewer`, `issueadmin`, `securityhotspotadmin`). Seul `admin` ajoute `admin`. `readonly` se limite à `user` + `codeviewer`.
 
 ## 3. Points d'attention
 

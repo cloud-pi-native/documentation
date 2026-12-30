@@ -16,7 +16,7 @@ Ce que chaque rôle peut réellement faire dans la Console CPiN. Les chemins `/c
 | Développeur                             | `/<slug>/console/developer` | Gérer et lister les dépôts, lister les environnements. **Pas** d'accès aux secrets ni de rejeu du projet                        |
 | Lecture seule (projet)                  | `/<slug>/console/readonly`    | Lister environnements et dépôts uniquement                                                                                      |
 | Lecture seule (administration)          | `/console/readonly`           | Lecture transverse (tous projets)                                                                                               |
-| Security (projet)                       | `/<slug>/console/security`  | Lecture transverse du projet (audit). _Groupe non créé par défaut : alimenté par les outils qui le référencent_                 |
+| Security (projet)                       | `/<slug>/console/security`  | Lecture du projet (audit) : lister environnements et dépôts, voir les secrets des services                                      |
 | Security (administration)               | `/console/security`         | Lecture transverse (tous projets, audit)                                                                                        |
 | Guest (utilisateur externe sans groupe) | —                           | Aucun accès jusqu'à ajout à un projet                                                                                           |
 

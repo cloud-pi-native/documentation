@@ -11,7 +11,7 @@ Puis sur le bouton **+ Ajouter un nouveau dépôt**
 
 Remplir le formulaire des dépôts :
 
-- Choisir un nom pour votre dépôt interne (héberger sur la plateforme)
+- Choisir un nom pour votre dépôt interne (hébergé sur la plateforme)
 - Deux types de dépôt peuvent être ajoutés :
   - Un dépôt applicatif: contenant du code applicatif et qui sera construit afin de créer des images Docker à déployer sur l'infrastructure cible. Choix par défaut.
   - Un dépôt d'infra: contenant les manifests de déploiement ou chart HELM contenant *l'infrastructure as code* du projet a déployé. Il suffit de cocher la case associée.

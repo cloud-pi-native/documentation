@@ -17,7 +17,7 @@ Les projets n'ont **pas d'accès direct aux clusters** (pas de `kubectl` ni de `
 
 | Symptôme | Cause probable | Que faire |
 | --- | --- | --- |
-| Pod en `Pending`, événement `FailedScheduling` (`Insufficient cpu` / `Insufficient memory`) | Les *requests* demandées ne tiennent sur aucun nœud, ou le quota de l'environnement est atteint | [Pod en attente](#pod-en-attente-pending) |
+| Pod en `Pending`, événement `FailedScheduling` (`Insufficient cpu` / `Insufficient memory`) | Les *requests* demandées ne tiennent sur aucun nœud : capacité du cluster, et non quota de l'environnement | [Pod en attente](#pod-en-attente-pending) |
 | Pod `Evicted` ou nœud en pression disque (`ephemeral-storage`) | Trop d'écritures locales dans le conteneur ou dans un `emptyDir` | [Pod évincé](#pod-evince-ephemeral-storage) |
 | `ImagePullBackOff`, `ErrImagePull`, `unauthorized` | Image ou tag inexistant, secret de registry absent ou invalide, ou indisponibilité temporaire du registry | [Image non téléchargée](#image-non-telechargee) |
 | `CrashLoopBackOff` | L'application s'arrête au démarrage (configuration, secret manquant, sondes trop strictes) | [Pod qui redémarre en boucle](#pod-qui-redemarre-en-boucle) |
@@ -53,7 +53,7 @@ Un pod est évincé quand le disque local du nœud est saturé. Les causes habit
 
 ## Pod qui redémarre en boucle
 
-Dans ArgoCD, cliquez sur le pod puis ouvrez l'onglet **Logs** (voir [Logs dans ArgoCD](/guide/logs/argocd)), et regardez les événements dans l'onglet **Events**. Si le pod a déjà redémarré, ses anciens journaux restent consultables dans [Loki](/guide/logs/loki). Les causes fréquentes sont une variable d'environnement ou un secret manquant, une base de données inaccessible, ou une sonde de démarrage (`livenessProbe`) trop stricte qui tue le conteneur avant qu'il soit prêt.
+Dans ArgoCD, cliquez sur le pod puis ouvrez l'onglet **Logs** (voir [Logs dans ArgoCD](/guide/logs/argocd)), et regardez les événements dans l'onglet **Events**. Si le pod a déjà redémarré, ses anciens journaux restent consultables dans [Loki](/guide/logs/loki). Les causes fréquentes sont une variable d'environnement ou un secret manquant, une base de données inaccessible, ou une sonde de vivacité (`livenessProbe`) trop stricte qui tue le conteneur avant qu'il soit prêt : pour une application lente à démarrer, ajoutez une sonde de démarrage (`startupProbe`).
 
 ## Volume déjà attaché (`Multi-Attach`)
 

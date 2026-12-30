@@ -57,13 +57,13 @@ Le catalogue fournit deux modèles de job : `.kaniko:simple-build-push` (une ima
 Il sera possible de définir différentes variables d'environnement dans GITLAB pour définir le TAG de l'image du conteneur, son nom et le path du Dockerfile:
  - IMAGE_NAME: Nom de l'image de conteneur qui sera push dans le registry Harbor
  - WORKING_DIR: Répertoire du projet contenant le Dockerfile (par défaut `.`, la racine du projet)
- - DOCKERFILE: Chemin du Dockerfile, relatif à `WORKING_DIR`
+ - DOCKERFILE: Chemin du Dockerfile, relatif à `WORKING_DIR` avec `.kaniko:simple-build-push`, mais relatif à la racine du dépôt avec `.kaniko:build-push`
  - EXTRA_BUILD_ARGS / EXTRA_KANIKO_ARGS: arguments supplémentaires transmis à la construction (`--build-arg`) ou à Kaniko
- - TAG: Tag de l'image par default le nom de la branche sera utilisé, il est possible d'utiliser d'autres valeurs disponible dans [GitLab](https://docs.gitlab.com/ee/ci/variables/predefined_variables.html) comme le $CI_COMMIT_SHORT_SHA ou des valeurs personnaliées.
+ - TAG: Tag de l'image, à renseigner obligatoirement avec `.kaniko:simple-build-push` (aucune valeur par défaut). Il est possible d'utiliser le nom de la branche ($CI_COMMIT_BRANCH) ou d'autres valeurs disponibles dans [GitLab](https://docs.gitlab.com/ee/ci/variables/predefined_variables.html) comme le $CI_COMMIT_SHORT_SHA ou des valeurs personnalisées.
 
 Les images seronts publiées (Push) sur l'url prédéfini de harbor ayant le format suivant :
 
-`<REGISTRY_URL>/<SLUG_PROJET>/<IMAGE_NAME>/<TAG>`
+`<REGISTRY_URL>/<SLUG_PROJET>/<IMAGE_NAME>:<TAG>`
 
 Exemple: `harbor.dso.cpin.numerique-interieur.fr/mi-monprojet/monimage-backend:v2`
 

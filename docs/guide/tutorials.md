@@ -6,7 +6,7 @@ Choisir entre un déploiement via le dépôt d'Infrastructure As Code `Manifeste
 
 Les travaux pratiques de la formation Cloud π Native sont à suivre dans cet ordre. Chaque dépôt contient un `README.md` qui décrit les étapes ; le README du premier dépôt est le point d'entrée du parcours et renvoie vers la suite.
 
-> Nécessite un compte sur l'environnement de formation. Ces tutoriels sont réalisés lors des sessions de formations et il sonr rappelés ici à titre d'information.
+> Nécessite un compte sur l'environnement de formation. Ces tutoriels sont réalisés lors des sessions de formation et ils sont rappelés ici à titre d'information.
 
 | Ordre | Dépôt | Contenu |
 | ----- | ----- | ------- |

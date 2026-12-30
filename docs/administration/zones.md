@@ -17,8 +17,8 @@ Un exemple de création d'une nouvelle zone, les explications se trouvant après
 
 1. **Nom court de la zone**: Nom court à des fins techniques, aka un id (*pub dans l'exemple*)
 2. **Nom complet de la zone**: Nom qui sera affichée dans la console à destination des utilisateurs (*Zone publique dans l'exemple*)
-3. **Informations supplémentaires sur la zone**: Champ libre pour informer les utilisateurs du but de la zone (*Zone Publique de moindre sensibilité* dans l'exemple)
-4. **Clusters associés**: Quels sont les clusters disponibles dans cette zone particulière ? (*dans l'exemple seul le cluster formation-app est associé à la zone*)
+3. **URL de l'instance ArgoCD dédiée aux déploiements de cette zone**: Cette URL est notamment utilisée pour configurer l'OIDC Keycloak. Elle peut être mise à jour ultérieurement. (*URL fictive dans l'exemple*)
+4. **Informations supplémentaires sur la zone**: Champ libre pour informer les utilisateurs du but de la zone
 
 ## Mise à jour et Suppression
 

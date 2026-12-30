@@ -256,7 +256,7 @@ Depuis la version 9.29.0 de la Console, le niveau Maintainer est donné automati
 
 ### Comment puis-je accéder aux logs de mon application ?
 
-Les logs de vos conteneurs sont collectés automatiquement et consultables dans **Grafana (Loki)** : dans la Console, ouvrez `Mes projets > votre projet > Services externes` et cliquez sur l'icône Grafana du cluster concerné, puis **Explore** et la source de données **Loki**. Filtrez par `namespace` pour retrouver les logs de votre application. Pour un diagnostic rapide, les logs d'un pod sont aussi visibles dans l'onglet *Logs* de la ressource dans ArgoCD. Voir [Loki](/guide/logs/loki) pour le détail (filtres, parsing JSON/logfmt, dashboards) et ses [limites connues](/guide/logs/loki#limites-connues). Si les logs sont absents, consultez le [dépannage](/guide/troubleshooting#logs-ou-métriques-absents).
+Les logs de vos conteneurs sont collectés automatiquement et consultables dans **Grafana (Loki)** : dans la Console, ouvrez `Mes projets > votre projet > Services externes` et cliquez sur l'icône Grafana du cluster concerné, puis **Explore** et la source de données **Loki**. Filtrez par `namespace` pour retrouver les logs de votre application. Pour un diagnostic rapide, les logs d'un pod sont aussi visibles dans l'onglet *Logs* de la ressource dans ArgoCD. Voir [Loki](/guide/logs/loki) pour le détail (filtres, parsing JSON/logfmt, dashboards) et ses [limites connues](/guide/logs/loki#limites-connues). Si les logs sont absents, consultez le [dépannage](/guide/troubleshooting#logs-ou-metriques-absents).
 
 ### Comment puis-je accéder aux métriques de mon application ?
 

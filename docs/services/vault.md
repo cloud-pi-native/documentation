@@ -4,7 +4,7 @@
 
 Pour la gestion de l'ensemble des secrets, l'usine logicielle de l'offre Cloud π Native vous propose le service de gestion de secrets **Vault** en version communautaire.
 
-Les secrets des services de l'usine logicielle de l'offre Cloud π Native sont gérés par un coffre [Hashicorp Vault](https://www.vaultproject.io/). Ce service permet également aux clients (utilisateurs de l'offre Cloud π Native) de gérer leurs secrets via la gestion des secrets applicatifs voir la [documentation dédiée](/guide/secrets-management).
+Les secrets des services de l'usine logicielle de l'offre Cloud π Native sont gérés par un coffre [Hashicorp Vault](https://www.vaultproject.io/). Ce service permet également aux clients (utilisateurs de l'offre Cloud π Native) de gérer leurs secrets applicatifs : voir la [documentation dédiée](/guide/secrets-vault).
 
 ## Organisation du Vault
 
@@ -13,14 +13,17 @@ Les secrets de la chaine DevSecOps sont stockés sur Vault sur un engine kv v2 (
   - /
     - projects/
       - projetslug1/
-        - Env1/
-        - Env2/
+        - REGISTRY/
+          - rw-robot
+        - SONAR
+        - NEXUS
+        - [...]
       - projetslug2/
       - projetslug3/
       - projetslug4/
       - [...]
 
-Où *EnvX* correspond à l'organisation interne du coffre pour le projet, par exemple par environnement.
+Pour chaque projet, les secrets sont rangés par service de la chaine : par exemple, `REGISTRY/rw-robot` contient les identifiants utilisés par la CI pour pousser les images dans Harbor, `SONAR` le jeton d'analyse SonarQube et `NEXUS` les identifiants du dépôt d'artefacts.
 
 ## Intégration dans la chaine gitlab-ci
 

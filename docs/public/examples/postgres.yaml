@@ -91,16 +91,16 @@ spec:
                 - ALL
           startupProbe:
             exec:
-              command: [pg_isready, -U, $(POSTGRES_USER), -d, demo]
+              command: [sh, -c, 'pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"']
             periodSeconds: 5
             failureThreshold: 30
           livenessProbe:
             exec:
-              command: [pg_isready, -U, $(POSTGRES_USER), -d, demo]
+              command: [sh, -c, 'pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"']
             periodSeconds: 10
           readinessProbe:
             exec:
-              command: [pg_isready, -U, $(POSTGRES_USER), -d, demo]
+              command: [sh, -c, 'pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"']
             periodSeconds: 10
           volumeMounts:
             - mountPath: /var/lib/postgresql/data
